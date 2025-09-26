@@ -1,0 +1,30 @@
+= breadcrumb [['groups.groups'._, groups_path], 'groups.edit'._(:name => @group.name)]
+
+= form_for(@group, :url => group_path(@group), :html => {:class => 'form-horizontal session-related', :id => 'group-form', :method => 'put'}) do |f|
+
+  %fieldset
+    %legend
+      = 'groups.edit'._(:name => @group.name)
+
+    = render 'form', :f => f
+
+    .control-group
+
+      .controls
+        #assignment-values
+          - @this_group_users.each do |user|
+            = hidden_field_tag 'users[]', user.id
+        .left-list-and-search-box
+          %input.search{:type => 'text', :placeholder => 'assignment.search_placeholder_users'._, 'data-search-url' => library_path(@current_library.id, :format => 'json'), 'data-list' => 'left-list', 'data-target-list' => 'right-list'}
+          %select#left-list{:multiple=>"multiple", :size => @select_size}
+            = options_from_collection_for_select(@all_users, :id, :name)
+        .btn-group.assignment-buttons
+          %button.btn.btn-small.move-button{'data-list-from' => 'right-list', 'data-list-to' => 'left-list', 'data-values' => 'assignment-values', 'data-param-name' => 'users', 'data-submit-async-form' => 'group-form', 'data-take-values-from' => 'source'}
+            %i.icon-arrow-left
+          %button.btn.btn-small.move-button{'data-list-from' => 'left-list', 'data-list-to' => 'right-list', 'data-values' => 'assignment-values', 'data-param-name' => 'users', 'data-submit-async-form' => 'group-form', 'data-take-values-from' => 'destination'}
+            %i.icon-arrow-right
+        %select#right-list{:multiple=>"multiple", :size => @select_size}
+          = options_from_collection_for_select(@this_group_users, :id, :name)
+
+    .form-actions
+      %button.btn.btn-primary{:type=>'submit', :tabindex => 4}='submit'._

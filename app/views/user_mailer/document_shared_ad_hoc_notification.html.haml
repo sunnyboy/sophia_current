@@ -1,0 +1,18 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @share.user.name)
+    - url = start_ah_session_url(@share.document.id, @share.ad_hoc_code, @share.user.id, :only_path => false)
+    %p= 'mail.shares.document_shared'._(:user => @share.share_owner.name, :document => @share.document.name, :url => url).html_safe
+
+    - unless @share.message.to_s.blank?
+      %p= @share.message.to_html.html_safe
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

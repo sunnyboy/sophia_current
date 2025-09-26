@@ -1,0 +1,11 @@
+#!/bin/bash
+
+PIDFILE="/tmp/unicorn.sophia.pid"
+
+
+if [ -e $PIDFILE ]
+then
+  cat $PIDFILE
+else
+  echo 'Nope'
+fi

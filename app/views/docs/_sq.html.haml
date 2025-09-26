@@ -1,0 +1,68 @@
+- if @sq_mode
+
+  %ul.nav.nav-tabs
+    %li.active
+      %a{href: SavedQueriesController::TAB_SQ, 'data-toggle'=>"tab"}
+        = @sq.name_for_tabset(@free_mode)
+
+    - if can?(:share_saved_query, SavedQuery) && ! @doc
+      %li
+        %a{href: SavedQueriesController::TAB_SHARING, 'data-toggle'=>"tab"}
+          = @sq.name_for_tabset_sharing
+
+
+  #sq-tabset-content.tab-content
+    .tab-pane.active{id: dom_id_without_hash(SavedQueriesController::TAB_SQ)}
+
+      .sq-controls
+
+        - unless @share.share_owner?(@current_user_or_adhoc)
+          %span.label.pull-right
+            = 'saved_query_shares.shared_to_you'._
+            = h @share.share_owner.name
+
+        - if @doc
+          -# exit
+          = link_to content_tag(:i, '', :class=>"icon-off icon-black") + ' ' + 'saved_queries.exit'._, doc_picking_docs_path(@doc), :class => 'btn mode-switch btn-small'
+
+        - else
+          - if @share.saved_query.category_tags_present?
+            %span.pull-right
+              = render_readonly_tags(@share.saved_query.category_tags)
+          - if @free_mode
+            - if @sq.modified? && can?(:delete_saved_query, @sq)
+              = render :partial => 'docs/sq/save_sq_form'
+
+
+            = link_to 'saved_queries.switch_to_strict'._, strict_query_docs_path(@sq, filter_and_order_state_as_hash(@docs_grid).merge(:v => params[:v])), :class => 'btn btn-small mode-switch'
+          - else
+
+            = link_to 'saved_queries.switch_to_free'._, free_query_docs_path(@sq, filter_and_order_state_as_hash(@docs_grid).merge(:v => params[:v])), :class => 'btn btn-small mode-switch'
+
+          -# exit
+          = link_to content_tag(:i, '', :class=>"icon-off icon-black") + ' ' + 'saved_queries.exit'._, docs_path, :class => 'btn mode-switch btn-small'
+
+          -# delete
+
+          = @sq.delete_or_revoke_button
+
+          %label{for: @share.to_dom_id}= 'saved_query_categories.quick_access'._ + ':'
+          = sq_share_quick_access_checkbox(@share)
+
+
+      .clear
+
+      = render :partial => 'docs/sq/new_default_filters', locals: {first_pane_class: 'span5', second_pane_class: 'span5'}
+
+
+
+    - if can?(:share_saved_query, SavedQuery) && ! @doc
+
+      .tab-pane{id: dom_id_without_hash(SavedQueriesController::TAB_SHARING)}
+        = render :partial => 'docs/sq/sharing'
+
+- else
+
+  .default-filters
+    = render :partial => 'docs/sq/new_default_filters', locals: {first_pane_class: 'span5', second_pane_class: 'span5'}
+

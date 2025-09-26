@@ -1,0 +1,21 @@
+<%= grid(@groups_grid) do |g|
+
+  g.column :name => 'group.field.name'._, :attribute  => 'name'
+
+  g.column  do |group|
+    link_to(
+      content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'delete'._,
+      group_path(group),
+      :class => 'btn btn-small btn-danger delete-button',
+      :method => :delete,
+      :confirm => 'groups.delete_confirm'._
+    )
+  end
+
+  g.column  do |group|
+    edit_button edit_group_path(group)
+  end
+
+
+
+end %>

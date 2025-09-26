@@ -1,0 +1,15 @@
+- all_types = @current_library.payment_types.map{|payment_type| [payment_type.name, payment_type.id]}
+
+
+- if can? :assign_payments, @doc
+  - @doc.payments.each do |payment|
+    = render 'docs/edit/payment', payment: payment
+  = link_to 'payments.add'._, doc_payments_path(@doc), method: :post, remote: true, id: 'new-payment-link', class: 'remote-form-which-can-return-access-denied', 'tabindex' => 90
+
+- else
+  - @doc.payments.each do |payment|
+    = render 'docs/edit/payment_readonly', payment: payment
+
+.total-payments
+  .total-payments-label.muted= 'payments.total'._
+  = text_field_tag :total_payment_date_amount, @doc.total_payment_date_amount, class: 'input-small amount', id: 'paid-date-total', readonly: "readonly"

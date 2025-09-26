@@ -1,0 +1,36 @@
+= render 'docs/new'
+
+#gallery.doc-index
+
+  .top-doc-row
+    = breadcrumb_internal @breadcrumb, additional_css_class: 'non-greedy'
+
+    .top-doc-controls
+
+      = render partial: 'docs/new_files_buttongroup'
+
+      .btn-group.gallery-grid-switcher
+        = link_to content_tag(:i, '', class: "icon-align-justify icon-black") + ' ' + 'docs.grid'._, @grid_state.fullpath_for_page(params[:page]), class: 'btn btn-small'
+        %a.btn.btn-small.disabled{:href=>"#"}
+          %i.icon-th
+          = 'docs.gallery'._
+
+
+  .row-fluid
+    .span12
+      = paginate @dp, theme: 'wice_grid', inner_window:  4, outer_window:  2
+
+  .row-fluid
+    #boxes.span12
+
+      - @docs.each do |doc|
+        - klass = @grid_state.last_viewed_document_id == doc.id ? 'last-viewed-document' : nil
+        .box{:class => klass, 'data-grid-state-id' => params[:id], 'data-doc-id' => doc.id}
+          .in-box
+            = thumbnail_or_dummy_icon doc, :f2, link_to: :view, grid_state_id: params[:id], from_gallery: true
+            -# exists here only for key-based navigation js
+            %a.edit-doc-link{href: edit_doc_path(doc, grid_state_id: params[:id], gl: 1)}
+          = DocumentDecorator.decorate(doc).all_badges
+  .row-fluid
+    .span12
+      = paginate @dp, theme: 'wice_grid', inner_window:  4, outer_window:  2

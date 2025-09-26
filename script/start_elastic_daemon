@@ -1,0 +1,17 @@
+#!/bin/bash
+
+PIDFILE="/tmp/elasticsearch.pid"
+
+
+printf "Starting elasticsearch... "
+elasticsearch --config=./config/elasticsearch.yml -d -p $PIDFILE
+
+sleep 2
+
+if [ -e $PIDFILE ]
+then
+  pid=`cat $PIDFILE`
+  echo "PID is $pid."
+else
+  echo
+fi

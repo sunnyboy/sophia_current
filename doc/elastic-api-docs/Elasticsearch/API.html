@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>
+  Module: Elasticsearch::API
+  
+    &mdash; Documentation by YARD 0.8.7.4
+  
+</title>
+
+  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+
+  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+
+<script type="text/javascript" charset="utf-8">
+  hasFrames = window.top.frames.main ? true : false;
+  relpath = '../';
+  framesUrl = "../frames.html#!Elasticsearch/API.html";
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="header">
+      <div id="menu">
+  
+    <a href="../_index.html">Index (A)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../Elasticsearch.html" title="Elasticsearch (module)">Elasticsearch</a></span></span>
+     &raquo; 
+    <span class="title">API</span>
+  
+
+  <div class="noframes"><span class="title">(</span><a href="." target="_top">no frames</a><span class="title">)</span></div>
+</div>
+
+      <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../class_list.html">
+      Class List
+    </a>
+  
+    <a class="full_list_link" id="method_list_link"
+        href="../method_list.html">
+      Method List
+    </a>
+  
+    <a class="full_list_link" id="file_list_link"
+        href="../file_list.html">
+      File List
+    </a>
+  
+</div>
+      <div class="clear"></div>
+    </div>
+
+    <iframe id="search_frame"></iframe>
+
+    <div id="content"><h1>Module: Elasticsearch::API
+  
+  
+  
+</h1>
+
+<dl class="box">
+  
+  
+    
+  
+    
+  
+  
+  
+    <dt class="r1 last">Defined in:</dt>
+    <dd class="r1 last">lib/elasticsearch/api.rb<span class="defines">,<br />
+  lib/elasticsearch/api/utils.rb,<br /> lib/elasticsearch/api/version.rb,<br /> lib/elasticsearch/api/actions/get.rb,<br /> lib/elasticsearch/api/actions/mlt.rb,<br /> lib/elasticsearch/api/actions/ping.rb,<br /> lib/elasticsearch/api/actions/info.rb,<br /> lib/elasticsearch/api/actions/bulk.rb,<br /> lib/elasticsearch/api/actions/mget.rb,<br /> lib/elasticsearch/api/actions/count.rb,<br /> lib/elasticsearch/api/actions/index.rb,<br /> lib/elasticsearch/api/namespace/cat.rb,<br /> lib/elasticsearch/api/actions/delete.rb,<br /> lib/elasticsearch/api/actions/scroll.rb,<br /> lib/elasticsearch/api/actions/exists.rb,<br /> lib/elasticsearch/api/actions/search.rb,<br /> lib/elasticsearch/api/actions/update.rb,<br /> lib/elasticsearch/api/actions/create.rb,<br /> lib/elasticsearch/api/namespace/nodes.rb,<br /> lib/elasticsearch/api/actions/msearch.rb,<br /> lib/elasticsearch/api/actions/explain.rb,<br /> lib/elasticsearch/api/actions/suggest.rb,<br /> lib/elasticsearch/api/namespace/common.rb,<br /> lib/elasticsearch/api/actions/cat/help.rb,<br /> lib/elasticsearch/api/namespace/cluster.rb,<br /> lib/elasticsearch/api/namespace/indices.rb,<br /> lib/elasticsearch/api/actions/percolate.rb,<br /> lib/elasticsearch/api/actions/cat/count.rb,<br /> lib/elasticsearch/api/actions/benchmark.rb,<br /> lib/elasticsearch/api/actions/cat/nodes.rb,<br /> lib/elasticsearch/api/actions/cat/health.rb,<br /> lib/elasticsearch/api/actions/get_source.rb,<br /> lib/elasticsearch/api/actions/cat/master.rb,<br /> lib/elasticsearch/api/namespace/snapshot.rb,<br /> lib/elasticsearch/api/actions/termvector.rb,<br /> lib/elasticsearch/api/actions/mpercolate.rb,<br /> lib/elasticsearch/api/actions/cat/shards.rb,<br /> lib/elasticsearch/api/actions/nodes/info.rb,<br /> lib/elasticsearch/api/actions/cat/aliases.rb,<br /> lib/elasticsearch/api/actions/cat/indices.rb,<br /> lib/elasticsearch/api/actions/nodes/stats.rb,<br /> lib/elasticsearch/api/actions/snapshot/get.rb,<br /> lib/elasticsearch/api/actions/indices/open.rb,<br /> lib/elasticsearch/api/actions/mtermvectors.rb,<br /> lib/elasticsearch/api/actions/cat/recovery.rb,<br /> lib/elasticsearch/api/actions/clear_scroll.rb,<br /> lib/elasticsearch/api/actions/indices/flush.rb,<br /> lib/elasticsearch/api/actions/cat/fielddata.rb,<br /> lib/elasticsearch/api/actions/cluster/state.rb,<br /> lib/elasticsearch/api/actions/indices/stats.rb,<br /> lib/elasticsearch/api/actions/search_shards.rb,<br /> lib/elasticsearch/api/actions/indices/close.rb,<br /> lib/elasticsearch/api/actions/indices/exists.rb,<br /> lib/elasticsearch/api/actions/nodes/shutdown.rb,<br /> lib/elasticsearch/api/actions/indices/create.rb,<br /> lib/elasticsearch/api/actions/cluster/health.rb,<br /> lib/elasticsearch/api/actions/cat/allocation.rb,<br /> lib/elasticsearch/api/actions/indices/status.rb,<br /> lib/elasticsearch/api/actions/indices/delete.rb,<br /> lib/elasticsearch/api/actions/abort_benchmark.rb,<br /> lib/elasticsearch/api/actions/cat/thread_pool.rb,<br /> lib/elasticsearch/api/actions/indices/refresh.rb,<br /> lib/elasticsearch/api/actions/cluster/reroute.rb,<br /> lib/elasticsearch/api/actions/snapshot/status.rb,<br /> lib/elasticsearch/api/actions/snapshot/delete.rb,<br /> lib/elasticsearch/api/actions/snapshot/create.rb,<br /> lib/elasticsearch/api/actions/search_template.rb,<br /> lib/elasticsearch/api/actions/indices/analyze.rb,<br /> lib/elasticsearch/api/actions/delete_by_query.rb,<br /> lib/elasticsearch/api/actions/list_benchmarks.rb,<br /> lib/elasticsearch/api/actions/count_percolate.rb,<br /> lib/elasticsearch/api/actions/indices/segments.rb,<br /> lib/elasticsearch/api/actions/indices/optimize.rb,<br /> lib/elasticsearch/api/actions/snapshot/restore.rb,<br /> lib/elasticsearch/api/actions/indices/recovery.rb,<br /> lib/elasticsearch/api/actions/nodes/hot_threads.rb,<br /> lib/elasticsearch/api/actions/indices/get_alias.rb,<br /> lib/elasticsearch/api/actions/indices/put_alias.rb,<br /> lib/elasticsearch/api/actions/cat/pending_tasks.rb,<br /> lib/elasticsearch/api/actions/indices/put_warmer.rb,<br /> lib/elasticsearch/api/actions/indices/get_warmer.rb,<br /> lib/elasticsearch/api/actions/indices/exists_type.rb,<br /> lib/elasticsearch/api/actions/indices/put_mapping.rb,<br /> lib/elasticsearch/api/actions/indices/get_mapping.rb,<br /> lib/elasticsearch/api/actions/indices/get_aliases.rb,<br /> lib/elasticsearch/api/actions/indices/clear_cache.rb,<br /> lib/elasticsearch/api/actions/indices/put_settings.rb,<br /> lib/elasticsearch/api/actions/indices/put_template.rb,<br /> lib/elasticsearch/api/actions/cluster/get_settings.rb,<br /> lib/elasticsearch/api/actions/indices/get_settings.rb,<br /> lib/elasticsearch/api/actions/indices/delete_alias.rb,<br /> lib/elasticsearch/api/actions/cluster/put_settings.rb,<br /> lib/elasticsearch/api/actions/indices/get_template.rb,<br /> lib/elasticsearch/api/actions/indices/exists_alias.rb,<br /> lib/elasticsearch/api/actions/cluster/pending_tasks.rb,<br /> lib/elasticsearch/api/actions/indices/delete_warmer.rb,<br /> lib/elasticsearch/api/actions/indices/snapshot_index.rb,<br /> lib/elasticsearch/api/actions/indices/validate_query.rb,<br /> lib/elasticsearch/api/actions/indices/update_aliases.rb,<br /> lib/elasticsearch/api/actions/indices/delete_mapping.rb,<br /> lib/elasticsearch/api/actions/indices/exists_template.rb,<br /> lib/elasticsearch/api/actions/snapshot/get_repository.rb,<br /> lib/elasticsearch/api/actions/indices/delete_template.rb,<br /> lib/elasticsearch/api/actions/indices/get_field_mapping.rb,<br /> lib/elasticsearch/api/actions/snapshot/create_repository.rb,<br /> lib/elasticsearch/api/actions/snapshot/delete_repository.rb</span>
+</dd>
+  
+</dl>
+<div class="clear"></div>
+
+<h2>Defined Under Namespace</h2>
+<p class="children">
+  
+    
+      <strong class="modules">Modules:</strong> <span class='object_link'><a href="API/Actions.html" title="Elasticsearch::API::Actions (module)">Actions</a></span>, <span class='object_link'><a href="API/Cat.html" title="Elasticsearch::API::Cat (module)">Cat</a></span>, <span class='object_link'><a href="API/Cluster.html" title="Elasticsearch::API::Cluster (module)">Cluster</a></span>, <span class='object_link'><a href="API/Common.html" title="Elasticsearch::API::Common (module)">Common</a></span>, <span class='object_link'><a href="API/Indices.html" title="Elasticsearch::API::Indices (module)">Indices</a></span>, <span class='object_link'><a href="API/Nodes.html" title="Elasticsearch::API::Nodes (module)">Nodes</a></span>, <span class='object_link'><a href="API/Snapshot.html" title="Elasticsearch::API::Snapshot (module)">Snapshot</a></span>, <span class='object_link'><a href="API/Utils.html" title="Elasticsearch::API::Utils (module)">Utils</a></span>
+    
+  
+    
+  
+</p>
+
+  <h2>Constant Summary</h2>
+  
+    <dl class="constants">
+      
+        <dt id="COMMON_PARAMS-constant" class="">COMMON_PARAMS =
+          
+        </dt>
+        <dd><pre class="code"><span class='lbracket'>[</span>
+  <span class='symbol'>:ignore</span><span class='comma'>,</span>                        <span class='comment'># Client specific parameters
+</span>  <span class='symbol'>:index</span><span class='comma'>,</span> <span class='symbol'>:type</span><span class='comma'>,</span> <span class='symbol'>:id</span><span class='comma'>,</span>             <span class='comment'># :index/:type/:id
+</span>  <span class='symbol'>:body</span><span class='comma'>,</span>                          <span class='comment'># Request body
+</span>  <span class='symbol'>:node_id</span><span class='comma'>,</span>                       <span class='comment'># Cluster
+</span>  <span class='symbol'>:name</span><span class='comma'>,</span>                          <span class='comment'># Alias, template, settings, warmer, ...
+</span>  <span class='symbol'>:field</span>                          <span class='comment'># Get field mapping
+</span><span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="COMMON_QUERY_PARAMS-constant" class="">COMMON_QUERY_PARAMS =
+          
+        </dt>
+        <dd><pre class="code"><span class='lbracket'>[</span>
+  <span class='symbol'>:format</span><span class='comma'>,</span>                        <span class='comment'># Search, Cat, ...
+</span>  <span class='symbol'>:pretty</span><span class='comma'>,</span>                        <span class='comment'># Pretty-print the response
+</span>  <span class='symbol'>:human</span>                          <span class='comment'># Return numeric values in human readable format
+</span><span class='rbracket'>]</span></pre></dd>
+      
+        <dt id="VERSION-constant" class="">VERSION =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>1.0.4</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
+    </dl>
+  
+
+
+
+
+
+
+
+  
+    <h2>
+      Class Method Summary
+      <small>(<a href="#" class="summary_toggle">collapse</a>)</small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#included-class_method" title="included (class method)">+ (Object) <strong>included</strong>(base) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Auto-include all namespaces in the receiver.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="included-class_method">
+  
+    + (<tt>Object</tt>) <strong>included</strong>(base) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Auto-include all namespaces in the receiver</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api.rb', line 30</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_included'>included</span><span class='lparen'>(</span><span class='id identifier rubyid_base'>base</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_base'>base</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span> <span class='symbol'>:include</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Common</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Actions</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Cluster</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Nodes</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Indices</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Snapshot</span><span class='comma'>,</span>
+            <span class='const'>Elasticsearch</span><span class='op'>::</span><span class='const'>API</span><span class='op'>::</span><span class='const'>Cat</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
+</div>
+
+    <div id="footer">
+  Generated on Tue Aug 12 16:32:18 2014 by
+  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.8.7.4 (ruby-2.1.2).
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,13 @@
+= breadcrumb [['groups.groups'._, groups_path], 'groups.new'._]
+
+= form_for(@group, :url => groups_path, :html => {:class => 'form-horizontal session-related', :method => 'post'}) do |f|
+
+  %fieldset
+    %legend
+      = 'groups.new'._
+
+    = render 'form', :f => f
+
+    .form-actions
+      %button.btn.btn-primary{:type=>'submit',:tabindex => 4}='submit'._
+

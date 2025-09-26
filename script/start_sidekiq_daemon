@@ -1,0 +1,15 @@
+#!/bin/bash
+
+PIDFILE="/home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid"
+
+LOG="/home/deploy/apps/sophia/current/log/sidekiq.log"
+
+nohup bundle exec sidekiq -e production \
+  -C /home/deploy/apps/sophia/current/config/sidekiq.yml -i 0 -P $PIDFILE >> $LOG 2>&1 &
+
+
+sleep 2
+
+printf "The pid is "
+cat $PIDFILE
+

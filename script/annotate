@@ -1,0 +1,2 @@
+#!/bin/sh
+bundle exec 'annotate -p after'

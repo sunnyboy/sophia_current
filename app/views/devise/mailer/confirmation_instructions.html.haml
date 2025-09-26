@@ -1,0 +1,16 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p='mail.invitation.hello'._(:name => @resource.name)
+
+    %p= link_to( (@resource.setup_done? ? 'mail.confirmation.confirm_email_change_via_link' : 'mail.confirmation.confirm_via_link')._, confirmation_url(@resource, :confirmation_token => @token))
+
+    %p='mail.confirmation.you_can_delete'._
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._

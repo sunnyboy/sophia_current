@@ -1,0 +1,2 @@
+#!/bin/sh
+cd fakes3 && bundle exec './bin/fakes3 -r ../tmp/s3fakeroot -p 3030 '

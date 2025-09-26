@@ -1,0 +1,24 @@
+// Place all the styles related to the Libraries controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+.search-results-page{
+  p.load-more{
+    margin-bottom: 60px;
+  }
+
+  .search-results{
+    td.thumbnail{
+      min-width: 80px;
+      border: none;
+    }
+  }
+
+  .alert.nothing-found, .alert.elastic-down{
+    text-align: center;
+  }
+  .visible-spinner-container{
+    height: 129px;
+  }
+
+}

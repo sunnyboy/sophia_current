@@ -1,0 +1,132 @@
+.left-panel
+
+  -# Public/private
+  .control-group
+    = batch_edit_enabler_checkbox('public')
+    %label.control-label
+      = 'document.field.public'._
+    .controls
+      .light
+        #public-toggle.public-toggle
+      = hidden_field_tag('document[public]', 0)
+      = check_box_tag 'document[public]', 1, true, :id => 'public-toggle-checkbox', 'data-initial-status' => true, 'data-on-label' => 'document.public'._, 'data-off-label' => 'document.private'._, :style => 'display: none', :class=> 'turn-on', 'data-turn-on' => '#public-on'
+
+
+  -# Category
+  .control-group
+    = batch_edit_enabler_checkbox('categories_as_tags')
+    %label.control-label= 'document.field.category_id'._
+    .controls
+      - if there_are_categories?
+        = text_field_tag 'document[categories_as_tags]', nil, :id => 'categories-as-tags-batch'
+      - else
+        %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_category'._, new_category_path
+
+  -# FROM
+  .control-group
+    = batch_edit_enabler_checkbox('senders_as_tags')
+    %label.control-label= 'document.field.sender'._
+    .controls
+      - if there_are_contacts?
+        = text_field_tag 'document[senders_as_tags', nil, :id => 'senders-as-tags-batch'
+      - else
+        %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_contact'._, new_contact_path
+
+  -# TO
+  .control-group
+    = batch_edit_enabler_checkbox('recipients_as_tags')
+    %label.control-label= 'document.field.recipient'._
+    .controls
+      - if there_are_contacts?
+        = text_field_tag 'document[recipients_as_tags]', nil, :id => 'recipients-as-tags-batch'
+      - else
+        %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_contact'._, new_contact_path
+
+
+  -# Date
+  .control-group
+    = batch_edit_enabler_checkbox('document_date')
+    %label.control-label= 'document.field.document_date'._
+    .controls
+      %input#bulk-edit-date-control.input-small.date-control.turn-on{:name=>"document[document_date]", :size=>30, :type=>"text", 'data-do-not-reload-grid' => 1,  'data-turn-on' => '#document_date-on'}
+
+
+
+  -# Projects
+  .control-group
+    = batch_edit_enabler_checkbox('projects_as_tags')
+    %label.control-label= 'document.field.projects'._
+    .controls
+      - if there_are_projects?
+        #projects-container
+          = text_field_tag 'document[projects_as_tags]', nil, :id => 'projects-as-tags-batch'
+      - else
+        %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_project'._, new_project_path
+
+
+  -# Tags
+  .control-group
+    = batch_edit_enabler_checkbox('tag_list')
+    %label.control-label= 'document.field.tags'._
+    .controls
+      = text_field_tag 'document[tag_list]', nil, :id => 'simple-tags-batch'
+
+
+
+.right-panel
+  .control-group
+    = batch_edit_enabler_checkbox('time')
+    %label.control-label
+
+      = 'document.field.time'._
+    .controls
+      %input.time-field.input-small.turn-on{:name=>"document[time]", :size=>30, :type=>"text", 'data-turn-on' => '#time-on'}
+
+
+  .control-group
+    = batch_edit_enabler_checkbox('delivery_date')
+    %label.control-label= 'document.field.delivery_date'._
+    .controls
+      %input#bulk-edit-submit-date-control.input-small.date-control.turn-on{:name=>"document[delivery_date]", :size=>30, :type=>"text", 'data-do-not-reload-grid' => 1, 'data-turn-on' => '#delivery_date-on'}
+
+
+  .control-group
+    = batch_edit_enabler_checkbox('currency')
+    %label.control-label= 'document.field.currency'._
+    .controls
+      = select_tag 'document[currency]', options_for_select(DocumentFile::CURRENCIES, DocumentFile::DEFAULT_CURRENCY), :class=> 'currency-select turn-on', 'data-turn-on' => '#currency-on'
+
+
+  .control-group
+    = batch_edit_enabler_checkbox('reference')
+    %label.control-label= 'document.field.reference'._
+    .controls
+      = text_field_tag 'document[reference]', nil, :class=> 'input turn-on', 'data-turn-on' => '#reference-on'
+
+  .control-group
+    = batch_edit_enabler_checkbox('bookable')
+    %label.control-label
+      = 'document.field.bookable'._
+    .controls
+      .light
+        #bookable-toggle.bookable-toggle
+      = hidden_field_tag('document[bookable]', 0)
+      = check_box_tag 'document[bookable]', 1, false, :id => 'bookable-toggle-checkbox', 'data-initial-status' => false, 'data-on-label' => '__yes'._, 'data-off-label' => '__no'._, :style => 'display: none', :class=> 'turn-on', 'data-turn-on' => '#bookable-on'
+
+
+  .control-group
+    = batch_edit_enabler_checkbox('booked')
+    %label.control-label
+      = 'document.field.booked'._
+    .controls
+      .light
+        #booked-toggle.booked-toggle
+      = hidden_field_tag('document[booked]', 0)
+      = check_box_tag 'document[booked]', 1, false, :id => 'booked-toggle-checkbox', 'data-initial-status' => false, 'data-on-label' => '__yes'._, 'data-off-label' => '__no'._, :style => 'display: none', :class=> 'turn-on', 'data-turn-on' => '#booked-on'
+
+
+  .control-group
+    = batch_edit_enabler_checkbox('booking_reference')
+    %label.control-label= 'document.field.booking_reference'._
+    .controls
+      = text_field_tag 'document[booking_reference]', nil, :class => 'input turn-on', 'data-turn-on' => '#booking_reference-on'

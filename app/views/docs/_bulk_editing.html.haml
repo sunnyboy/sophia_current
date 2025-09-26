@@ -1,0 +1,18 @@
+#bulk-editing.modal-container{style: 'display: none'}
+  %div
+    .modal-window
+      .modal-header-sophia
+        %h4= 'docs.bulk_editing'._.html_safe
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+
+        = form_for :bulk_edit, method: :put, url: doc_bulk_edits_path, html: {remote: true, class: 'form-horizontal bulk-edit'} do
+          = render 'bulk_editing_form'
+
+          %input.selected-ids-input{type: 'hidden', name: 'selected_ids'}
+
+          .clear
+          .buttons
+            %button.submit-bulk-something.btn.btn-primary{:type=>"submit"}= 'submit'._

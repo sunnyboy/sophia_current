@@ -1,0 +1,15 @@
+- if @grid_state
+  %ul.pager.sophia-pager
+    - if @previous_doc
+      %li
+        %a#previous-doc.navigation-link{:href=> navigation_previous_doc_link }
+          = text_with_tooltip '←', @previous_doc.public_name, 'bottom'
+    %li
+      %a#navigate-back{:href => gallery_or_grid_link}
+        = @grid_state_position
+        \/
+        = @all_docs_in_grid_state_count
+    - if @next_doc
+      %li
+        %a#next-doc.navigation-link{:href =>  navigation_next_doc_link }
+          = text_with_tooltip '→', @next_doc.public_name, 'bottom'

@@ -1,0 +1,7 @@
+= breadcrumb ['contacts.contacts'._]
+
+%p= link_to content_tag(:i, '', class: "icon-plus-sign icon-black") + ' ' + 'contacts.new'._, new_contact_path, class: 'btn btn-mini'
+
+- if @contacts_grid
+  = render 'grid'
+

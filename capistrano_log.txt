@@ -1,0 +1,95 @@
+
+if [ -d /home/deploy/apps/sophia/current ] &&
+  [ -f /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid ] &&
+  kill -0 `cat /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid`> /dev/null 2>&1; then
+
+  cd /home/deploy/apps/sophia/current &&
+  bundle exec sidekiqctl quiet /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid ;
+  else
+  echo 'Sidekiq is not running';
+  fi
+
+nohup bundle exec "sidekiq -C config/sidekiq.yml" -e production -C /home/deploy/apps/sophia/current/config/sidekiq.yml -i 0 -P /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid >> /home/deploy/apps/sophia/current/log/sidekiq.log 2>&1
+
+############
+
+
+leikind:~/projects/sophia master$ cap deploy
+  * 2013-05-04 15:38:57 executing `deploy'
+  * 2013-05-04 15:38:57 executing `deploy:update'
+ ** transaction: start
+  * 2013-05-04 15:38:57 executing `deploy:update_code'
+    triggering before callbacks for `deploy:update_code'
+  * 2013-05-04 15:38:57 executing `sidekiq:quiet'
+  * executing "if [ -d /home/deploy/apps/sophia/current ] && [ -f /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid ] && kill -0 `cat /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid`> /dev/null 2>&1; then cd /home/deploy/apps/sophia/current && bundle exec sidekiqctl quiet /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid ; else echo 'Sidekiq is not running'; fi"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 587ms
+  * executing "cd /home/deploy/apps/sophia/current; git fetch origin; git reset --hard origin/master"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+*** [err :: 5.9.110.113] From github.com:sunnyboy/sophia.air
+*** [err :: 5.9.110.113] daa561f..01cb29e  master     -> origin/master
+ ** [out :: 5.9.110.113] HEAD is now at 01cb29e SavedQuery, SavedQueryShare, SavedQueryCategory should also be deleted from the seeds file
+    command finished in 3406ms
+  * 2013-05-04 15:39:02 executing `deploy:finalize_update'
+    triggering before callbacks for `deploy:finalize_update'
+  * 2013-05-04 15:39:02 executing `bundle:install'
+  * executing "cd /home/deploy/apps/sophia/current && bundle install --gemfile /home/deploy/apps/sophia/current/Gemfile --path /home/deploy/apps/sophia/shared/bundle --deployment --quiet --binstubs --without development test"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 1324ms
+  * 2013-05-04 15:39:03 executing `deploy:assets:symlink'
+  * executing "rm -rf /home/deploy/apps/sophia/current/public/assets && mkdir -p /home/deploy/apps/sophia/current/public && mkdir -p /home/deploy/apps/sophia/shared/assets && ln -s /home/deploy/apps/sophia/shared/assets /home/deploy/apps/sophia/current/public/assets"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 884ms
+  * executing "chmod -R g+w /home/deploy/apps/sophia/current"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 876ms
+  * executing "rm -rf /home/deploy/apps/sophia/current/log /home/deploy/apps/sophia/current/public/system /home/deploy/apps/sophia/current/tmp/pids &&\\\n      mkdir -p /home/deploy/apps/sophia/current/public &&\\\n      mkdir -p /home/deploy/apps/sophia/current/tmp &&\\\n      ln -s /home/deploy/apps/sophia/shared/log /home/deploy/apps/sophia/current/log &&\\\n      ln -s /home/deploy/apps/sophia/shared/system /home/deploy/apps/sophia/current/public/system &&\\\n      ln -s /home/deploy/apps/sophia/shared/pids /home/deploy/apps/sophia/current/tmp/pids &&\\\n      ln -sf /home/deploy/apps/sophia/shared/database.yml /home/deploy/apps/sophia/current/config/database.yml"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 833ms
+    triggering after callbacks for `deploy:update_code'
+  * 2013-05-04 15:39:05 executing `deploy:assets:precompile'
+    triggering before callbacks for `deploy:assets:precompile'
+  * 2013-05-04 15:39:05 executing `deploy:assets:update_asset_mtimes'
+  * executing "[ -e /home/deploy/apps/sophia/shared/assets/manifest.yml ] && cat /home/deploy/apps/sophia/shared/assets/manifest.yml || echo"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 1024ms
+ ** Updating mtimes for ~480 assets...
+    servers: ["5.9.110.113"]
+ ** sftp upload #<StringIO:0x007f8f55997730> -> /home/deploy/apps/sophia/TOUCH_ASSETS
+    [5.9.110.113] /home/deploy/apps/sophia/TOUCH_ASSETS
+    [5.9.110.113] done
+  * sftp upload complete
+  * executing "cat /home/deploy/apps/sophia/TOUCH_ASSETS | while read asset; do touch -cm -- \"$asset\"; done && rm -f -- /home/deploy/apps/sophia/TOUCH_ASSETS"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 956ms
+  * executing "cd -- /home/deploy/apps/sophia/current && bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile && cp -- /home/deploy/apps/sophia/shared/assets/manifest.yml /home/deploy/apps/sophia/current/assets_manifest.yml"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 25182ms
+ ** transaction: commit
+  * 2013-05-04 15:39:36 executing `deploy:restart'
+    triggering before callbacks for `deploy:restart'
+  * 2013-05-04 15:39:36 executing `sidekiq:restart'
+  * 2013-05-04 15:39:36 executing `sidekiq:stop'
+  * executing "if [ -d /home/deploy/apps/sophia/current ] && [ -f /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid ] && kill -0 `cat /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid`> /dev/null 2>&1; then cd /home/deploy/apps/sophia/current && bundle exec sidekiqctl stop /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid 10 ; else echo 'Sidekiq is not running'; fi"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+ ** [out :: 5.9.110.113] Sidekiq shut down gracefully.
+    command finished in 2492ms
+  * 2013-05-04 15:39:39 executing `sidekiq:start'
+  * executing "cd /home/deploy/apps/sophia/current ; nohup bundle exec \"sidekiq -C config/sidekiq.yml\" -e production -C /home/deploy/apps/sophia/current/config/sidekiq.yml -i 0 -P /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid >> /home/deploy/apps/sophia/current/log/sidekiq.log 2>&1 &"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 937ms
+  * executing "kill -s USR2 `cat /tmp/unicorn.sophia.pid`"
+    servers: ["5.9.110.113"]
+    [5.9.110.113] executing command
+    command finished in 1050ms

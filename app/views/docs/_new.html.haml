@@ -1,0 +1,14 @@
+#upload.modal-container{style: 'display: none'}
+  %div
+    .modal-window
+      .modal-header-sophia
+        %h4= 'docs.uploading'._
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+        #maxfilesexceeded.alert.alert-error{style: 'display: none'}
+          .close ×
+          = 'docs.maxfilesexceeded'._
+
+        %form.dropzone#standard-dropzone{:action=>library_uploads_path(@library || @current_library)}

@@ -1,0 +1,48 @@
+.dropbox-progress
+
+  = breadcrumb [['docs.docs'._, docs_path], 'dropbox_manual_imports.importing'._]
+
+  .row-fluid{style: 'display: none'}
+    .span3
+      .counter
+
+    .span3
+      .percentage-file
+    .span3
+      .currently-processed
+
+    .span3
+      .all-files-number
+
+  %h2.filename{style: 'display: none'}
+
+  .row-fluid
+    .hint.center= 'dropbox_manual_imports.you_can_leave_page'._
+
+
+  .row-fluid.one-file-progress-container{style: 'display: none'}
+
+    .span1
+
+    .span10
+      .progress.progress-success.progress-striped
+        .bar.dropbox-manual-import-progress-one-file{style:"width: 0%;"}
+
+    .span1
+
+
+  %h2.file-count
+
+  .row-fluid
+
+    .span1
+
+    .span10
+      .progress.progress-info.progress-striped
+        .bar.dropbox-manual-import-progress{style:"width: #{@progress}%;", 'data-websocket-host'=> request.host, 'data-websocket-port'=> WEBSOCKET_PORT, 'data-import-id' => @import.id, 'data-total-files-number' => @import.total_files_number}
+
+    .span1
+
+  .row-fluid
+
+    .span12.doc-index

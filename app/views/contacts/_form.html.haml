@@ -1,0 +1,52 @@
+.control-group
+  %label.control-label
+  .controls
+    .thumbnail-container
+      - if @contact.thumbnail_present?
+        = image_tag(@contact.web_path(:f2))
+    = f.hidden_field :thumbnail_key, :id => 'thumbnail-key'
+
+= global_scope_checkbox(@contact, @current_library)
+
+.control-group{:class => error_class_for_field(f, :title)}
+  = f.label :title, 'contact.field.title'._, :class => 'control-label'
+  .controls
+    = f.text_field :title
+    = error_message_for_field
+
+
+.control-group{:class => error_class_for_field(f, :first_name)}
+  = f.label :first_name, 'contact.field.first_name'._, :class => 'control-label'
+  .controls
+    = f.text_field :first_name
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :last_name)}
+  = f.label :last_name, 'contact.field.last_name'._, :class => 'control-label'
+  .controls
+    = f.text_field :last_name
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :middle_name)}
+  = f.label :middle_name, 'contact.field.middle_name'._, :class => 'control-label'
+  .controls
+    = f.text_field :middle_name
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :company_name)}
+  = f.label :company_name, 'contact.field.company_name'._, :class => 'control-label'
+  .controls
+    = f.text_field :company_name
+    = error_message_for_field
+
+
+.control-group{:class => error_class_for_field(f, :note)}
+  = f.label :note, 'contact.field.note'._, :class => 'control-label'
+  .controls
+    = f.text_area :note, :rows => 3
+    = error_message_for_field
+
+
+
+.form-actions
+  %button.btn.btn-primary{:type=>'submit'}='submit'._

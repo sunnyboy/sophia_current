@@ -1,0 +1,5 @@
+check process sidekiq with pidfile /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid
+  start program =  "/etc/monit/scripts/start_sidekiq"
+    as uid deploy and gid staff
+  stop program = "/etc/monit/scripts/stop_sidekiq"
+    as uid deploy and gid staff

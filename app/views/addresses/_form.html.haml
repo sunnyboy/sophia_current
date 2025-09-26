@@ -1,0 +1,43 @@
+= f.fields_for :addresses do |addresses_form|
+
+  .control-group
+    = f.label :tag, 'user.field.address'._, :class => 'control-label'
+    .controls
+      = addresses_form.select :tag, Address.tag_select, {}, :class => 'span2', :tabindex => 10
+      = addresses_form.link_to_remove '<i class="icon-remove-sign"></i>'.html_safe
+
+  .control-group{:class => error_class_for_field(addresses_form, :street)}
+    = f.label :street, 'address.field.street'._, :class => 'control-label'
+    .controls
+      = addresses_form.text_field :street, :tabindex => 10
+      = error_message_for_field
+
+  .control-group{:class => error_class_for_field(addresses_form, :number)}
+    = f.label :number, 'address.field.number'._, :class => 'control-label'
+    .controls
+      = addresses_form.text_field :number, :class => "input-small", :tabindex => 10
+      = error_message_for_field
+
+
+  .control-group{:class => error_class_for_field(addresses_form, :place)}
+    = f.label :place, 'address.field.place'._, :class => 'control-label'
+    .controls
+      = addresses_form.text_field :place, :tabindex => 10
+      = error_message_for_field
+
+  .control-group{:class => error_class_for_field(addresses_form, :postcode)}
+    = f.label :postcode, 'address.field.postcode'._, :class => 'control-label'
+    .controls
+      = addresses_form.text_field :postcode, :class => "input-small", :tabindex => 10
+      = error_message_for_field
+
+
+  .control-group{:class => error_class_for_field(addresses_form, :country)}
+    = f.label :country, 'address.field.country'._, :class => 'control-label'
+    .controls
+      = addresses_form.text_field :country, :tabindex => 10
+      = error_message_for_field
+
+
+= f.link_to_add('<i class="icon-plus-sign icon-white"></i>'.html_safe + ' ' + 'addresses.add'._, :addresses, :class => 'btn btn-info btn-small', :tabindex => 10)
+.clear

@@ -1,0 +1,22 @@
+<%= grid(@imported_files_grid) do |g|
+
+  g.column do |rec|
+    if rec.document
+
+      mode = rec.document.library == @current_library ? :view : :force_library_switch
+      thumbnail_or_dummy_icon rec.document, :f2, link_to: mode
+
+    end
+  end
+
+  g.column :name => 'dropbox_auto_imported_file.field.path'._, :attribute  => 'path'
+
+  g.column :name => 'dropbox_auto_imported_file.field.library'._, :attribute  => 'library_id', :custom_filter => @libraries_select do |rec|
+    rec.library.name
+  end
+
+  g.column :name => 'dropbox_auto_imported_file.field.created_at'._, :attribute  => 'created_at' do |rec|
+    render_date rec.created_at
+  end
+
+end %>

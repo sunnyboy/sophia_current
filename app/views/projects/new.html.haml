@@ -1,0 +1,9 @@
+= breadcrumb [['projects.projects'._, projects_path], 'projects.new'._]
+
+= form_for(@project, :url => projects_path, :html => {:class => 'form-horizontal session-related', :method => 'post'}) do |f|
+
+  %fieldset
+    %legend
+      = 'projects.new'._
+
+    = render 'form', :f => f

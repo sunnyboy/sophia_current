@@ -1,0 +1,3353 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>
+  Module: Elasticsearch::API::Cat::Actions
+  
+    &mdash; Documentation by YARD 0.8.7.4
+  
+</title>
+
+  <link rel="stylesheet" href="../../../css/style.css" type="text/css" charset="utf-8" />
+
+  <link rel="stylesheet" href="../../../css/common.css" type="text/css" charset="utf-8" />
+
+<script type="text/javascript" charset="utf-8">
+  hasFrames = window.top.frames.main ? true : false;
+  relpath = '../../../';
+  framesUrl = "../../../frames.html#!Elasticsearch/API/Cat/Actions.html";
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="header">
+      <div id="menu">
+  
+    <a href="../../../_index.html">Index (A)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../../../Elasticsearch.html" title="Elasticsearch (module)">Elasticsearch</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../../API.html" title="Elasticsearch::API (module)">API</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Cat.html" title="Elasticsearch::API::Cat (module)">Cat</a></span></span>
+     &raquo; 
+    <span class="title">Actions</span>
+  
+
+  <div class="noframes"><span class="title">(</span><a href="." target="_top">no frames</a><span class="title">)</span></div>
+</div>
+
+      <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../../../class_list.html">
+      Class List
+    </a>
+  
+    <a class="full_list_link" id="method_list_link"
+        href="../../../method_list.html">
+      Method List
+    </a>
+  
+    <a class="full_list_link" id="file_list_link"
+        href="../../../file_list.html">
+      File List
+    </a>
+  
+</div>
+      <div class="clear"></div>
+    </div>
+
+    <iframe id="search_frame"></iframe>
+
+    <div id="content"><h1>Module: Elasticsearch::API::Cat::Actions
+  
+  
+  
+</h1>
+
+<dl class="box">
+  
+  
+    
+  
+    
+  
+  
+    <dt class="r1">Included in:</dt>
+    <dd class="r1"><span class='object_link'><a href="CatClient.html" title="Elasticsearch::API::Cat::CatClient (class)">CatClient</a></span></dd>
+    
+  
+  
+    <dt class="r2 last">Defined in:</dt>
+    <dd class="r2 last">lib/elasticsearch/api/namespace/cat.rb<span class="defines">,<br />
+  lib/elasticsearch/api/actions/cat/help.rb,<br /> lib/elasticsearch/api/actions/cat/count.rb,<br /> lib/elasticsearch/api/actions/cat/nodes.rb,<br /> lib/elasticsearch/api/actions/cat/health.rb,<br /> lib/elasticsearch/api/actions/cat/master.rb,<br /> lib/elasticsearch/api/actions/cat/shards.rb,<br /> lib/elasticsearch/api/actions/cat/aliases.rb,<br /> lib/elasticsearch/api/actions/cat/indices.rb,<br /> lib/elasticsearch/api/actions/cat/recovery.rb,<br /> lib/elasticsearch/api/actions/cat/fielddata.rb,<br /> lib/elasticsearch/api/actions/cat/allocation.rb,<br /> lib/elasticsearch/api/actions/cat/thread_pool.rb,<br /> lib/elasticsearch/api/actions/cat/pending_tasks.rb</span>
+</dd>
+  
+</dl>
+<div class="clear"></div>
+
+
+
+
+
+
+
+
+  
+    <h2>
+      Instance Method Summary
+      <small>(<a href="#" class="summary_toggle">collapse</a>)</small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#aliases-instance_method" title="#aliases (instance method)">- (Object) <strong>aliases</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns information about aliases, including associated routing values and filters.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#allocation-instance_method" title="#allocation (instance method)">- (Object) <strong>allocation</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return shard allocation information.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#count-instance_method" title="#count (instance method)">- (Object) <strong>count</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return document counts for the entire cluster or specific indices.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#fielddata-instance_method" title="#fielddata (instance method)">- (Object) <strong>fielddata</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return information about field data usage across the cluster.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#health-instance_method" title="#health (instance method)">- (Object) <strong>health</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display a terse version of the <span class='object_link'><a href="../Cluster/Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Elasticsearch::API::Cluster::Actions#health</a></span> API output.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#help-instance_method" title="#help (instance method)">- (Object) <strong>help</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Help information for the Cat API.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#indices-instance_method" title="#indices (instance method)">- (Object) <strong>indices</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return the most important statistics about indices, across the cluster nodes.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#master-instance_method" title="#master (instance method)">- (Object) <strong>master</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display basic information about the master node.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#nodes-instance_method" title="#nodes (instance method)">- (Object) <strong>nodes</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display information about cluster topology and nodes statistics.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#pending_tasks-instance_method" title="#pending_tasks (instance method)">- (Object) <strong>pending_tasks</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display the information from the <span class='object_link'><a href="../Cluster/Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Elasticsearch::API::Cluster::Actions#pending_tasks</a></span> API in a tabular format.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#recovery-instance_method" title="#recovery (instance method)">- (Object) <strong>recovery</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display information about the recovery process (allocating shards).</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#shards-instance_method" title="#shards (instance method)">- (Object) <strong>shards</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display shard allocation across nodes.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#thread_pool-instance_method" title="#thread_pool (instance method)">- (Object) <strong>thread_pool</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display thread pool statistics across nodes (use the <code>help</code> parameter to display a list of avaialable thread pools).</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+
+  <div id="instance_method_details" class="method_details_list">
+    <h2>Instance Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="aliases-instance_method">
+  
+    - (<tt>Object</tt>) <strong>aliases</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns information about aliases, including associated routing values and filters.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display all aliases in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display indices for the 'year-2013' alias</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>year-2013</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return only the 'alias' and 'index' columns</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>alias</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return only the 'alias' and 'index' columns, using short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>a,i</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:name</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of alias names to return</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/aliases.rb', line 43</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_aliases'>aliases</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:name</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/aliases</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="allocation-instance_method">
+  
+    - (<tt>Object</tt>) <strong>allocation</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return shard allocation information</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display allocation for all nodes in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display allocation for node with name 'node-1'</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>node_id:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node-1</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shards</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>disk.percent</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,s,dp</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/allocation.rb', line 44</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_allocation'>allocation</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:bytes</span><span class='comma'>,</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_node_id'>node_id</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:node_id</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/allocation</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_node_id'>node_id</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="count-instance_method">
+  
+    - (<tt>Object</tt>) <strong>count</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return document counts for the entire cluster or specific indices</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in an index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in a list of indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>index:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-b</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/count.rb', line 39</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_count'>count</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_index'>index</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/count</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="fielddata-instance_method">
+  
+    - (<tt>Object</tt>) <strong>fielddata</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return information about field data usage across the cluster</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the total size of field data</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_fielddata'>fielddata</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return both the total size and size for specific fields</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_fielddata'>fielddata</span> <span class='label'>fields:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>title,body</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:fields</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of fields to include in the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return help information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Verbose mode. Display column headers</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/fielddata.rb', line 27</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_fielddata'>fielddata</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:bytes</span><span class='comma'>,</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span><span class='comma'>,</span>
+    <span class='symbol'>:fields</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_fields'>fields</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:fields</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/fielddata</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_fields'>fields</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="health-instance_method">
+  
+    - (<tt>Object</tt>) <strong>health</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display a terse version of the <span class='object_link'><a href="../Cluster/Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Elasticsearch::API::Cluster::Actions#health</a></span> API output</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display cluster health</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:ts</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Whether to display timestamp information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/health.rb', line 31</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_health'>health</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:ts</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/health</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="help-instance_method">
+  
+    - (<tt>Object</tt>) <strong>help</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Help information for the Cat API</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return help information</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/help.rb', line 12</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_help'>help</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:help</span> <span class='rbracket'>]</span>
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="indices-instance_method">
+  
+    - (<tt>Object</tt>) <strong>indices</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return the most important statistics about indices, across the cluster nodes</p>
+
+<p>Use the <code>help</code> parameter to display available statistics.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for indices matching a pattern</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-*</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>docs.count</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>fielddata.memory_size</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>filter_cache.memory_size</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i,dc,ss,mt</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:pri</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the returned information on primary shards only (default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/indices.rb', line 51</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_indices'>indices</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:bytes</span><span class='comma'>,</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:pri</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_index'>index</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/indices</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="master-instance_method">
+  
+    - (<tt>Object</tt>) <strong>master</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display basic information about the master node</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/master.rb', line 30</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_master'>master</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/master</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="nodes-instance_method">
+  
+    - (<tt>Object</tt>) <strong>nodes</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display information about cluster topology and nodes statistics</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display basic information about nodes in the cluster (host, node name, memory usage, master, etc.)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>h:</span> <span class='qwords_beg'>%w(</span><span class='tstring_content'>name</span><span class='words_sep'> </span><span class='tstring_content'>version</span><span class='words_sep'> </span><span class='tstring_content'>jdk</span><span class='words_sep'> </span><span class='tstring_content'>disk.avail</span><span class='words_sep'> </span><span class='tstring_content'>heap.percent</span><span class='words_sep'> </span><span class='tstring_content'>load</span><span class='words_sep'> </span><span class='tstring_content'>merges.total_time</span><span class='words_sep'>)</span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,v,j,d,hp,l,mtt</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/nodes.rb', line 38</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_nodes'>nodes</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/nodes</span><span class='tstring_end'>&quot;</span></span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="pending_tasks-instance_method">
+  
+    - (<tt>Object</tt>) <strong>pending_tasks</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display the information from the <span class='object_link'><a href="../Cluster/Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Elasticsearch::API::Cluster::Actions#pending_tasks</a></span> API in a tabular format</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/pending_tasks.rb', line 30</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_pending_tasks'>pending_tasks</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/pending_tasks</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="recovery-instance_method">
+  
+    - (<tt>Object</tt>) <strong>recovery</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display information about the recovery process (allocating shards)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for indices matching a pattern</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-*</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shard</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>percent</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,i,s,per</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/recovery.rb', line 48</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_recovery'>recovery</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:bytes</span><span class='comma'>,</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_index'>index</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/recovery</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="shards-instance_method">
+  
+    - (<tt>Object</tt>) <strong>shards</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display shard allocation across nodes</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a list of indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>index:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-b</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shard</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>prirep</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>docs</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>store</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>merges.total</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,i,s,p,d,sto,mt</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/shards.rb', line 48</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_shards'>shards</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_index'>index</span> <span class='op'>=</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='symbol'>:index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___pathify'>__pathify</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>_cat/shards</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="thread_pool-instance_method">
+  
+    - (<tt>Object</tt>) <strong>thread_pool</strong>(arguments = {}) 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display thread pool statistics across nodes (use the <code>help</code> parameter to display a list
+of avaialable thread pools)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about all thread pools across nodes</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about the indexing thread pool</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>h:</span> <span class='qwords_beg'>%w(</span><span class='tstring_content'>h</span><span class='words_sep'> </span><span class='tstring_content'>ip</span><span class='words_sep'> </span><span class='tstring_content'>index.active</span><span class='words_sep'> </span><span class='tstring_content'>index.size</span><span class='words_sep'> </span><span class='tstring_content'>index.queue</span><span class='words_sep'> </span><span class='tstring_content'>index.rejected</span><span class='words_sep'>)</span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about the indexing and search threads, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>host,ia,is,iq,ir,sa,ss,sq,sr</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:full_id</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display the complete node ID</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html</a></li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/elasticsearch/api/actions/cat/thread_pool.rb', line 36</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_thread_pool'>thread_pool</span><span class='lparen'>(</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>=</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_valid_params'>valid_params</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+    <span class='symbol'>:full_id</span><span class='comma'>,</span>
+    <span class='symbol'>:local</span><span class='comma'>,</span>
+    <span class='symbol'>:master_timeout</span><span class='comma'>,</span>
+    <span class='symbol'>:h</span><span class='comma'>,</span>
+    <span class='symbol'>:help</span><span class='comma'>,</span>
+    <span class='symbol'>:v</span> <span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_method'>method</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GET</span><span class='tstring_end'>&#39;</span></span>
+  <span class='id identifier rubyid_path'>path</span>   <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>_cat/thread_pool</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_params'>params</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___validate_and_extract_params'>__validate_and_extract_params</span> <span class='id identifier rubyid_arguments'>arguments</span><span class='comma'>,</span> <span class='id identifier rubyid_valid_params'>valid_params</span>
+  <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='const'>Utils</span><span class='period'>.</span><span class='id identifier rubyid___listify'>__listify</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:h</span><span class='rbracket'>]</span>
+  <span class='id identifier rubyid_body'>body</span>   <span class='op'>=</span> <span class='kw'>nil</span>
+
+  <span class='id identifier rubyid_perform_request'>perform_request</span><span class='lparen'>(</span><span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_body'>body</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
+</div>
+
+    <div id="footer">
+  Generated on Tue Aug 12 16:32:18 2014 by
+  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.8.7.4 (ruby-2.1.2).
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,10 @@
+#stats.modal-container{style: 'display: none'}
+  %div
+    .modal-window.no-border-in-header
+      .modal-header-sophia
+        %h4= 'docs.stats.statistics'._
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+        .postponed-loading.grid-state-stats{'data-url' => '/grid_states/xxx/stats', 'data-empty-content' => spinner_icon256}

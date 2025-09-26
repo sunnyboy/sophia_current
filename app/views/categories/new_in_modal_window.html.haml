@@ -1,0 +1,5 @@
+= form_for(@category, :url => categories_path, :html => {remote: true, id: 'new-category-remote-form', :class => 'form-horizontal session-related', :method => 'post'}) do |f|
+
+  .hint= 'categories.modal_window_category_creation'._
+
+  = render 'form', :f => f

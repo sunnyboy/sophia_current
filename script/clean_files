@@ -1,0 +1,49 @@
+#!/bin/bash
+
+echo -n "Removing Fake S3 files ..."
+rm -rf ./tmp/s3fakeroot/sophia
+echo " [done]"
+
+
+echo -n "Removing the cache of files to be zipped..."
+rm -rf ./tmp/tmp/files_to_zip/*
+echo " [done]"
+
+
+echo -n "Removing zips ..."
+rm -rf ./tmp/zips/*
+echo " [done]"
+
+
+echo -n "Removing the local file cache ..."
+rm -rf ./tmp/common_local_file_cache/*
+echo " [done]"
+
+echo -n "Removing compiled assets ..."
+rm -rf ./tmp/cache/assets/*
+echo " [done]"
+
+
+echo -n "Removing the SASS cache ..."
+rm -rf ./tmp/cache/sass/*
+echo " [done]"
+
+echo -n "Removing logs ..."
+rm -rf ./log/*.log
+echo " [done]"
+
+echo -n "Removing thumbnails ..."
+rm -rf ./public/thumbnails/*
+echo " [done]"
+
+echo -n "Removing contact thumbnails ..."
+rm -rf ./public/contact_thumbnails/*
+echo " [done]"
+
+echo -n "Removing Elasticsearch data ..."
+rm -rf ./vendor/elasticsearch_data/elasticsearch_sophia/*
+echo " [done]"
+
+echo -n "Removing Elasticsearch logs ..."
+rm -rf ./vendor/elasticsearch_logs/*
+echo " [done]"

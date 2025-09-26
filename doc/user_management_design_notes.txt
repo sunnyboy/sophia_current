@@ -1,0 +1,39 @@
+
+== Models of importance: ==
+
+User
+Library
+Invitation
+Library
+Employment
+Share
+
+
+A normal user is created from an invitation once he arrives to the site
+  InvitationAcceptancesController
+
+
+An ad-hoc user record is created when a document is shared to him.
+If a second document is shared to the same email, the user record will be reused.
+
+  User.create_or_find_ad_hoc_user
+
+
+The main difference between normal users and ad-hoc users is that normal users are managed by invitations, and ad-hoc users are managed via shares.  Ad hoc users do not have roles. There is no concept of pausing membership for an ad hoc user, because there is actually no membership. Instead, you just destroy a share of the ad-hoc user, or all shares.
+
+But because you can only see a user in the user panel if an invitation exists (very-very bad design decision), invitations are also created for ad hoc users behind the scene. Here are the rules:
+
+An invitation library X is created for an ad hoc user when a document in library X is shared to him.
+
+An invitation library X is created for an ad hoc user when a Saved Query in library X is shared to him.
+
+An invitation is NOT created for an ad hoc user when a second document or a Saved Query in the same library is shared to him.
+
+If an existing ad hoc user is shared a document or a Saved Query in a new library, an invitation is created for him in this library.
+
+Once a user has no more document shares and no more Saved Query shares in a library, the invitation for this library is destroyed
+
+Once a user has no more document shares and no more Saved Query shares in all library, all invitations and the user record are destroyed.
+
+Because ad-hoc users are managed by shares, because Ad hoc users do not have roles and because there is no concept of pausing membership for an ad hoc user, the only functionality the Setup screen allows for an ad-hoc user is deleting the user. This is essentially the same as removing all shares for this user in the current library and removing him from this library (TO DO: test)
+

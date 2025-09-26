@@ -1,0 +1,62 @@
+%table.table.table-bordered.doc-stats
+  %thead
+    %tr
+      %th='docs.stats.stats'._
+      %th='docs.stats.rates'._
+
+      - @st.each_vat do |vat|
+        %th.right= "#{vat}%"
+
+      %th='docs.stats.project_sum'._
+
+  %tbody
+    %tr
+      %td='docs.stats.projects'._
+      %td='docs.stats.sum'._
+
+      - @st.each_vat do |vat|
+        %td.right.info= render_money @st.netto_sum_for_vat(vat)
+
+      %td='docs.stats.brutto'._
+
+    - if @st.amount_without_projects_present
+      %tr
+        %td.important
+          ='docs.stats.without_project'._
+
+        %td.right= render_money @st.netto_sum_for_project(nil)
+
+
+        - @st.each_vat do |vat|
+          %td.right.success= render_money @st.netto_for(vat, nil)
+
+        %td.right= render_money @st.brutto_sum_for_project(nil)
+
+
+    - @st.each_project do |project|
+
+      %tr
+        %td.important
+          = project.code_and_name
+
+        %td.right= render_money @st.netto_sum_for_project(project.id)
+
+
+        - @st.each_vat do |vat|
+          %td.right.success= render_money @st.netto_for(vat, project.id)
+
+        %td.right= render_money @st.brutto_sum_for_project(project.id)
+
+  %tr.warning
+    %td='docs.stats.total_netto'._
+    %td.right.important= render_money @st.total_netto
+
+    %td.right{colspan: @st.vat_count}='docs.stats.total_brutto'._
+
+    %td.right.important= render_money @st.total_brutto
+
+  %tr.error
+
+    %td.right{colspan: @st.vat_count + 2}='docs.stats.total_paid'._
+
+    %td.right.important= render_money @st.all_paid

@@ -1,0 +1,19 @@
+.row-fluid
+  .span12
+
+    = form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => { :method => :post, :class => 'form-horizontal session-related' }) do |f|
+
+      %fieldset
+        %legend= 'sophia.devise.forgot_password'._
+
+        .control-group{:class => error_class_for_field(f, :email)}
+          = f.label :email, 'sophia.devise.email'._, :class => 'control-label'
+          .controls
+            = f.email_field :email
+            = error_message_for_field
+
+        .form-actions
+          %button.btn.btn-primary{:type=>'submit'}= 'sophia.devise.send_password'._
+          = render "links"
+
+

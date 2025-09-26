@@ -1,0 +1,161 @@
+!!! 5
+%html
+  %head
+    %title
+      Sophia
+      = '[' + SOPHIA_VERSION + ']'
+    = stylesheet_link_tag    "application", :media => "all"
+    = javascript_include_tag "application"
+    %script{type: "text/javascript", src:"https://www.dropbox.com/static/api/1/dropins.js", id: "dropboxjs", 'data-app-key' => DROPBOX_APP_KEY}
+    = csrf_meta_tags
+  %body#with-navigation
+
+    .navbar.navbar-fixed-top
+      .navbar-inner
+        .container-fluid
+          %a.btn.btn-navbar{'data-toggle'=>"collapse", 'data-target'=>".nav-collapse"}
+            %span.icon-bar
+            %span.icon-bar
+            %span.icon-bar
+
+          %a.brand{:href=>'/', :tabindex=>200} Sophia
+          .nav-collapse
+            %ul.nav
+              = menu
+
+            %ul.nav.pull-left
+
+              - if @current_library && (can?(:manage, Contact) || can?(:manage, Project) || can?(:manage, Category))
+                %li.dropdown{:tabindex=>222}
+                  %a.dropdown-toggle{:href=>"#", 'data-toggle'=>"dropdown"}
+                    = 'navigation.attributes'._
+                    %b.caret
+                  %ul.dropdown-menu
+                    = attributes_submenu
+
+            - if user_signed_in? && controller_name != 'searches'
+              %form.navbar-search.pull-right{action: search_path}
+                = text_field_tag(:q, params[:q], class: "search-query nav-search-query", placeholder: "search.placeholder"._)
+
+
+
+            %ul.nav.pull-right
+              %li.dropdown{:tabindex=>222}
+                %a.dropdown-toggle{:href=>"#", 'data-toggle'=>"dropdown"}
+                  = I18n.locale
+                  %b.caret
+                %ul.dropdown-menu
+                  - (SUPPORTED_LANGUAGES - [I18n.locale]).each do |lang|
+                    %li
+                      %a= link_to lang, language_path(:lang => lang), :method => :put
+
+            - if user_signed_in?
+
+              - unless showing_public_document_in_a_library_different_from_the_document_library?(@doc)
+
+                %ul.nav.pull-right
+                  %li.dropdown{:tabindex=>222}
+
+                    - if @current_library
+
+                      %a.dropdown-toggle{href: "#",
+                          class: 'stooltip',
+                          title: "#{current_user.name} <#{current_user.email}>",
+                          'data-delay' => 700,
+                          'data-toggle' => 'tooltip',
+                          'data-placement'=> 'left',
+                          'data-trigger'  => 'hover'}
+
+                        = render_library_name_and_role @current_library, @current_user
+                        %b.caret
+                    - else
+
+                      %a.dropdown-toggle{href: "#", 'data-toggle'=>"dropdown"}
+                        = 'navigation.choose_library'._
+                        %b.caret
+
+
+                    %ul.dropdown-menu
+
+                      - @administered_libraries.each do |library|
+                        = change_library_context_link library
+                      - if @administered_libraries.size > 0 && @non_administered_libraries.size > 0
+                        %li.divider
+                      - @non_administered_libraries.each do |library|
+                        = change_library_context_link library
+                      = new_library_menu_item
+
+                      %li.divider
+
+                      %li
+                        = link_to 'layout.profile'._, edit_profile_path
+                      %li
+                        =link_to 'navigation.groups'._, groups_path
+                      %li
+                        =link_to 'sophia.devise.sign_out'._, logout_path, :method => :delete
+
+
+                -# %ul.nav.pull-right
+                -#   %li.dropdown{:tabindex=>220}
+                -#     %a.dropdown-toggle{:href=>"#", 'data-toggle'=>"dropdown"}
+                -#       - if @current_library
+                -#         = render_library_name_and_role @current_library, @current_user
+                -#       - else
+                -#         = 'navigation.choose_library'._
+
+                -#       %b.caret
+                -#     %ul.dropdown-menu
+                -#       - @administered_libraries.each do |library|
+                -#         = change_library_context_link library
+                -#       - if @administered_libraries.size > 0 && @non_administered_libraries.size > 0
+                -#         %li.divider
+                -#       - @non_administered_libraries.each do |library|
+                -#         = change_library_context_link library
+                -#       = new_library_menu_item
+
+
+            - elsif ad_hoc_session? && @current_library
+
+              %ul.nav.pull-right
+                %li.dropdown
+                  %a.dropdown-toggle{:href=>"#", 'data-toggle'=>"dropdown"}
+                    = @current_library.name
+
+                    %b.caret
+                  %ul.dropdown-menu
+                    - @libraries.each do |library|
+                      = change_library_context_link_ad_hoc library
+                    %li
+                      = link_to 'ad_hoc_session.register_to_have_more_access'._, new_registration_path(:user)
+
+              %ul.nav.pull-right
+                %li
+                  = link_to 'ad_hoc_session.register'._(email: @ah_user.email), new_registration_path(:user)
+
+
+            - else
+              %p.navbar-text.pull-right
+                =link_to 'sophia.devise.sign_in'._, new_user_session_path
+
+
+
+
+    .container-fluid
+      = yield :breadcrumb
+      = yield :fixed_top_doc_row
+
+      - if flash[:notice] || flash[:alert] || flash[:info]
+        .row-fluid.flash-line
+          .span12
+            - [[:notice, 'alert-success'], [:alert, 'alert-error'], [:info, 'alert-info']].each do |alert_type, klass|
+              - if flash[alert_type]
+                .alert{class: klass}
+                  .close ×
+                  = flash[alert_type]
+
+      = yield
+      .row
+        .span12
+          .footer
+
+

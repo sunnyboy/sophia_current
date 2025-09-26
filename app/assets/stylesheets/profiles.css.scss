@@ -1,0 +1,28 @@
+// Place all the styles related to the Roles controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+#auto-sharing-and-profile{
+  min-width: 1003px;
+  #profile{float: left; margin-right: 100px}
+}
+
+#profile{
+  width: 100%;
+  .hint{
+    margin-left: 180px;
+    margin-bottom: 5px;
+  }
+}
+
+// form.form-horizontal.profile-form{
+#profile{
+
+}
+.password-controls div.progress{
+  display: inline-block;
+  width: 216px;
+  margin-bottom: 0px;
+  margin-left: 20px;
+  vertical-align: middle;
+}

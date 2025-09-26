@@ -1,0 +1,34 @@
+<html>
+<head>
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+  <script src="https://raw.github.com/warpech/jquery-handsontable/master/dist/jquery.handsontable.full.js"></script>
+  <link rel="stylesheet" media="screen" href="https://raw.github.com/warpech/jquery-handsontable/master/dist/jquery.handsontable.full.css">
+</head>
+<body>
+<div id="dataTable"></div>
+<script>
+  var data = [
+    ["", "Колонка адын", "Колонка два", "Колонка три", "Колонка четыре", "Ишо", "И ишо"],
+    ["2000", 10, 11, 12, 13],
+    ["2001", 20, 11, 14, 13],
+    ["2002", 30, 15, 12, 13],
+    ["2003", 10, 11, 12, 13],
+    ["2004", 20, 11, 14, 13],
+    ["2005", 30, 15, 12, 13],
+    ["2006", 10, 11, 12, 13],
+    ["2007", 20, 11, 14, 13],
+    ["2008", 30, 15, 12, 13],
+    ["2009", 30, 15, 12, 13],
+    ["2010", 30, 15, 12, 13],
+    ["2011"],
+    ["2012"],
+
+  ];
+  $("#dataTable").handsontable({
+    data: data,
+    startRows: 16,
+    startCols: 18
+  });
+</script>
+</body>
+</html>

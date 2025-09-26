@@ -1,0 +1,10 @@
+#modal-new-category.modal-container{style: 'display: none'}
+  %div
+    .modal-window.no-border-in-header
+      .modal-header-sophia
+        %h4= 'categories.new'._
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+        .postponed-loading.grid-state-stats{'data-url-source' => '/categories/new', 'data-empty-content' => spinner_icon256, 'data-focus' => '#category_code'}

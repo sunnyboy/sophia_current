@@ -1,0 +1,73 @@
+<%= grid(@users_grid, :show_filters => :no) do |g|
+
+  if Rails.env.development? || current_user.super_admin?
+    g.column :name => 'id', attribute: 'id' do |user|
+      user.id
+    end
+  end
+
+
+  g.column name: 'user.field.name'._, attribute: 'name'
+
+  g.column :name => 'user.field.email'._, :attribute  => 'email'
+
+
+  if can?(:change_roles, Employment)
+    g.column :name => 'user.field.role'._ do |user|
+      if user.ad_hoc?
+        content_tag :span, 'ad_hoc_shares.ad_hoc'._, :class => 'label label-inverse'
+      else
+        user_role_picker(user, @library, editable: can?(:change_roles_of, user.role_for(@library)) )
+      end
+    end
+  end
+
+  if can?(:sign_in_as, @current_library)
+    g.column  do |user|
+      unless user.ad_hoc?
+        link_to(
+          content_tag(:i, '', :class=>"icon-user icon-white") + ' ' + 'users.relogin'._(name: user.name),
+          relogin_path(user.id),
+          :class => 'btn btn-mini btn-warning',
+          :method => :put,
+          :confirm => 'users.are_you_sure_relogin'._(name: user.name)
+        ) +  ' '
+      end
+    end
+  end
+
+  if can?(:pause_or_restart_memberships, Library)
+    g.column  do |user|
+      if ! user.ad_hoc? && can?(:pause_or_restart_memberships, user)
+        if employment = user.employment_for(@library)
+          label, button_style = employment.active? ? ['employments.pause', 'btn-danger pause-button'] : ['employments.reactivate', 'btn-success reactivate-button']
+
+          link_to(
+            content_tag(:i, '', :class=>"icon-play icon-white") + ' ' + label._,
+            employment_path(employment, from_users: 1),
+            :class => 'btn btn-mini ' + button_style,
+            :method => :put
+          )
+
+        end
+      end
+    end
+  end
+
+  if can?(:delete_memberships, Library)
+    g.column do |user|
+
+      if can?(:delete_memberships, user) && (employment = user.employment_for(@library))
+        link_to(
+          content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'employments.delete'._,
+          employment_path(employment, from_users: 1),
+          :class => 'btn btn-mini btn-danger delete-button',
+          :method => :delete,
+          :confirm => 'employments.delete_confirm'._(:library => @library.name)
+        )
+      end
+    end
+
+  end
+end -%>
+

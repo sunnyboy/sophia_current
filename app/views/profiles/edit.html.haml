@@ -1,0 +1,72 @@
+= breadcrumb ['profiles.profile'._ ]
+
+#auto-sharing-and-profile.well
+
+  #profile
+    = nested_form_for(@user, :url => profile_path, :method => :put, :html => {:class => 'form-horizontal profile-form'}) do |f|
+
+      %fieldset.general-profile
+        %legend= 'profiles.edit'._
+
+        .control-group{:class => error_class_for_field(f, :name)}
+          = f.label :name, 'user.field.name'._, :class => 'control-label'
+          .controls
+            = f.text_field :name, id: 'username'
+            = error_message_for_field
+
+        - if @user.unconfirmed_email
+          .hint='emails.still_valid'._
+
+
+        .control-group{:class => error_class_for_field(f, :email)}
+          - label = @user.unconfirmed_email ? 'user.field.old_email' : 'user.field.email'
+          = f.label :email, label._, :class => 'control-label'
+          .controls
+            = f.text_field :email, class: 'on-fly-validation', type: 'email'
+            %span.help-inline#email-on-fly-validation
+            = error_message_for_field
+
+        - if @user.unconfirmed_email
+          .hint='emails.waiting_for_confirmation'._
+
+        - if @user.unconfirmed_email
+          .control-group{:class => error_class_for_field(f, :email)}
+            = f.label :email, 'user.field.unconfirmed_email'._, :class => 'control-label'
+            .controls
+              %input{type: 'text', value: @user.unconfirmed_email, disabled: 1}
+              = link_to 'emails.revert_to_old_address'._, revert_email_profile_path, class: 'btn btn-mini btn-danger', method: :post
+
+
+        .control-group#start-changing-password-block
+          %label
+          .controls
+            %a#start-changing-password.btn.btn-info.btn-small{href: '#'}= 'profiles.change_password'._
+
+
+        #password-block.control-group{:class => error_class_for_field(f, :password), style: 'display:none'}
+          = f.label :password, 'user.field.password'._, :class => 'control-label'
+          .controls.password-controls
+            = f.password_field :password, autocomplete: "off", placeholder: 'user.password_placeholder'._, id: 'password'
+            = error_message_for_field
+
+
+        #password-confirmation-block.control-group{:class => error_class_for_field(f, :password_confirmation), style: 'display:none'}
+          = f.label :password_confirmation, 'user.field.password_confirmation'._, :class => 'control-label'
+          .controls
+            = f.password_field :password_confirmation, autocomplete: "off", placeholder: 'user.confirm_password_placeholder'._, id: 'password-confirmation'
+            %span.help-inline#password-confirmation-does-not-concide{style: 'display: none'}= 'profiles.password_confirmation_does_not_match'._
+            %span.help-inline#password-confirmation-concides{style: 'display: none'}= 'profiles.password_confirmation_matches'._
+            = error_message_for_field
+
+
+
+        = render :partial => 'telephones/form', :locals => {:f => f}
+
+        = render :partial => 'addresses/form', :locals => {:f => f}
+
+        .form-actions
+          %button#submit-profile.btn.btn-primary{:type=>'submit'}='submit'._
+
+
+  .clear
+

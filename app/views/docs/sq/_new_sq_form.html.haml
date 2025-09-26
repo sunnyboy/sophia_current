@@ -1,0 +1,14 @@
+.new-sq-form
+  - if max = @current_user_or_adhoc.maximum_number_of_own_saved_queries_for_library_reached?(@current_library)
+    %p.text-error= 'saved_queries.maximum_number_of_own_saved_queries_for_library_reached'._(:n => max)
+  - else
+    = form_for @saved_query, :url => saved_queries_path, :html => { :class => 'sq-save-form', 'autocomplete' => 'off'} do |f|
+
+      - unless @doc
+        .input-prepend.new-sq-control
+          = save_sq_button f, @free_mode, @current_library
+
+      #dynamic-sq-validation-error-message{:style => 'display: none'}
+        .clear
+        .text-error= 'saved_queries.name_taken_short'._
+      = dump_filter_parameters_as_hidden_fields(@docs_grid)

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+echo "Unicorn:"
+./script/is_unicorn_running
+echo
+
+echo "Sidekiq:"
+./script/is_sidekiq_running
+echo
+
+echo "Elastic:"
+./script/is_elastic_running

@@ -1,0 +1,23 @@
+#grid-settings.modal-container{style: 'display: none'}
+  %div
+    .modal-window
+      .modal-header-sophia
+        %h4= @hcc_decorator.title_for_configuration_window
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+        = form_for(@hcc, :as => :hcc) do |f|
+          .left-panel
+            - HideColumnConfiguration::FIELDS[0..10].each do |field|
+              %p
+                = show_hide_column_setting(@hcc, field)
+
+          .right-panel
+            - HideColumnConfiguration::FIELDS[11..-1].each do |field|
+              %p
+                = show_hide_column_setting(@hcc, field)
+
+          .clear
+          .buttons
+            %button.btn.btn-primary{:type=>"submit"}= 'docs.settings.save_and_reload'._

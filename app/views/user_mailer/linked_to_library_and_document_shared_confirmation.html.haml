@@ -1,0 +1,20 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @share_to_user.name)
+    - url = open_doc_url(@doc, :only_path => false)
+    %p= 'mail.shares.document_shared'._(:user => @sharer.name, :document => @doc.name, :url => url).html_safe
+
+    %p= 'mail.invitation.you_have_been_added_on_doc_sharing'._(:role => readable_role_name_for_role_id(@share_to_user.role_for(@library)), :library => @library.name)
+
+    - unless @message.to_s.blank?
+      %p= @message.to_html.html_safe
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

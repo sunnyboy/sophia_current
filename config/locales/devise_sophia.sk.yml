@@ -1,0 +1,18 @@
+sk:
+  sophia:
+    devise:
+
+      sign_in: Prihlásiť
+      sign_out: Odhlásiť sa
+      email: Email
+      password: Heslo
+      remember_me: Zapamätaj si ma
+      signup: Zaregistrovať sa
+      confirm_password: Potvrdiť heslo
+      send_password: Pošlite mi resetovať heslo pokyny
+      forgot_password: Zabudli ste heslo?
+      change_password: Zmeniť heslo
+      confirm_new_password: Potvrdiť nové heslo
+      didnt_receive_confirmation: "Znova odoslať potvrdzovací e-mail"
+      resend: "Znovu poslať"
+      resend_instructions: "Znovu poslať"

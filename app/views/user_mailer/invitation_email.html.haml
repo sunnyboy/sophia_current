@@ -1,0 +1,17 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @invitation.name)
+    %p= 'mail.invitation.x_invites_y'._(:name => @invitation.invited_by.name, :library => @library.name)
+    %p
+      = 'mail.invitation.follow_link'._
+      - inv_url = invitation_acceptance_url(@invitation.code, :only_path => false)
+      = link_to inv_url, inv_url
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

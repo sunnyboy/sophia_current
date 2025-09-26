@@ -1,0 +1,7 @@
+source 'https://rubygems.org'
+
+gem 'em-websocket'
+gem 'em-http-server'
+gem 'daemons'
+gem 'eventmachine', '1.0.8'
+

@@ -1,0 +1,14 @@
+= form_for(link, as: :link, url: doc_document_links_path(@doc), remote: true, html: {class: 'one-document-link-form remote-form-which-can-return-access-denied', id: "new-document-link-form", 'data-update-target' => link.to_dom_id, style: 'display: none'}) do |f|
+  .one-document-link{id: link.to_dom_id}
+
+    .line
+      .doc-name-section
+        .input-append
+          = f.text_field(:target_document_id, id: 'link-target-document-id-input', class: 'input-small link-target-document-id', placeholder: 'document_links.enter_target_document_id'._) + button_tag('document_links.do_add'._, class: 'btn disabled', id: 'link-target-document-id-button')
+
+        %i.icon-search#open-doc-picker{'data-document-id' => @doc.id}
+
+      %i#cancel-new-document-form.icon-remove-sign
+
+    .line
+      = f.text_field :comment, class: 'input-small link-note', id: 'new-link-note', placeholder: 'document_links.enter_note'._

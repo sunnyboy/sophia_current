@@ -1,0 +1,22 @@
+- if can? :share, @doc
+  - style = @doc.public? ? nil : 'display: none'
+  = form_for(Share.new, :as => :share, :url => doc_shares_path(@doc), :html => {:method => 'post', :class => 'sharing', :id => 'sharing-form', :style => style}) do |f|
+    = hidden_field_tag 'grid_state_id', @grid_state_id
+    = hidden_field_tag 'gl', params[:gl]
+    .share-picker
+      = f.select :user_id, options_for_select(@users_of_this_library.map{|user| [user_name_and_role_and_email(user, @current_library), user.id]}), {:include_blank => true}, {:class => 'combobox share-combobox', :placeholder => 'docs.choose_person_to_share'._, 'data-can-share-ad-hoc' => can?(:share_ad_hoc, @doc)}
+
+      %button.btn.pull-right.share-button.disabled{:type=>"submit", :tabindex=>125}= 'docs.share'._
+    .clear
+
+    .user-in-another-library{:style => 'display: none'}
+      = 'shares.user_found_in_another_library'._
+      %span.name
+      &lt;
+      %span.email
+      &gt;
+
+
+    = f.text_area(:message, :rows=>3, :class => 'share-message', :style => 'display: none', :placeholder => 'shares.add_share_message'._)
+
+  = render :partial => 'docs/edit/authored_shares'

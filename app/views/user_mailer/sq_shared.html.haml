@@ -1,0 +1,23 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @recipient_name)
+
+    %p
+      = 'mail.sq.shared'._(:user => @share_owner_name, :sq => @saved_query_name, :library => @library_name, :sq_url => @sq_url).html_safe
+
+      - if @share[:message].blank?
+        \.
+      - else
+        = 'mail.batch_share_email.with_message'._
+        %br
+        %i= @share[:message].html_safe
+
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._

@@ -1,0 +1,4 @@
+#!/bin/sh
+
+cd ./sophia_websocket_server && bundle exec ./control_sophia_websocket_server.rb run
+

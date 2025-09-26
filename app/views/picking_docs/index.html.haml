@@ -1,0 +1,27 @@
+= render 'docs/slider_with_sq_links'
+
+.doc-index
+
+  .top-doc-row
+
+    = breadcrumb_internal @breadcrumb, additional_css_class: 'non-greedy'
+
+    .top-doc-controls
+
+      .btn-group.sq-filter-popup-for-doc-picker
+        %a.btn.btn-small.toggle-filters{:href=>"#", class: toggle_filters_button_state }
+          %i.icon-search
+          = 'docs.filters'._
+        %a.btn.btn-small.dropdown-toggle{'data-toggle'=>"dropdown", :href=>"#"}
+          %span.caret
+        = render 'docs/sq_filter_popup'
+
+  = render partial:  'docs/grid'
+
+  #sq-and-filters-section{style: filters_visibility}
+
+    = render partial: 'docs/sq'
+
+  - if @docs_grid
+
+    = render_grid(@docs_grid)

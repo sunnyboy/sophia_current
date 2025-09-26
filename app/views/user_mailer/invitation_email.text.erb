@@ -1,0 +1,10 @@
+<%= 'mail.invitation.hello'._(:name => @invitation.name) %>
+
+<%= 'mail.invitation.x_invites_y'._(:name => @invitation.invited_by.name, :library => @library.name) %>
+
+
+<%  inv_url = invitation_acceptance_url(@invitation.code, :only_path => false) %>
+<%= 'mail.invitation.follow_link'._%> <%= inv_url %>.
+
+<%= 'mail.invitation.bye'._%>
+<%= 'mail.invitation.sophia_team'._%>

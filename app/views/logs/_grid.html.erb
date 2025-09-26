@@ -1,0 +1,25 @@
+<%= grid(@events) do |g|
+
+  g.column :name => 'event.field.created_at'._, :attribute  => 'created_at', :auto_reload => true do |rec|
+    render_date rec.created_at
+  end
+
+  g.column :name => 'event.field.subject_type'._          , :auto_reload => true, :attribute  => 'subject_type_copy',   custom_filter: :auto
+  g.column :name => 'event.field.subject_id'._            , :auto_reload => true, :attribute  => 'subject_id'
+  g.column :name => 'event.field.subject_description'._   , :auto_reload => true, :attribute  => 'subject_description'
+
+  g.column :name => 'event.field.action'._                , :auto_reload => true, :attribute  => 'action',              custom_filter: :auto
+
+  g.column :name => 'event.field.recipient_type'._        , :auto_reload => true, :attribute  => 'recipient_type_copy', custom_filter: :auto
+  g.column :name => 'event.field.recipient_id'._          , :auto_reload => true, :attribute  => 'recipient_id'
+  g.column :name => 'event.field.recipient_description'._ , :auto_reload => true, :attribute  => 'recipient_description'
+
+  g.column :name => 'event.field._object_type'._           , :auto_reload => true, :attribute  => '_object_type_copy',    custom_filter: :auto
+  g.column :name => 'event.field._object_id'._             , :auto_reload => true, :attribute  => '_object_id'
+  g.column :name => 'event.field._object_description'._    , :auto_reload => true, :attribute  => '_object_description'
+
+  g.column :name => 'event.field.cause_type'._            , :auto_reload => true, :attribute  => 'cause_type_copy',     custom_filter: :auto
+  g.column :name => 'event.field.cause_id'._              , :auto_reload => true, :attribute  => 'cause_id'
+  g.column :name => 'event.field.cause_description'._     , :auto_reload => true, :attribute  => 'cause_description'
+
+end%>

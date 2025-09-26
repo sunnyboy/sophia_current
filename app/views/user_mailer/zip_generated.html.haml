@@ -1,0 +1,18 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @user.name)
+
+    %p
+      = 'zip_requests.zip_ready'._
+      - url = zip_url(id: @zip_request_id, ids_hash: @ids_hash)
+      = link_to url, url
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+PIDFILE="/home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid"
+
+
+if [ -e $PIDFILE ]
+then
+  cat $PIDFILE
+else
+  echo 'Nope'
+fi

@@ -1,0 +1,10 @@
+select.ui-timepicker-select{
+  width: 200px;
+}
+
+/*.ui-datepicker-title, .ui-timepicker-div,*/
+
+.ui-widget-header.ui-helper-clearfix.ui-corner-all, .ui-datepicker{
+  border: 1px solid #cccccc;
+
+}

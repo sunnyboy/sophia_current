@@ -1,0 +1,31 @@
+#bulk-sharing.modal-container{style: 'display: none'}
+  %div
+    .modal-window
+      .modal-header-sophia
+        %h4= 'docs.bulk_sharing'._.html_safe
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+
+        = form_for Share.new, :as => :share, method: :put, url: doc_bulk_shares_path, html: {remote: true, :id => 'sharing-form', class: 'sharing form-horizontal bulk-edit'} do |f|
+
+          .share-picker-panel
+            %input.selected-ids-input{type: 'hidden', name: 'selected_ids'}
+
+            .share-picker-bs
+              = f.select :user_id, options_for_select(@users_of_this_library.map{|user| [user_name_and_role_and_email(user, @current_library), user.id]}), {:include_blank => true}, {:id => 'share-user-id-bs', :class => 'combobox share-combobox-bs', :placeholder => 'docs.choose_person_to_share_docs'._, 'data-can-share-ad-hoc' => 1}
+
+
+            .user-in-another-library-bs.reddish-warning{:style => 'display: none'}
+              = 'shares.user_found_in_another_library'._
+              %span.name
+              &lt;
+              %span.email
+              &gt;
+
+
+            = f.text_area(:message, :rows=>4, :class => 'share-message-bs', :style => 'display: none', :placeholder => 'shares.add_share_message_docs'._)
+
+          .buttons
+            %button.submit-bulk-something.share-button-bs.btn.disabled{:type=>"submit"}= 'docs.share'._

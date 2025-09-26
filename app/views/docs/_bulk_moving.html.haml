@@ -1,0 +1,28 @@
+#bulk-moving.modal-container{style: 'display: none'}
+  %div
+    .modal-window
+      .modal-header-sophia
+        %h4
+          %span.copy-related= 'documents.copy'._
+          %span.move-related= 'documents.move'._
+          %span.bulk-edit-number
+          = 'documents._documents'._
+          = 'documents.to_library'._
+
+        %a.close-modal-window{href: "#"}
+          %i.icon-remove
+        .clear
+      .modal-body-sophia
+
+        = form_for :foo, method: :put, url: doc_moves_path, html: {remote: true, :id => 'moving-form', class: 'form-horizontal bulk-edit'} do |f|
+
+          %input.selected-ids-input{type: 'hidden', name: 'selected_ids'}
+          %input.copying-or-moving{type: 'hidden', name: 'copying_or_moving'}
+
+          .library-picker-panel
+
+            = select_tag 'library_id', options_for_select(libraries_to_which_moving_is_allowed.map{|l| [l.name, l.id]}, DocumentFile::DEFAULT_CURRENCY)
+
+          .buttons
+            %button.submit-bulk-something.btn.copy-related{:type=>"submit"}= 'documents.copy'._
+            %button.submit-bulk-something.btn.move-related{:type=>"submit"}= 'documents.move'._

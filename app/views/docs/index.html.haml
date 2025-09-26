@@ -1,0 +1,132 @@
+= render 'docs/stats_modal_window'
+
+= render 'docs/new'
+
+#waiting-layer{style: 'display: none'}
+  =spinner_icon400
+
+
+- if can?(:batch_edit_docs, DocumentBase)
+  = render 'docs/bulk_editing'
+
+- if can?(:batch_share_docs, DocumentBase)
+  = render 'docs/bulk_sharing'
+
+- if can?(:move_docs, DocumentBase)
+  = render 'docs/bulk_moving'
+
+
+= render 'docs/grid_settings'
+
+= render 'docs/slider_with_sq_links'
+
+.doc-index
+
+  .top-doc-row
+
+    = breadcrumb_internal @breadcrumb, additional_css_class: 'non-greedy'
+
+    .top-doc-controls
+
+      .btn-group
+        %a.btn.btn-small.toggle-filters{:href=>"#", class: toggle_filters_button_state }
+          %i.icon-search
+          = 'docs.filters'._
+        %a.btn.btn-small.dropdown-toggle{'data-toggle'=>"dropdown", :href=>"#"}
+          %span.caret
+        = render 'docs/sq_filter_popup'
+
+
+      = render partial: 'docs/new_files_buttongroup'
+
+      .btn-group.gallery-grid-switcher
+        %a.btn.btn-small.disabled{:href=>"#"}
+          %i.icon-align-justify
+          = 'docs.grid'._
+        = link_to content_tag(:i, '', class: "icon-th icon-black") + ' ' + 'docs.gallery'._, galleries_path(page: params[:docs].try(:[], :page)), class: 'btn btn-small add-grid-state-arg', tabindex: 10
+
+
+  = render partial:  'docs/grid'
+
+  = hidden_field_tag 'grid_state_id', controller.gs.id, id: 'grid-state-id'
+
+  #sq-and-filters-section{style: filters_visibility}
+
+    = render partial: 'docs/sq'
+
+  - if @docs_grid
+
+    .btn-group.bulk-action-button
+      %a.btn.btn-small.button-for-selected-checkboxes{'data-toggle'=>"dropdown", :href=>"#"}
+        %i.icon-hand-right.icon-black
+        = 'documents.actions'._
+        %span.selected-counter
+      %a.btn.btn-small.dropdown-toggle{'data-toggle'=>"dropdown", :href=>"#"}
+        %span.caret
+      %ul.dropdown-menu
+        - if can?(:batch_edit_docs, DocumentBase)
+          %li
+            %a.bulk-button{:href => "#",  'data-modal-window' => '#bulk-editing.modal-container'}
+              = 'documents.edit_selected'._
+
+
+        - if can?(:batch_share_docs, DocumentBase)
+          %li
+            %a.bulk-button{:href => "#", 'data-modal-window' => '#bulk-sharing.modal-container'}
+              = 'documents.share_selected'._
+
+        - if can?(:move_docs, DocumentBase)
+
+          %li
+            %a.bulk-button#move-docs{:href => "#", 'data-modal-window' => '#bulk-moving.modal-container'}
+              = 'documents.move_selected'._
+          %li
+            %a.bulk-button#copy-docs{:href => "#", 'data-modal-window' => '#bulk-moving.modal-container'}
+              = 'documents.copy_selected'._
+
+        %li#ignore-selected-element
+          = link_to('documents.ignore_selected'._, '',
+            :class            => 'bulk-action-link',
+            'data-my-confirm' => 'docs.ignore_all_confirm'._ ,
+            'data-my-action'  => doc_bulk_ignores_path)
+
+        %li
+          = link_to('documents.delete_selected'._, '',
+            :class            => 'bulk-action-link',
+            'data-my-confirm' => 'docs.delete_all_confirm'._ ,
+            'data-my-action'  => doc_bulk_deletions_path)
+
+        - if @sq
+          %li
+            = link_to('saved_queries.exclude_docs'._, '',
+              :class => 'bulk-action-link',
+              'data-my-confirm' => 'saved_queries.exclude_docs_confirm'._ ,
+              'data-my-action' => saved_query_bulk_exclusions_path(@sq))
+
+    .pull-right
+      .btn-toolbar
+        .btn-group
+
+          %a#open-stats.btn.btn-primary.btn-mini.btn-info{:tabindex => 80}
+            %i.icon-th-list.icon-white
+            = 'docs.stats.stats'._
+
+          %a.btn.btn-primary.btn-mini.btn-info.wg-external-csv-export-button{'data-grid-name' => 'docs', :tabindex => 80}
+            %i.icon-download.icon-white
+            = 'docs.export.csv'._
+
+
+          = link_to (content_tag(:i, '', :class=>"icon-download icon-white") + ' ' + 'docs.export.zip'._), zip_requests_path, class: 'btn btn-primary btn-mini btn-info add-grid-state-arg', method: 'post', tabindex: 85
+
+    .pull-right.wrench
+
+      %a#open-grid-settings{:tabindex => 80, :href=>"#"}
+        %i.icon-wrench.icon-black{'data-toggle'=> 'tooltip',  'data-trigger' => 'hover',  'title'=> 'docs.show_hide_columns'._, :class => 'stooltip'}
+
+
+    .clear
+
+    = form_for :bulk_action, :method => :delete, :url => doc_bulk_deletions_path, :html => {:id => 'bulk-form'} do
+      = render_grid(@docs_grid)
+
+    #selected_docs{'data-selected-docs' => ids_remembered_as_selected(@current_user_or_adhoc, @docs_grid)}

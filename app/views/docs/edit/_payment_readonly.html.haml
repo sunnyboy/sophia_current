@@ -1,0 +1,20 @@
+
+.one-payment.one-payment-readonly{id: payment.to_dom_id}
+
+  .line
+    %input.input-small.date-control{type: "text", value: payment.paid_on, readonly: "readonly"}
+
+
+    %input.input-small.amount.paid-date-amount{type: "text", value: payment.amount, readonly: "readonly"}
+
+    - payment_type = payment.payment_type.name if payment.payment_type
+    %input.input-small.payment-type{type: "text", value: payment_type, readonly: "readonly"}
+
+
+  .line
+
+    - contact = payment.contact.name if payment.contact
+    %input.input-small.contacts{type: "text", value: contact, readonly: "readonly"}
+
+  .line
+    %input.input-small.payment-note{type: "text", value: payment.note, readonly: "readonly"}

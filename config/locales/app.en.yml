@@ -1,0 +1,1117 @@
+en:
+
+  date:
+    abbr_day_names:
+    - Sun
+    - Mon
+    - Tue
+    - Wed
+    - Thu
+    - Fri
+    - Sat
+    abbr_month_names:
+    -
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
+    day_names:
+    - Sunday
+    - Monday
+    - Tuesday
+    - Wednesday
+    - Thursday
+    - Friday
+    - Saturday
+    formats:
+      default: ! '%d-%m-%Y'
+      long: ! '%d %B %Y'
+      short: ! '%d %b'
+    month_names:
+    -
+    - January
+    - February
+    - March
+    - April
+    - May
+    - June
+    - July
+    - August
+    - September
+    - October
+    - November
+    - December
+    order:
+    - :day
+    - :month
+    - :year
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: about 1 hour
+        other: about %{count} hours
+      about_x_months:
+        one: about 1 month
+        other: about %{count} months
+      about_x_years:
+        one: about 1 year
+        other: about %{count} years
+      almost_x_years:
+        one: almost 1 year
+        other: almost %{count} years
+      half_a_minute: half a minute
+      less_than_x_minutes:
+        one: less than a minute
+        other: less than %{count} minutes
+      less_than_x_seconds:
+        one: less than 1 second
+        other: less than %{count} seconds
+      over_x_years:
+        one: over 1 year
+        other: over %{count} years
+      x_days:
+        one: 1 day
+        other: ! '%{count} days'
+      x_minutes:
+        one: 1 minute
+        other: ! '%{count} minutes'
+      x_months:
+        one: 1 month
+        other: ! '%{count} months'
+      x_seconds:
+        one: 1 second
+        other: ! '%{count} seconds'
+    prompts:
+      day: Day
+      hour: Hour
+      minute: Minute
+      month: Month
+      second: Seconds
+      year: Year
+  errors: &errors
+    format: ! '%{attribute} %{message}'
+    messages:
+      accepted: must be accepted
+      blank: can't be blank
+      confirmation: doesn't match confirmation
+      empty: can't be empty
+      equal_to: must be equal to %{count}
+      even: must be even
+      exclusion: is reserved
+      greater_than: must be greater than %{count}
+      greater_than_or_equal_to: must be greater than or equal to %{count}
+      inclusion: is not included in the list
+      invalid: is invalid
+      less_than: must be less than %{count}
+      less_than_or_equal_to: must be less than or equal to %{count}
+      not_a_number: is not a number
+      not_an_integer: must be an integer
+      odd: must be odd
+      record_invalid: ! 'Validation failed: %{errors}'
+      taken: has already been taken
+      too_long:
+        one: is too long (maximum is 1 character)
+        other: is too long (maximum is %{count} characters)
+      too_short:
+        one: is too short (minimum is 1 character)
+        other: is too short (minimum is %{count} characters)
+      wrong_length:
+        one: is the wrong length (should be 1 character)
+        other: is the wrong length (should be %{count} characters)
+    template:
+      body: ! 'There were problems with the following fields:'
+      header:
+        one: 1 error prohibited this %{model} from being saved
+        other: ! '%{count} errors prohibited this %{model} from being saved'
+  helpers:
+    select:
+      prompt: Please select
+    submit:
+      create: Create %{model}
+      submit: Save %{model}
+      update: Update %{model}
+  number:
+    currency:
+      format:
+        delimiter: ! ','
+        format: ! '%u%n'
+        precision: 2
+        separator: .
+        significant: false
+        strip_insignificant_zeros: false
+        unit: £
+    format:
+      delimiter: ! ','
+      precision: 3
+      separator: .
+      significant: false
+      strip_insignificant_zeros: false
+    human:
+      decimal_units:
+        format: ! '%n %u'
+        units:
+          billion: Billion
+          million: Million
+          quadrillion: Quadrillion
+          thousand: Thousand
+          trillion: Trillion
+          unit: ''
+      format:
+        delimiter: ''
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: ! '%n %u'
+        units:
+          byte:
+            one: Byte
+            other: Bytes
+          gb: GB
+          kb: KB
+          mb: MB
+          tb: TB
+    percentage:
+      format:
+        delimiter: ''
+    precision:
+      format:
+        delimiter: ''
+  support:
+    array:
+      last_word_connector: ! ', and '
+      two_words_connector: ! ' and '
+      words_connector: ! ', '
+  time:
+    am: am
+    formats:
+      default: ! '%a, %d %b %Y %H:%M:%S %z'
+      short: ! '%d %b %H:%M'
+      long:  "%d %b %Y %H:%M"
+
+    pm: pm
+
+  global: global
+
+  folders:
+    folders: Smart Folders
+    all: All Smart Folders
+
+  # remove these aliases after 'activemodel' and 'activerecord' namespaces are removed from Rails repository
+  activemodel:
+    errors:
+      <<: *errors
+  activerecord:
+    errors:
+      <<: *errors
+
+
+  tags:
+    tags: Tags
+
+  or: or
+
+  submit: Submit
+  confirm: Confirm
+  cancel: Cancel
+  ok: OK
+  error: Error
+  delete: Delete
+  delete_small: delete
+  rename: Rename
+  edit: Edit
+  view: View
+  you: you
+  __yes: 'Yes'
+  __no: 'No'
+
+  access_denied: Access denied
+
+  please_set_library: Please choose a current library in the upper right corner.
+  cannot_access_library: You cannot access library %{library}.
+
+  lost_access_to_library: You have no more access to %{library}
+  access_to_library_paused: "You access to %{library} has been suspended"
+
+  filters:
+    none: NONE
+    date_from: from...
+    date_to: to...
+    from: from...
+    to: to...
+
+  attribute:
+    field:
+      global_scope: Global attribute
+      global: Global
+
+
+  none: none
+  by: by
+
+  dropbox_auto_import_configurations:
+    already_used_by_user: "This Dropbox account is already registered in Sophia by %{another_user_name} (%{another_user_email})"
+    force_refresh: Force import now!
+    will_not_be_executed_because_not_configured: "You have not given configured Dropbox import, no import is possible!"
+    will_be_executed: Dropbox import will be executed now.
+    settings: Automatic Dropbox Import
+    explanation1: New directory
+
+    explanation2: will be added to your Dropbox.
+    authorize: Please authorize Sophia to access your Dropbox.
+    authorized: "You have successfully authorized Sophia to access your Dropbox. Sophia will create smart folder Apps/Sophia in your Dropbox, and inside of Apps/Sophia a folder will be created for each library to which  you can import files."
+    authorization_failed: Authorization failed!
+    configured: Dropbox access configured
+    files_imported: Files imported from Dropbox
+
+
+  dropbox_manual_imports:
+    zero_byte_files: Empty files cannot be imported
+    importing: Importing files from Dropbox
+    you_can_leave_page: You may close this page if you want. The import will continue in the background.
+  ad_hoc_shares:
+    ad_hoc: ad hoc
+    cannot_share_adhoc: You are not authorised to share documents to external users.
+    no_access: No access to the document
+    adhoc_shared: "Document shared to a user with email %{email}"
+
+    already_adhoc_shared: "User with email %{email} already has access to this document"
+
+  ad_hoc_session:
+    register: Register with email %{email}
+    register_to_have_more_access: Register and add new libraries
+
+  saved_query_categories:
+    quick_access: 'Favorite Smart Folder'
+    uncategorized: Uncategorized
+    are_you_sure: "Are you sure you want to delete category \"%{name}\"?"
+    deleted: "Category \"%{name}\" deleted"
+    saved_query_categories: Smart Folder Categories
+    new: Add a new category
+    created: "Category \"%{name}\" added"
+
+
+  clipboard:
+    click_me: "Click me to copy to clipboard."
+
+
+  saved_query:
+    field:
+      name: Smart Folder name
+      count: All documents
+      count_of_excluded_documents: Excluded documents
+
+      tag: Tag
+      from: From
+      to: To
+      public_name: Name
+      reference: Reference
+      owner: Owner
+      date_from: From date
+      date_to: Up to date
+
+      size_from: File bigger than
+      size_to: File smaller than
+
+      total_amount_brutto_from:  Brutto more than
+      total_amount_brutto_to:  Brutto less than
+
+      total_amount_netto_from:   Netto more than
+      total_amount_netto_to:     Netto less than
+
+      total_payment_date_amount_from:  Total of payments more than
+      total_payment_date_amount_to:    Total of payments less than
+
+      imported_at_from: "Imported: from date"
+      imported_at_to: "Imported: up to date"
+      project: Projects
+      category: Categories
+      filled: Filled
+      paid: Paid
+      booked: Booked
+      bookable: Bookable
+
+      move_deletion_request_present: Move deletion requests
+      explicit_deletion_request_present: Deletion requests
+
+  saved_queries:
+    open: open smart folder
+    search_terms: Search settings
+    documents: 'Documents in smart folder: '
+    docs: 'documents'
+    visible_to_you: 'Visible to you: '
+    visible_to_you2: 'Visible to you'
+    revert_filter: Reset this filter back to the smart folder setting
+    saved_query_updated_in_page: "The version of the smart folder loaded in this page was older than the last smart folder, so it has been reloaded"
+    name_taken_short: "Smart folder with such name already exists"
+    name_taken: "Smart folder with name %{sq} already exists in library %{library}"
+    pick_category: '-- pick category --'
+    maximum_number_of_own_saved_queries_for_library_reached: "You have reached the maximum number of saved queries: %{n}"
+    maximum_number_of_authored_query_shares_for_library_reached:  "You have reached the maximum number of smart folder shares: %{n}"
+    maximum_number_of_received_query_shares_for_library_reached: "%{user} has reached the maximum number of shared smart folder: %{n}"
+    number_of_own_saved_queries_for_library: "Smart folders you created:"
+    number_of_authored_query_shares_for_library: "Times you shared a smart folder with another user:"
+    number_of_received_query_shares_for_library: "Smart folders which were shared with you:"
+    out_of: out of
+    add_share_message: Add a message to the user you are sharing the smart folder with...
+    choose_person_to_share_sq: Choose a user to share the smart folder with...
+    shared: "Smart folder '%{sq}' has been shared with %{user}"
+    documents_excluded: 'Documents excluded: '
+    excluded_n_docs: '%{n} documents have been excluded from the smart folder'
+    exclude_docs: Exclude selected documents from the smart folder
+    exclude_docs_confirm: Are you sure you want to exclude selected documents from the smart folder?
+    null_condition_description:
+      projects: no projects
+      categories: no categories
+    sq_modified: Smart folder has been modified
+    modified: Modified
+    revert: revert
+    destroyed: "Smart folder \"%{name}\" deleted"
+    delete_confirm: "Are you sure you want to delete smart folder \"%{name}\"?"
+    exit: exit
+    clear_all_filters: Clear all filters
+    query_n: "Smart folder %{name}"
+    QUERY: 'FOLDER:'
+    MODE: 'MODE:'
+    switch_to_free: switch to unlocked mode
+    switch_to_strict: switch to locked mode
+    show_in_free: unlocked mode
+    show_in_strict: locked mode
+    strict: LOCKED
+    free: UNLOCKED
+    tabset:
+      query: Smart folder
+      sharing: Sharing
+    tabset_quick_access:
+      last: Last Viewed
+      search: search for a smart folder
+      quick: Favorite Smart Folders
+    save_as_query: Save As Folder
+    save_as: Save As
+    save: save smart folder modifications
+
+    no_name_for_sq: Please enter a name for the smart folder
+    nothing_to_save: Nothing to save as a smart folder
+    saved: Smart folder %{query} saved
+    updated: Smart folder %{query} updated
+
+  saved_query_share:
+    field:
+
+      dynamic: Share files
+      count: Visible to user
+
+  saved_query_shares:
+    documents:
+      one: shared 1 document
+      other: "shared %{count} documents"
+
+
+    shared_to_you: 'Smart folder shared with you by: '
+    shared_to_you_short: 'Shared with you by: '
+    shared_to_you_short2: 'Shared with you by'
+    revoked: "Access to '%{sq}' has been revoked from %{user}"
+    could_not_be_revoked: "Could not revoke access to '%{sq}' from %{user}: this access has been granted not by you."
+    dynamic_label1: Also share documents to which
+    dynamic_label2: share receiver does not have access
+
+  public_access:
+    wrong_code: Incorrect document access code!
+    private_doc: This document is private!
+
+  zip_requests:
+    downloading: Your zip archive is being downloaded. Thank you for using Sophia!
+    not_found: No such zip file found
+    exceeded: "You have exceeded the limit of %{mb}MB. Try to zip fewer files."
+    notification_subject: "Zip has been generated"
+    you_will_receive_notification: You will soon receive an email notification with a link to the zip file
+    zip_ready: "The zip file you requested is ready to be downloaded:"
+
+  shares:
+    multiple:
+      already_ad_hoc_shared:
+        one: "1 document is already shared to this user. "
+        other: "%{count} documents are already shared to this user. "
+      cannot_share_adhoc:
+        one: "1 document could not be shared because you have no permission to share it. "
+        other: "%{count} documents could not be shared because you have no permission to share them. "
+      adhoc_shared:
+        one: "1 document shared to a user with email %{email}. "
+        other: "%{count} documents shared to a user with email %{email}. "
+      cannot_share_private_doc:
+        one: "1 document could not be shared because it is private."
+        other: "%{count} documents could not be shared because they are private."
+      cannot_share:
+        one: "1 document could not be shared because you have no permission to share it."
+        other: "%{count} documents could not be shared because you have no permission to share them."
+      already_shared:
+        one: "1 document is already shared to this user."
+        other: "%{count} documents are already shared to this user."
+      shared:
+        one: "1 document shared with %{user}."
+        other: "%{count} documents shared with %{user}."
+
+    user_found_in_another_library: 'User found in another library:'
+    ad_hoc_sharing: 'Ad-hoc sharing'
+    shared: "Document '%{doc}' has been shared with %{user}"
+    already_shared: "Document '%{doc}' has already been shared with %{user} by another user"
+    deletion_request_present: "Document '%{doc}' has not been shared because the user has soft-deleted it."
+    cannot_share_private_doc: Cannot share a private document.
+    cannot_share: You have no permission to share this document.
+    auto: auto
+    revoked: "Access to '%{doc}' has been revoked from %{user}"
+    could_not_be_revoked: "Could not revoke access to '%{doc}' from %{user}: this access has been granted not by you."
+    delete_confirm: "Are you sure you want to revoke access to %{doc} from %{user}"
+    add_share_message: Add a message to the user you are sharing the document with...
+    add_share_message_docs: Add a message to the user you are sharing the documents with...
+
+  deletion_requests:
+    ignore: Ignore
+    ignored: Deletion request ignored
+  deletion_request:
+    field:
+      created_at: Deletion requested
+      user_id: Deletion requested by
+  docs:
+    deletion_requests_for_documents_deleted:
+      one: One document request deleted
+      other: "%{count} document requests deleted"
+    not_indexed: Document has not been indexed
+    index: Document index
+    picking_docs_for: "Linking documents to %{doc}"
+    link: Link
+    filters: Filters
+    settings:
+      save_and_reload: 'Save and reload'
+      show_this_column: 'Show this column'
+      cant_uncheck_currently_used: This column is either ordered or filtered on the current page and therefore cannot be hidden.
+      shown_because_overridden: "You have configured to hide this column, but because this column is either ordered or filtered on the current page, it is shown"
+      settings: 'Column visibility'
+      settings_for_saved_query: 'Column visibility for smart folder "%{sq}"'
+      hide_sender:  'Show "From"'
+      hide_recipient: 'Show "To"'
+      hide_public_name: 'Show "Name"'
+      hide_document_date: 'Show "Datum"'
+      hide_project: 'Show "Project"'
+      hide_category: 'Show "Category"'
+      hide_imported_at: 'Show "Uploaded"'
+      hide_secret_access_code: 'Show "Public share link"'
+      hide_uploader: 'Show "Owner"'
+      hide_filled: 'Show "Filled"'
+      hide_booked: 'Show "Booked"'
+      hide_bookable: 'Show "Bookable"'
+      hide_paid: 'Show "Paid"'
+      hide_tag: 'Show "Tags"'
+
+      hide_reference: 'Show "Reference"'
+      hide_size: 'Show "Size"'
+      hide_total_amount_brutto: 'Show "Total amount brutto"'
+      hide_total_amount_netto: 'Show "Total amount netto"'
+      hide_total_payment_date_amount: 'Show "Total payment amount"'
+      hide_explicit_deletion_request_present: 'Show "Deletion requests"'
+      hide_move_deletion_request_present: 'Show "Move deletion requests"'
+
+    stats:
+      statistics: Statistics
+      stats: STATS
+      rates: Rates
+      project_sum: Project Sum
+      projects: Projects
+      sum: SUM
+      brutto: Brutto
+      without_project: No project
+      total_netto: Total Netto
+      total_brutto: Total Brutto
+      total_paid: Total Paid
+    tabset:
+      attributes: Info
+      sharing: Sharing
+      details: Details
+      contents: Contents
+      new_version: New version
+      admin: Admin
+    export:
+      csv: CSV
+      zip: ZIP
+    show_hide_columns: 'Hide / show columns'
+    docs: Documents
+    maxfilesexceeded: Too many files to upload... Please use Dropbox import to upload many files.
+    encoding_error: Encoding Error
+    gallery: Gallery
+    payment_type: payment type...
+    grid: List
+    not_yet_on_remote_storage: The document has not yet been uploaded to the storage. Please try in a minute.
+    delete_confirm: Are you sure you want to delete this document?
+    delete_confirm_and_next: Are you sure you want to delete this document and open the next document?
+    delete_confirm_and_previous: Are you sure you want to delete this document and open the previous document?
+    delete_all_confirm: Are you sure you want to delete all selected documents?
+    ignore_all_confirm: Are you sure you want to ignore deletion requests of all selected documents?
+    confirm_remove_properties: Are you sure you want to remove document properties and downgrade to file?
+    remove_properties: Remove properties and downgrade to file
+    properties_removed: "Properties removed, document has been downgraded for the File status"
+    upgraded_to_document: File upgraded to Document
+    renamed: Document successfully renamed
+    docs: Documents
+    upload_new: Upload new files
+    new: New
+    uploading: Uploading new files
+    bulk_editing: 'Editing <span class="bulk-edit-number"></span> documents'
+    bulk_sharing: 'Sharing <span class="bulk-edit-number"></span> documents'
+    created: New file added successfully
+    version_uploaded: New document version uploaded
+    choose_person_to_share: 'Choose a user to share the document with...'
+    choose_person_to_share_docs: 'Choose a user to share the selected documents with...'
+    share: 'Share'
+    revoke: 'Revoke Share'
+    deleted: 'Document "%{n}" deleted'
+    deleted_many: '%{n} documents  deleted'
+
+  share:
+    field:
+      share_owner_id: Shared by
+
+
+  assignment:
+    search_placeholder: Search...
+    search_placeholder_groups: Search all groups...
+    search_placeholder_users: Search all users...
+
+  fix_errors: "Please fix the errors below"
+
+
+  not_email: is not a correct email address
+
+  dropbox:
+    add: Choose from Dropbox
+    imported_n_files: '%{files_count} files imported from Dropbox'
+    imported:
+      one: '%{files} imported from Dropbox'
+      other: 'Files imported from Dropbox: %{files}'
+
+  document_links:
+    list: Linked documents
+    enter_note: linked document note
+    add: New linked document
+    do_add: 'Add'
+    enter_target_document_id: "linked document ID"
+
+  document_amounts:
+    list: Amounts
+    add: Add new amount
+    enter_amount: "amount"
+    enter_vat: "VAT %"
+    enter_netto: "netto"
+    enter_note: note
+    enter_description: description
+
+  payments:
+    add: Add new payment
+    list: Payment Dates
+    enter_date: "paid on..."
+    enter_note: "note..."
+    enter_amount: "$$$"
+    total: 'Total:'
+
+  contacts:
+    modal_window_contact_creation: "You have tried to assign a contact which does not exist. Don't panic: you can create this contact here and it will be assigned to the document right away."
+    add: assign one more contact
+    contacts: Contacts
+    drop_photo: "Drop a contact's photo here"
+    add_photo: "Drop a contact's photo or click the box"
+    new: Add a new contact
+    added: Contact added
+    delete_confirm: Are you sure you want to delete this contact?
+    deleted: Contact deleted
+    edit: "Editing contact %{name}"
+    updated: "Contact updated"
+
+  contact:
+    field:
+      document_senders_count: '# documents / senders'
+      document_recipients_count: '# documents / recipients'
+      company_name: Company
+      first_name: First Name
+      last_name: Last Name
+      middle_name: Middle Name
+      title: Title
+      note: Note
+    error:
+      either_person_name_or_company_name_should_be_present: "^Please fill in a person name, a company name, or both"
+
+
+  projects:
+    modal_window_project_creation: "You have tried to assign a project which does not exist. Don't panic: you can create this project here and it will be assigned to the document right away."
+    projects: Projects
+    new: Add a new project
+    add: assign one more project
+    added: Project added
+    delete_confirm: Are you sure you want to delete this project?
+    deleted: Project deleted
+    edit: "Renaming project %{name}"
+    updated: "Project updated"
+
+  project:
+    field:
+      document_count: '# documents'
+      name: Name
+      code: Code
+      note: Note
+      description: Description
+      contact: Related Contact
+
+  categories:
+    modal_window_category_creation: "You have tried to assign a category which does not exist. Don't panic: you can create this category here and it will be assigned to the document right away."
+    categories: Categories
+    new: Add a new category
+    added: Category added
+    delete_confirm: Are you sure you want to delete this category?
+    deleted: Category deleted
+    edit: "Renaming category %{name}"
+    updated: "Category updated"
+
+  category:
+    field:
+      document_count: '# documents'
+      name: Name
+      code: Code
+      description: Description
+      note: Note
+
+  groups:
+    group: group
+    groups: Groups
+    new: Add a new group
+    added: Group added. You can add user to the group.
+    delete_confirm: Are you sure you want to delete this group?
+    deleted: Group deleted
+    edit: "Editing group %{name}"
+    updated: "Group updated"
+
+
+  group:
+    field:
+      name: Name
+
+  layout:
+    profile: Profile
+    hello: "Hello world"
+
+
+  profiles:
+    password_confirmation_does_not_match: Passwords do not match
+    password_confirmation_matches: OK
+    change_password: Change password
+    auto_sharing: Automatic sharing
+    profile: Profile
+    edit: Edit your profile
+    updated: Profile updated
+    updated_with_password: 'Profile updated, password changed'
+    share_to_these_users_of:  "Automatically share your files to these %{library} users:"
+    share_to_these_groups_of: "Automatically share your files to these %{library} groups:"
+
+  misc:
+    already_logged_in: You are already logged in!!!
+
+  navigation:
+    folders: Smart Folders
+    logs: Logs
+    docs: Documents
+    home: Home
+    setup: Setup
+    choose_library: Choose Library
+    library_changed: "Current library changed to %{library}"
+    contacts: Contacts
+    projects: Projects
+    groups: Groups
+    categories: Categories
+    attributes: Attributes
+
+  users:
+    users: Users
+    relogin: "Login..."
+    are_you_sure_relogin: "Are you sure you want to login as %{name}?"
+
+  registration:
+    welcome_message_to_invited_users: "Welcome to Sophia. You have been invited by %{user} to use Sophia document management cloud services. Please check if your name and email are correct. Choose a password and confirm it."
+    captcha_error: "There was an error with the captcha code below. Please re-enter the code."
+
+  addresses:
+    add: Add address
+
+  telephones:
+    add: Add telephone
+
+  emails:
+    add: Add email
+    invalid: 'Invalid email'
+    we_will_send_confirmation: 'We will send you an email to confirm this email address.'
+    taken: 'A user with this email is already registered!'
+    updated_with_email_modification:  'A confirmation email has been sent to the email address you have just entered. Please mind that until you confirm your new email address, your old email address will remain valid.'
+    revert_to_old_address: Cancel new email address
+    still_valid: You old email address is valid until you confirm your new email address.
+    waiting_for_confirmation: An email with a confirmation link has been sent to this email address...
+    reverted: New emai address canceled
+
+  user:
+
+    password_placeholder: ' type your new password...'
+    confirm_password_placeholder: ' confirm your new password...'
+
+    field:
+      password: Change password
+      password_confirmation: Confirm password
+      email: Email
+      old_email: You old email
+      unconfirmed_email: Unconfirmed email
+      role: Role
+      name: Name
+      address: Address
+      telephone: Telephone
+
+  logs:
+    logs: Logs
+
+  telephone:
+    tag:
+      home: home
+      work: work
+      mobile: mobile
+      fax: fax
+
+  address:
+    field:
+      street: Street
+      country: Country
+      number: Number
+      postcode: Postal code
+      place: City/village
+    tag:
+      home: home
+      work: work
+
+  fileupload:
+    add: Browse...
+    upload: Upload
+    cancel: Cancel upload
+    drop: Drop a new file here
+    drop_version: Click the box or drop the new version.
+
+  dropbox_auto_imported_file:
+    field:
+      path: File path
+      created_at: Imported at
+      library: Library
+
+  document:
+    current_version: current version
+    without_projects: No projects
+    without_categories: No category
+    document: Document
+    private: private
+    public: public
+    kinds:
+      Document: Document
+      DocumentFile: File
+    field:
+      explicit_deletion_request_present: Deletion requests
+      move_deletion_request_present: Move deletion requests
+      caused_by_move: Document move
+      explicit_deletion: Explicit request
+      filled: Filled
+      paid: Paid
+      total_payment_date_amount: Total payment amount
+      total_amount_brutto: Total amount brutto
+      total_amount_netto: Total amount netto
+      secret_access_code: Public share link
+      url: Url
+      currency: Currency
+      booked: Booked
+      bookable: Bookable
+      dropbox_link: Dropbox Link
+      delivery_date: Delivery Date
+      paid_date: Paid Date
+      time: Time
+      amount: Amount Brutto
+      amount_netto: Amount Netto
+      amount_vat: Amount VAT
+      reference: Reference
+      booking_reference: Booking Reference
+      public: Sharing
+      recipient: To
+      sender: From
+      kind: Kind
+      name: Actual filename
+      version: Version
+      imported_at: Uploaded
+      replaced: Replaced by a newer version
+      public_name: Name
+      project_id: Project
+      size: Size
+      size_kb: Size (KB)
+      created_at: Created
+      user: Owner
+      category_id: Category
+      project: Project
+      projects: Projects
+      document_date: Datum
+      tags: Tags
+      uploaded: Uploaded
+
+  employment:
+    role:
+      role1: SuperAdmin
+      role2: Admin
+      role3: Collaborator
+      role4: Author
+      role5: Editor
+      role6: Reader
+      role7: Superadmin
+      superadmin: superadmin
+
+    status:
+      status1: Active
+      status2: Paused
+  employments:
+    reactivate: Reactivate
+    pause: Pause
+    reactivated: Membership reactivated
+    paused: Membership paused
+    delete: Remove
+    delete_confirm: "Are you sure you want to remove this user from library %{library}"
+    deleted: "User %{user} removed from library %{library}"
+  invitations:
+    invitations: Invitations
+    email:
+      subject_invitation: Invitation to Sophia
+      subject_linked_to_library: New membership in Sophia
+      role_changed_for_library: "Sophia: You role in %{library} has been changed"
+      subject_membership_paused: "Sophia: membership paused"
+      subject_membership_restarted: "Sophia: membership active again"
+      subject_membership_deleted: "Sophia: membership deleted"
+      subject_membership_deleted_for_admin: "Sophia: user deleted his/her membership"
+    cannot_revoke_completed_invitation: Cannot revoke an already completed invitation
+    cannot_resend_completed_invitation: Cannot resend an already completed invitation
+    non_existant: Wrong invitation code
+    used: This invitation code has already been used
+    expired: This invitation code has expired
+    status: Status
+    pending: PENDING
+    registered: REGISTERED
+    invited_employees: Invitees
+    submit: Invite
+    invite: "Invite a person to join %{library}"
+    invitation_sent: "An invitation email has been sent successfully"
+    invitation_automatically_completed: "The user with email %{email} has been found in Sophia linked to other libraries. The user has been linked to %{library} and notified via email. "
+    confirmation_email_resent: "The invitation email has been resent"
+    revoked: Invitation revoked
+    revoke: Revoke invitation
+    resend: Resend invitation
+  invitation:
+    errors:
+      already_registered: "The invited user with the email %{email} is already participating in this library"
+      already_registered_and_paused: "%{email} is already participating in this library but his/her membership is paused."
+      already_invited: "%{email} has already been invited by %{user}"
+    field:
+      invited_by: Invited by
+      arrived_to_site_at: Email link clicked at
+      completed_at: Registered at
+      name: Name
+      email: Email
+
+  copy_notification:
+    docs_moved: "%{count} documents moved successfully"
+    docs_copied: "%{count} documents copied successfully"
+    n_docs_moved: '%{count} documents have been successfully moved from library %{from_library} to library %{to_library}.'
+    n_docs_copied: '%{count} documents have been successfully copied from library %{from_library} to library %{to_library}.'
+
+
+  documents:
+    no_doc_found_on_public_share_link: No such document found. It might have been deleted.
+    move_selected: Move selected documents to another library
+    copy_selected: Copy selected documents to another library
+    ignore_selected: Ignore deletion requests of all selected documents
+    move: Move
+    copy: Copy
+    will_be_copied:
+      one:  'Copying in progress. You will receive an email notification as soon as the document has been copied to library %{library}.'
+      other: 'Copying in progress. You will receive an email notification as soon as these %{count} documents have been copied to library %{library}.'
+
+    will_be_moved:
+      one:   'Moving in progress. You will receive an email notification as soon as the document has been moved to library %{library}.'
+      other:  'Moving in progress. You will receive an email notification as soon as these %{count} documents have been moved to library %{library}.'
+
+    copied:
+      one:  'Document has been copied to %{library}.'
+      other: '%{count} documents have been copied to library %{library}.'
+
+    moved:
+      one: 'Document has been moved to library %{library}.'
+      other: '%{count} documents have been moved to library %{library}.'
+
+    _documents: documents
+    to_library: to library
+    actions: 'Actions (selected:'
+    badges:
+      paid:
+        no_amounts: No amount
+        overpaid: Overpaid
+        paid: Paid
+        not_paid: Not paid
+        partially_paid: Partially paid
+      filled:
+        filled: Filled
+        not_filled: Not filled
+        partially_filled: Partially filled
+      booked:
+        booked: Booked
+        not_booked: Not booked
+      bookable:
+        bookable: Bookable
+        not_bookable: Not bookable
+    missing_attribute:
+      add_project: Create a project first
+      add_contact: Create a contact first
+      add_category: Create a category first
+    delete_selected: Delete selected documents
+    edit_selected: Edit selected documents
+    share_selected: Share selected documents
+    documents: Documents
+    upload: Upload
+    download: Download
+    view: View
+    previously_created_shares:
+      one: "access frozen for 1 user."
+      other: "access frozen for %{count} users."
+    previously_created_shares_explanation: "Setting a document to PRIVATE freezes access to this document for everyone except the owner of the document and the admins."
+
+  libraries:
+    edit: Edit library profile
+    soft_delete: Delete library
+    updated: Library profile updated
+    name_taken: This library has already been registered
+    name_free: Library not yet registered
+    delete: Delete library
+    deleted: "%{library} is being deleted right now."
+    delete_confirm: Are you sure you want to delete the library and all of its data?
+    shared_libraries: Shared libraries
+    administered_libraries: Administered libraries
+    create_your_library: Add a new library
+    added: Library added. Now you can invite its participants.
+  library:
+    library: Library
+    field:
+      global_attribute_scope: Access to global attributes
+      name: Name
+      code: Library Code
+      vat: VAT
+      id_number: ID Number
+
+  event:
+    field:
+      action: Action
+
+
+
+      subject_type: Subject Type
+      subject_id: Subject ID
+      subject_description: Subject
+
+      recipient_type: Recipient Type
+      recipient_id: Recipient ID
+      recipient_description: Recipient
+
+      _object_type: Object Type
+      _object_id: Object ID
+      _object_description: Object
+
+      cause_type: Cause Type
+      cause_id: Cause ID
+      cause_description: Cause
+
+      created_at: Time
+
+    actions:
+      - one
+      - download
+      - view
+
+  batch_editing:
+    tooltip: Check to change this property in all selected documents
+
+
+  search:
+    elastic_down: Oops... Our search engine is down! We are taking measures to fix it! Sorry!
+    search: Search
+    results: Search results
+    placeholder: Search
+    load_more: ' Load More'
+    nothing_found: No document found
+    current_version: current
+
+
+
+  mail:
+    sq:
+      sq_shared_subject: Smart folder shared
+      sq_share_revoked_subject: Access to smart folder revoked
+      shared: "User %{user} has shared smart folder \"<a href=\"%{sq_url}\">%{sq}</a>\" with you in library %{library}"
+      share_revoked: "Access to smart folder %{sq} in library %{library} has been revoked from you."
+
+    membership_paused: "Your membership in library %{library} has been paused."
+    membership_restarted: "Your membership in library %{library} has been reactivated."
+    membership_deleted: "You have been removed from library %{library}."
+    membership_deleted_by_user: "User %{user} (%{user_email}) has deleted himself from library %{library}."
+
+
+    batch_share_email:
+      access_granted: You have been granted access to
+      document: 'a document:'
+      documents: documents
+      user: User
+      shared: has shared
+      in: in
+      with_message: 'with the following message:'
+      by: by
+      access_revoked: Access has been revoked for
+
+    shares:
+      document_shared_subject: "Sophia: a document has been shared with you"
+      document_shared: "User %{user} has shared document <a href=\"%{url}\">%{document}</a> with you. Please click <a href=\"%{url}\">here</a> to view the document."
+      document_share_revoked_subject: "Sophia: access to a document has been revoked"
+      document_share_revoked: "User %{user} has revoked your access to document %{document}."
+      documents_shared_and_revoked_subject: "Sophia: changes in document access"
+      documents_revoked_subject: "Sophia: access to documents revoked"
+      documents_shared_subject: "Sophia: document shared"
+
+    roles:
+      you_role_has_been_changed: "Your role in library %{library} has been changed from %{from} to %{to}."
+    invitation:
+      hello: "Hello %{name},"
+      x_invites_y: "%{name} invites you to join %{library} on Sophia."
+      you_have_been_added: "You have been added to %{library} as a %{role} by %{name}."
+      you_have_been_added_on_doc_sharing: "You have also been added to %{library} as a %{role}."
+      follow_link: "Please follow this link to accept the invitation:"
+      bye: "Best regards,"
+      sophia_team: Sophia team
+    confirmation:
+      welcome: 'Welcome to Sophia!'
+      confirm_via_link: 'Yes, i want to sign-up.'
+      confirm_email_change_via_link: 'Click here to confirm your new email.'
+      please_confirm: "Please confirm signing-up"
+      you_can_delete: "If you received this email by mistake, simply delete it. You won't be signed-up if you don't click the confirmation link above."
+
+      confirm: 'Confirm my account'
+    reset_password:
+      ignore: If you didn't request this, please ignore this email.
+      password_wont_change: "Your password won't change until you access the link above and create a new one."
+      change: Change my password
+      intro:  "Someone has requested a link to change your password, and you can do this through the link below."
+  id: ID

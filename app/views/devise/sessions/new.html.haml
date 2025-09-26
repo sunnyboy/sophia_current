@@ -1,0 +1,28 @@
+.row-fluid
+  .span12
+
+    = form_for(resource, :as => resource_name, :url => session_path(resource_name), :html => {:class => 'form-horizontal session-related'}) do |f|
+
+      %fieldset
+        %legend= 'sophia.devise.sign_in'._
+
+        .control-group
+          = f.label :email, 'sophia.devise.email'._, :class => 'control-label'
+          .controls= f.email_field :email
+
+        .control-group
+
+          = f.label :password, 'sophia.devise.password'._, :class => 'control-label'
+          .controls= f.password_field :password
+
+        - if devise_mapping.rememberable?
+          .control-group
+            = f.label :remember_me, 'sophia.devise.remember_me'._, :class => 'control-label'
+            .controls= f.check_box :remember_me
+
+        .form-actions
+
+
+          %button.btn.btn-primary{:type=>'submit'}='sophia.devise.sign_in'._
+          = render "links"
+

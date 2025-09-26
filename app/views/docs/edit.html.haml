@@ -1,0 +1,65 @@
+= render 'doc_header'
+
+#doc-editing.after-doc-header{'data-document-id' => @doc.id, 'data-document-type' => @doc.source.class.to_s}
+  .doc-edit-left-pane
+    .tabbable
+      %ul.nav.nav-tabs
+        %li.active
+          %a{href: DocsController::TAB_ATTRIBUTES, 'data-toggle'=>"tab"}= 'docs.tabset.attributes'._
+        %li
+          %a{href: DocsController::TAB_DETAILS, 'data-toggle'=>"tab"}= 'docs.tabset.details'._
+        - if DocsController::DISPLAY_CONTENTS && @doc.file_content
+          %li
+            %a{href: DocsController::TAB_CONTENTS, 'data-toggle'=>"tab"}= 'docs.tabset.contents'._
+        - if can? :share, @doc
+          %li
+            %a{href: DocsController::TAB_SHARING, 'data-toggle'=>"tab"}= 'docs.tabset.sharing'._
+        - if can? :upload_versions, @doc
+          %li
+            %a{href: DocsController::TAB_NEW_VERSION, 'data-toggle'=>"tab"}= 'docs.tabset.new_version'._
+        - if can?(:manage, DeletionRequest)
+          %li
+            %a{href: DocsController::TAB_ADMIN, 'data-toggle'=>"tab"}= 'docs.tabset.admin'._
+
+      #doc-edit-tabset-content.tab-content
+        .tab-pane.active{id: dom_id_without_hash(DocsController::TAB_ATTRIBUTES)}
+          = render partial: 'docs/edit/attributes'
+        .tab-pane{id: dom_id_without_hash(DocsController::TAB_DETAILS)}
+          = render partial: 'docs/edit/details'
+        - if DocsController::DISPLAY_CONTENTS && @doc.file_content
+          .tab-pane{id: dom_id_without_hash(DocsController::TAB_CONTENTS)}
+            - begin
+              = render partial: 'docs/edit/contents'
+            - rescue Encoding::CompatibilityError
+              = 'docs.encoding_error'._
+        - if can? :share, @doc
+          .tab-pane{id: dom_id_without_hash(DocsController::TAB_SHARING)}
+            = render partial: 'docs/edit/sharing'
+        - if can? :upload_versions, @doc
+          .tab-pane{id: dom_id_without_hash(DocsController::TAB_NEW_VERSION)}
+            = render partial: 'docs/edit/new_version'
+        - if can?(:manage, DeletionRequest)
+          .tab-pane{id: dom_id_without_hash(DocsController::TAB_ADMIN)}
+            = render partial: 'docs/edit/admin'
+
+  .doc-edit-right-pane
+
+    - if can?(:view_public_share_link, DocumentBase)
+
+      .pull-right= secret_access_code_field_with_clip_button @doc, tabindex: 20
+      .clear
+
+
+    = thumbnail_or_dummy_icon @doc, :f4, link_to: :view, grid_state_id: params[:grid_state_id]
+  .clear
+
+- if can?(:manage, Project)
+  = render 'docs/edit/project_modal_window'
+
+- if can?(:manage, Category)
+  = render 'docs/edit/category_modal_window'
+
+- if can?(:manage, Contact)
+  = render 'docs/edit/contact_modal_window'
+
+

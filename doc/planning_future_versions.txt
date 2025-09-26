@@ -1,0 +1,151 @@
+> Here Is my final idea even more ambitious, but I don't dare to force it so soon.
+> This theme of visible fields and their order is very delicate.
+> It is a part of the global idea, because actually visible fields and they older are part of the logic.
+> They change the angle of the view on the documents.
+> My future wish (version 4, 5…10 ?) is the ability of the admin to change which fields and in which order are displayed to certain users.
+> The users can just do the same, but only on the allowed subset of the fields.
+> As this is very advanced feature- I really leave this for next-next future.
+
+I see what you want to achieve with this feature. Changing the order of columns is not a big deal and does not
+add any complexity, but hiding and showing columns does. It is implementable, but it will add significant complexity
+to how the grids are initialized, and the biggest question here is saved queries. Imagine that a query involves
+a condition on column X, and this column is deactivated bu the user. What would happen?
+
+>>
+>>>
+>>> 3. Document Edit:
+>>> I understand that the changes on the Edit page are submitted automatically after leaving the field. Right?
+>>> Only in case of Datum must be OK button pressed.
+>>> I would like to unify this behavior: Or leave automatic submit also by Datum, or place global Save button for the whole form…
+>>
+>> That is a tricky question. The page is full of different
+>> functionalities and actions. The Date field is not the only one with a
+>> button of its own. There is also Rename and Share, they have `clever`
+>> buttons which are activated when a action is possible.
+>>
+>> There are 3 ways we can solve the inconsistency of the UI in version 0.0.2:
+>>
+>> 1) Add an OK button to each dropdown
+>> 2) Remove OK from the Date and add a Save button below all the properties
+>> 3) Leave things as they are, BUT provide a visual feedback to the user
+>> when a value has changed, for example, a green "check" icon to the
+>> right of a dropdown. Like these:
+>> http://www.iconfinder.com/search/?q=tick
+>>
+>> Which one do you prefer?
+> Actually the best solution for me is not in your offer.
+> Just changing the Date selector to auto submit mode would be enough good.
+> The rest is OK.
+
+Fine, your proposal wouldn't require a lot of efforts actually, I will do so. The date will
+be submitted on a change event, not on a button click.
+
+>
+> Your 3) option is not 100% clear for me.
+> I understand that some  visual feedback is provided, but what about submitting that?
+> I change the Date, there is some visual feedback. But at which stage it will be submitted?
+> Common Save button?
+
+Let's do it your way, we can come back to this question later if user experience is not satisfactory.
+
+>>> 4. Document Edit:
+>>> I'm missing here a kind of button "Done" which brings me back where I came from.
+>>> I'm going back by clicking the Documents from main menu, but it's not very user common.
+>>
+>> 0.0.2
+> OK
+
+On a second thought, how about a breadcrumb to solve this navigation issue?
+
+You know, like any of these https://www.google.be/search?q=breadcrumb&hl=en&safe=off&prmd=imvnse&source=lnms&tbm=isch&sa=X&ei=q9ufUKj8MILM0QXcmoCADQ&ved=0CAoQ_AUoAQ&biw=1277&bih=755
+
+Like:
+
+      All Documents / XYZ.pdf
+
+where "XYZ.pdf" is  the current page and "All Documents" is a link to the parent page.
+
+>>> 5. Downgrading the file gives an error:
+>>> http://screencast.com/t/jPOivZyKKs4
+>>
+>> I will take a look
+> What was that?
+
+Haven't fixed it yet.
+
+
+>>> 6. Document table: Upload File
+>>> Multiple selection of files by File Browsing is not possible.
+>>> In case of Upload through Setup-Upload it is possible.
+>>
+>> Yes. This has a few reasons.
+>> 1) After an upload I wanted to show an edit page for the file. If
+>> there are multiple uploads, what do I show?
+> After 1 file upload bowing edit view of this file is OK.
+> After multiple upload I show in my current sophie app document table with list of last imported documents.
+>
+>> 2) Technical reason. With the underlying library I am using it is
+>> practically impossible to know when all current uploads have finished,
+>> in order to trigger loading another page. That means that with
+>> multiple uploads there will be no refresh, you just stay of the page
+>> and upload files until you click on something yourself
+> Everybody who makes multiple upload must be aware of this reality.
+> It 's like that by all the services where multiple upload is implemented.
+> Just seeing progress lines and warning if you try to leave unfinished upload is OK.
+> I personally prefer to have direct multiple upload within the documents table as to go to Setup, Select library, Upload….
+
+Ok, I will change this page to multiple uploads in 0.2. There will be no redirect to any page like now
+
+
+>>> 10. All tables (Document, Contact, Type…):
+>>> Searching field desired (search as you type).
+>>
+>> That is for 0.0.3
+> OK
+
+
+Here, are we talking about one global search for all data, or contextual search field  for the data that is currently
+on page, like, we are in Projects, and the search fields searches only projects?
+
+
+>>> 12.Edit Document fields:
+>>> Desired start looking up the values automatically when I start typing on focused field.
+>>> No I have to open combo with arrow.
+>>> I move between the fields with Tab. After entering the next Field- the Field is focused, but doesn't look up the values after typing.
+>>
+>> I cannot reproduce this. Are are referring to the Share combobox,
+>> right? Even if I change focus with TAB, it shows matching values.
+>> Please provide a screencast
+> You are right. It 's OK.
+> Only: Lets enter the first Document field (Project) after pressing the Tab the 1st time.
+
+I can just force the focus of this dropdown on a page load, shall I?
+
+
+=====
+
+> 5) Configured the emailing for your SMTP. The SSL certificate on domain
+> smtp.domicilis.sk is for another domain so I had to bypass SSL certificate
+> check-up.
+>
+> For now we can leave without SSL. Don't we?
+
+You SMTP server is using SSL, it's just that the certificate is invalid. Not a big deal right now.
+
+
+> User story 5.4 talks about sharing a document with users who are not members
+> of the current library. They should be linked to the current library. Here's
+> a question for you: right now the share combobox includes all users of the
+> current library minus those who already have access to the document. Do you
+> want to include ALL users of ALL libraries in the combobox, or do you have
+> any other idea of the UI for this user story?
+>
+> The users of current library are only listed and that's OK.
+> If I enter new email address (not included in the library list) and press
+> Share- it happens the AdHoc share.
+> Or do you have other UI solutions?
+
+I think I will do it this way, for sharing a document with users who are not members
+of the current library as well as for ad-hoc sharing. Though it will require some JS/DOM
+hacking, because the underlying control behind this combobox is still the good old
+dropdown with the predefined list of values

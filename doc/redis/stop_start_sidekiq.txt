@@ -1,0 +1,10 @@
+bundle exec sidekiqctl stop /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid
+
+
+# daemonized
+
+nohup bundle exec sidekiq -e production -C /home/deploy/apps/sophia/current/config/sidekiq.yml -i 0 -P /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid >> /home/deploy/apps/sophia/current/log/sidekiq.log 2>&1 &
+
+
+# not daemonized
+bundle exec sidekiq -e production -C /home/deploy/apps/sophia/current/config/sidekiq.yml -i 0 -P /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid

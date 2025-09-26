@@ -1,0 +1,14 @@
+%p
+  ID:
+  = @doc.id
+
+- if @del_grid && can?(:manage, DeletionRequest)
+  = render :partial => 'docs/edit/deletion_requests'
+
+- if @versions_grid
+  = render :partial => 'docs/edit/versions'
+
+- if @doc.last_indexed_at
+  = link_to  'docs.index'._, debug_search_path(id: @doc.id)
+- else
+  %span.badge.badge-important= 'docs.not_indexed'._

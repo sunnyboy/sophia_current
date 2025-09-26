@@ -1,0 +1,29 @@
+= form_for(link, as: :link, url: doc_document_link_path(@doc, link), remote: true, html: {class: 'one-document-link-form remote-form-which-can-return-access-denied', id: "#{link.to_dom_id}-form", 'data-update-target' => link.to_dom_id}) do |f|
+  .one-document-link{id: link.to_dom_id}
+
+    .line
+      .doc-name-section
+        = "##{linked_document.id}"
+        - if @doc.is_accessible_for?(@current_user_or_adhoc)
+
+          - if @grid_state
+            = link_to linked_document.public_name,
+              doc_link_redirects_path(@doc, link: linked_document.id, grid_state_id: params[:grid_state_id]), method: 'POST'
+
+          - else
+            /= link_to_linked_doc_with_possible_grid_state_id linked_document
+
+            = link_to linked_document.public_name, doc_link_redirect_path(@doc, linked_document.id)
+
+        - else
+          = h linked_document.public_name
+
+      - if can?(:link_documents, @doc)
+        %i.icon-remove-sign.remove-document-link{'data-remove' => link.to_dom_id, 'data-remove-url' => doc_document_link_path(@doc, link)}
+
+    .line
+      - if can?(:link_documents, @doc)
+        - field = target ? :reverse_comment : :comment
+        = f.text_field field, class: 'input-small link-note element-triggering-form-submit-on-change link-note', placeholder: 'document_links.enter_note'._
+      - else
+        = h link.comment

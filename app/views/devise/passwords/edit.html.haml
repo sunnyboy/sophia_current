@@ -1,0 +1,27 @@
+.row-fluid
+  .span12
+
+
+    = form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => { :method => :put, :class => 'form-horizontal session-related'  }) do |f|
+
+      = f.hidden_field :reset_password_token
+
+      %fieldset
+        %legend= 'sophia.devise.change_password'._
+
+
+        .control-group{:class => error_class_for_field(f, :password)}
+          = f.label :password, 'sophia.devise.password'._, :class => 'control-label'
+          .controls
+            = f.password_field :password
+            = error_message_for_field
+
+        .control-group{:class => error_class_for_field(f, :password_confirmation)}
+          = f.label :password_confirmation, 'sophia.devise.confirm_new_password'._, :class => 'control-label'
+          .controls
+            = f.password_field :password_confirmation
+            = error_message_for_field
+
+        .form-actions
+          %button.btn.btn-primary{:type=>'submit'}= 'sophia.devise.change_password'._
+          = render "links"

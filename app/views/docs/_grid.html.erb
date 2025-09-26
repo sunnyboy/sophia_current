@@ -1,0 +1,324 @@
+<%= define_grid(@docs_grid, hide_csv_button: true, upper_pagination_panel: true) do |g|
+
+  g.row_attributes do |rec|
+    {id: "document-#{rec.id}", 'data-doc-id' => rec.id, class: 'add-grid-state-attr'}
+  end
+
+  unless @doc
+    g.action_column html: {class: 'action-cell'}, html_check_box: false do |rec|
+      can?(:delete_doc_for_real, rec) || can?(:soft_delete_doc, rec)
+    end
+  end
+
+  g.column in_csv: false do |rec|
+    thumbnail_or_dummy_icon(rec, :f2, link_to: :view) + DocumentDecorator.decorate(rec).all_badges
+  end
+
+  g.column name: 'document.field.sender'._, attribute: 'name', model: 'Contact', table_alias: 'senders_documents', detach_with_id: 'sender-filter', in_csv: false, filter_type: :tag_like_filter, html:  @hcc_decorator.styles_to_hide_if_required(:hide_sender) do |rec|
+    senders rec
+  end
+  if @hcc_decorator.visible?(:hide_sender)
+    g.column name: 'document.field.sender'._,  in_html: false do |rec|
+      rec.senders(true).map(&:name).to_sentence
+    end
+  end
+
+  g.column name: 'document.field.recipient'._, attribute: 'name', model: 'Contact', detach_with_id: 'recipient-filter', in_csv: false, filter_type: :tag_like_filter, html: @hcc_decorator.styles_to_hide_if_required(:hide_recipient) do |rec|
+    recipients rec
+  end
+  if @hcc_decorator.visible?(:hide_recipient)
+    g.column name: 'document.field.recipient'._, in_html: false do |rec|
+      rec.recipients(true).map(&:name).to_sentence
+    end
+  end
+
+  g.column           name:  'document.field.public_name'._,
+                attribute:  'public_name',
+           detach_with_id: 'public-name-filter',
+                   in_csv: false,
+                     html: @hcc_decorator.styles_to_hide_if_required(:hide_public_name) do |rec|
+    opts = {class: 'view-doc-link'}
+    opts[:target] = '_new' if @doc
+    link_to(truncate_name(rec.public_name), doc_path(rec), opts)
+  end
+  if @hcc_decorator.visible?(:hide_public_name)
+    g.column name: 'document.field.public_name'._, in_html: false do |rec|
+      rec.public_name
+    end
+  end
+
+  g.column          name: 'document.field.document_date'._,
+               attribute: 'document_date',
+          detach_with_id: 'document-date-filter',
+             filter_type: :sophia_date_filter,
+                  in_csv: false,
+                    html: @hcc_decorator.styles_to_hide_if_required(:hide_document_date) do |rec|
+    render_date rec.document_date if rec.document_date
+  end
+  if @hcc_decorator.visible?(:hide_document_date)
+    g.column name: 'document.field.document_date'._, in_html: false do |rec|
+      render_date rec.document_date if rec.document_date
+    end
+  end
+
+  # g.column name:  'document.field.kind'._, attribute:   'type' do |rec|
+  #   'kind (type)'
+  # end
+
+
+  g.column name: 'document.field.project_id'._, attribute: 'code', model: 'Project', detach_with_id: 'project-filter', in_csv: false, filter_type: :tag_like_filter, html: @hcc_decorator.styles_to_hide_if_required(:hide_project) do |rec|
+    rec.projects(true).map{|pr|
+      text_with_tooltip(pr.code, pr.name)
+    }.join(' ').html_safe
+  end
+  if @hcc_decorator.visible?(:hide_project)
+    g.column name: 'document.field.project_id'._, in_html: false do |rec|
+      rec.projects(true).map(&:name).to_sentence
+    end
+  end
+
+  g.column name: 'document.field.category_id'._, attribute: 'code', model: 'Category', detach_with_id: 'document-filter', in_csv: false, filter_type: :tag_like_filter, html: @hcc_decorator.styles_to_hide_if_required(:hide_category) do |rec|
+    if rec.category
+      text_with_tooltip(rec.category.code, rec.category.name)
+    end
+  end
+  if @hcc_decorator.visible?(:hide_category)
+    g.column name: 'document.field.category_id'._, in_html: false do |rec|
+      if rec.category
+        rec.category.code
+      end
+    end
+  end
+
+  g.column            name: 'document.field.imported_at'._,
+                 attribute: 'imported_at',
+            detach_with_id: 'document-imported-at-filter',
+               filter_type: :sophia_datetime_filter,
+                    in_csv: false,
+                      html: @hcc_decorator.styles_to_hide_if_required(:hide_imported_at) do |rec|
+
+    render_date rec.imported_at if rec.imported_at
+  end
+  if @hcc_decorator.visible?(:hide_imported_at)
+    g.column name:  'document.field.imported_at'._, in_html: false do |rec|
+      render_date rec.imported_at if rec.imported_at
+    end
+  end
+
+  # START
+
+  # REFERENCE
+
+  g.column name: 'document.field.reference'._, attribute:   'reference', in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_reference), detach_with_id: 'reference-filter' do |rec|
+    h rec.reference
+  end
+  if @hcc_decorator.visible?(:hide_reference)
+    g.column name: 'document.field.sender'._,  in_html: false do |rec|
+      rec.senders(true).map(&:name).to_sentence
+    end
+  end
+
+  # SIZE
+
+  g.column name:  'document.field.size'._, attribute:   'size', in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_size), detach_with_id: 'size-filter', filter_type: :sophia_byte_range_filter do |rec|
+    number_to_human_size(rec.size) if rec.size
+  end
+  if @hcc_decorator.visible?(:hide_size)
+    g.column name: 'document.field.size'._,  in_html: false do |rec|
+      number_to_human_size(rec.size) if rec.size
+    end
+  end
+
+
+  # TOTAL_AMOUNT_BRUTTO
+
+  g.column            name: 'document.field.total_amount_brutto'._,
+                 attribute: 'total_amount_brutto',
+                    in_csv: false,
+                      html: @hcc_decorator.styles_to_hide_if_required(:hide_total_amount_brutto),
+            detach_with_id: 'total-amount-brutto-filter',
+               filter_type: :sophia_range_filter do |rec|
+
+    render_money rec.total_amount_brutto, false
+  end
+  if @hcc_decorator.visible?(:hide_total_amount_brutto)
+    g.column name: 'document.field.total_amount_brutto'._,  in_html: false do |rec|
+      render_money rec.total_amount_brutto, false
+    end
+  end
+
+
+  # TOTAL_AMOUNT_NETTO
+
+  g.column           name: 'document.field.total_amount_netto'._,
+                attribute: 'total_amount_netto',
+                   in_csv: false,
+                     html: @hcc_decorator.styles_to_hide_if_required(:hide_total_amount_netto),
+           detach_with_id: 'total-amount-netto-filter',
+              filter_type: :sophia_range_filter do |rec|
+
+    render_money rec.total_amount_netto, false
+  end
+  if @hcc_decorator.visible?(:hide_total_amount_netto)
+    g.column name: 'document.field.total_amount_netto'._,  in_html: false do |rec|
+      render_money rec.total_amount_netto, false
+    end
+  end
+
+  # TOTAL_PAYMENT_DATE_AMOUNT
+
+  g.column           name: 'document.field.total_payment_date_amount'._,
+                attribute: 'total_payment_date_amount',
+                   in_csv: false,
+                     html: @hcc_decorator.styles_to_hide_if_required(:hide_total_payment_date_amount),
+           detach_with_id: 'total-payment-date-amount-filter',
+              filter_type: :sophia_range_filter do |rec|
+
+    render_money rec.total_payment_date_amount, false
+  end
+  if @hcc_decorator.visible?(:hide_total_payment_date_amount)
+    g.column name: 'document.field.total_payment_date_amount'._,  in_html: false do |rec|
+      render_money rec.total_payment_date_amount, false
+    end
+  end
+
+  # END
+
+  g.column   name:  'document.field.secret_access_code'._,
+           in_csv: false,
+            class: 'secret-access-code',
+             html: @hcc_decorator.styles_to_hide_if_required(:hide_secret_access_code) do |rec|
+
+    secret_access_code_field_with_clip_button rec
+  end
+  if @hcc_decorator.visible?(:hide_secret_access_code)
+    g.column name:  'document.field.secret_access_code'._, in_html: false do |rec|
+      pub_url(rec, rec.secret_access_code)
+    end
+  end
+
+
+  g.column             name:  'document.field.user'._,
+                  attribute:   'name',
+                      model:  'User',
+             detach_with_id: 'owner-filter',
+                       html: @hcc_decorator.styles_to_hide_if_required(:hide_uploader),
+                     in_csv: false do |rec|
+
+    rec.author.name if rec.author
+  end
+  if @hcc_decorator.visible?(:hide_uploader)
+    g.column name:  'document.field.user'._, in_html: false do |rec|
+      rec.author.name if rec.author
+    end
+  end
+
+  g.column            name:  'document.field.filled'._,
+                 attribute:   'filled',
+            detach_with_id: 'filled-filter',
+               filter_type: :tag_like_filter,
+                    in_csv: false,
+                      html: @hcc_decorator.styles_to_hide_if_required(:hide_filled)  do |rec|
+
+    DocumentDecorator.decorate(rec).filled_not_filled_badge_big
+  end
+  if @hcc_decorator.visible?(:hide_filled)
+    g.column name:  'document.field.filled'._, in_html: false  do |rec|
+      DocumentDecorator.filled_code_to_label(rec.filled)._
+    end
+  end
+
+  g.column name:  'document.field.paid'._, attribute:   'paid', detach_with_id: 'paid-filter', filter_type: :tag_like_filter, in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_paid)  do |rec|
+    DocumentDecorator.decorate(rec).paid_not_paid_badge_big
+  end
+  if @hcc_decorator.visible?(:hide_paid)
+    g.column name:  'document.field.paid'._, in_html: false  do |rec|
+      DocumentDecorator.paid_code_to_label(rec.paid)._
+    end
+  end
+
+  g.column name: 'document.field.bookable'._, attribute: 'bookable', detach_with_id: 'bookable-filter', in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_bookable) do |rec|
+    DocumentDecorator.decorate(rec).bookable_not_bookable_badge_big
+  end
+  if @hcc_decorator.visible?(:hide_bookable)
+    g.column name:  'document.field.bookable'._, in_html: false  do |rec|
+      DocumentDecorator.bookable_code_to_label(rec.bookable)._
+    end
+  end
+
+
+  g.column name: 'document.field.booked'._, attribute: 'booked', detach_with_id: 'booked-filter', in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_booked) do |rec|
+    DocumentDecorator.decorate(rec).booked_not_booked_badge_big
+  end
+  if @hcc_decorator.visible?(:hide_booked)
+    g.column name:  'document.field.booked'._, in_html: false  do |rec|
+      DocumentDecorator.booked_code_to_label(rec.booked)._
+    end
+  end
+
+  g.column name: 'document.field.tags'._, attribute: 'name', model: 'ActsAsTaggableOn::Tag', detach_with_id: 'tags-filter', filter_type: :tag_like_filter, in_csv: false, html: @hcc_decorator.styles_to_hide_if_required(:hide_tag) do |rec|
+    DocumentDecorator.decorate(rec).tags(true)
+  end
+  if @hcc_decorator.visible?(:hide_tag)
+    g.column name: 'document.field.tags'._, in_html: false do |rec|
+      rec.tags(true).join(', ')
+    end
+  end
+
+
+  g.column  name:           'document.field.explicit_deletion_request_present'._,
+            attribute:      'explicit_deletion_request_present',
+            detach_with_id: 'explicit-deletion-request-present-filter',
+            html:           @hcc_decorator.styles_to_hide_if_required(:hide_explicit_deletion_request_present),
+            in_csv:         false do |rec|
+    DocumentDecorator.decorate(rec).explicit_deletion_request_present
+  end
+  if @hcc_decorator.visible?(:hide_explicit_deletion_request_present)
+    g.column name: 'document.field.explicit_deletion_request_present'._, in_html: false do |rec|
+      DocumentDecorator.decorate(rec).explicit_deletion_request_present
+    end
+  end
+
+  g.column  name:           'document.field.move_deletion_request_present'._,
+            attribute:      'move_deletion_request_present',
+            detach_with_id: 'move-deletion-request-present-filter',
+            html:           @hcc_decorator.styles_to_hide_if_required(:hide_move_deletion_request_present),
+            in_csv:         false do |rec|
+    DocumentDecorator.decorate(rec).move_deletion_request_present
+  end
+  if @hcc_decorator.visible?(:hide_move_deletion_request_present)
+    g.column name: 'document.field.move_deletion_request_present'._, in_html: false do |rec|
+      DocumentDecorator.decorate(rec).move_deletion_request_present
+    end
+  end
+
+  if @doc
+    g.column in_csv: false do |rec|
+      link_to(
+        content_tag(:i, '', :class=>"icon-pencil icon-white") + ' ' + 'docs.link'._,
+        '#',
+        'data-doc-id' => rec.id,
+        :class => 'btn btn-small btn-primary add-doc-from-picker'
+      )
+    end
+  else
+    g.column in_csv: false do |rec|
+      edit_button edit_doc_path(rec)
+    end
+  end
+
+  # Only in CSV
+
+  # g.column name: 'document.field.total_payment_date_amount'._,  in_html: false do |rec|
+  #   rec.total_payment_date_amount
+  # end
+
+  # g.column name: 'document.field.total_amount_brutto'._,  in_html: false do |rec|
+  #   rec.total_amount_brutto
+  # end
+
+  # g.column name: 'document.field.total_amount_netto'._,  in_html: false do |rec|
+  #   rec.total_amount_netto
+  # end
+
+end -%>

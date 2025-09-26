@@ -1,0 +1,3 @@
+- @doc.documents_projects_with_projects_loaded.added_by_document_amount.each do |dp|
+  - project_code_and_name = dp.project ? dp.project.code_and_name : nil
+  = content_tag :span, project_code_and_name, class: "tag-with-id"

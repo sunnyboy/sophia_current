@@ -1,0 +1,3 @@
+= form_for @sq, :url => saved_query_path(@sq), :html => { :class => 'sq-save-form'} do |f|
+  = button_tag('saved_queries.save'._, :class => 'btn btn-small')
+  = dump_filter_parameters_as_hidden_fields(@docs_grid)

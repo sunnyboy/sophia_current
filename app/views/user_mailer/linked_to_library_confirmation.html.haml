@@ -1,0 +1,14 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @invitation.name)
+    %p= 'mail.invitation.you_have_been_added'._(:name => @invitation.invited_by.name, :library =>  @library_link , :role => readable_role_name_for_role_id(@invitation.invitee.role_for(@library))).html_safe
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

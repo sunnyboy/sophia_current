@@ -1,0 +1,28 @@
+.doc-index {
+
+
+  form.sq-save-form {margin: 0}
+
+  .sq-controls form.sq-save-form{
+    display: inline-block;
+  }
+
+
+  .sq-controls{
+    margin-left: 180px;
+    margin-bottom: 20px;
+
+    span.label{
+
+      margin-left: 5px;
+    }
+
+    label{
+      display: inline-block;
+      margin-left: 10px;
+    }
+    input{
+      margin-top: 0;
+    }
+  }
+}

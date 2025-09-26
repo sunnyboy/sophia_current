@@ -1,0 +1,9 @@
+#!/bin/bash
+
+export RBENV_ROOT=/usr/local/rbenv
+export PATH="$RBENV_ROOT/bin:$PATH"
+eval "$(rbenv init -)"
+
+cd /home/deploy/apps/sophia/current && /usr/local/rbenv/shims/bundle exec /home/deploy/apps/sophia/shared/bundle/ruby/1.9.1/bin/unicorn_rails -c /home/deploy/apps/sophia/current/config/unicorn.rb -D > /tmp/out  2> /tmp/out.err
+ 
+

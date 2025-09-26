@@ -1,0 +1,57 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %h2= 'mail.invitation.hello'._(:name => @user.name)
+
+    - if @shares.size > 0
+      %h3
+        = 'mail.batch_share_email.access_granted'._
+        - if @shares.size == 1
+          = 'mail.batch_share_email.document'._
+        - else
+          = @shares.size
+          = 'mail.batch_share_email.documents'._
+
+      %ul
+        - @shares.each do |share|
+          - url = open_doc_url(share.file, :only_path => false)
+          %li
+            = 'mail.batch_share_email.user'._
+            = share.action_author.name
+            = 'mail.batch_share_email.shared'._
+            = link_to(share.file.name, url)
+            = 'mail.batch_share_email.in'._
+            = share.library.name
+            - if share[:message].blank?
+              \.
+            - else
+              = 'mail.batch_share_email.with_message'._
+              %br
+              %i= share[:message].html_safe
+
+    - if @revokes.size > 0
+      %h3
+        = 'mail.batch_share_email.access_revoked'._
+        - if @revokes.size == 1
+          = 'mail.batch_share_email.document'._
+        - else
+          = @revokes.size
+          = 'mail.batch_share_email.documents'._
+
+    %ul
+      - @revokes.each do |revoke|
+        %li
+          = revoke.file.name
+          = 'mail.batch_share_email.in'._
+          = revoke.library.name
+          = 'mail.batch_share_email.by'._
+          = revoke.action_author.name
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

@@ -1,0 +1,10 @@
+.dropdown-menu.filter-popup
+  .filter-popup-content
+    = link_to content_tag(:i, '', :class=>"icon-off icon-black") + ' ' + 'saved_queries.clear_all_filters'._, docs_path, :class => 'btn btn-small clear-all'
+
+    -# %form.form-search
+    -#   %input#search-folder-among-all.input-medium.search-query{:type=>"text", 'placeholder' => 'saved_queries.tabset_quick_access.search'._}
+
+    %h4= 'saved_queries.tabset_quick_access.last'._
+    - if @last_used_sqs.size > 0
+      = render partial: 'docs/sq/sq_list', locals: {sq_shares: @last_used_sqs}

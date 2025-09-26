@@ -1,0 +1,6 @@
+= form_for(@contact, :url => contacts_path, :html => {remote: true, id: 'new-contact-remote-form', :class => 'form-horizontal session-related', :method => 'post'}) do |f|
+
+  .hint= 'contacts.modal_window_contact_creation'._
+
+  = render 'form', :f => f, :thumbnailable => :new_contact
+

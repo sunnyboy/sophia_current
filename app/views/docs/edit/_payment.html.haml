@@ -1,0 +1,24 @@
+= form_for(payment, :as => :payment, :url => doc_payment_path(@doc, payment), :remote => true, :html => {:class => 'one-payment-form remote-form-which-can-return-access-denied', id: "#{payment.to_dom_id}-form", 'data-update-target' => payment.to_dom_id}) do |f|
+  .one-payment{id: payment.to_dom_id}
+
+    .line
+
+      = text_field_tag 'payment[paid_on]',  render_date(payment.paid_on), class: 'input-small date-control date-control-submitting-its-form date', placeholder: 'payments.enter_date'._, id: "#{payment.to_dom_id}-paid-on", tabindex: 85
+
+      = f.text_field :amount, class: 'input-small amount element-triggering-form-submit-on-change paid-date-amount', placeholder: 'payments.enter_amount'._, tabindex: 85
+
+      = f.select :payment_type_id, options_for_select(all_payment_types), {:include_blank => true}, {:class => 'combobox payment-type-combobox element-triggering-form-submit-on-change', :placeholder => 'docs.payment_type'._, :id => "#{payment.to_dom_id}-combo", 'data-value' => payment.payment_type.try(:name), tabindex: 85}
+
+      %i.icon-remove-sign.remove-payment{'data-remove' => payment.to_dom_id, 'data-remove-url' => doc_payment_path(@doc, payment), tabindex: 85}
+
+    .line
+      = f.select :contact_id, options_for_select(to_select_with_null(@current_library.contacts_with_global.ordered_by_name), payment.contact_id), {}, {class: 'element-triggering-form-submit-on-change contacts', tabindex: 85}
+
+
+    .line
+
+      = f.text_field :note, class: 'input-small payment-note element-triggering-form-submit-on-change payment-note', placeholder: 'payments.enter_note'._, tabindex: 85
+
+
+
+

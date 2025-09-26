@@ -1,0 +1,50 @@
+Data:    /usr/local/var/elasticsearch/elasticsearch_leikind/
+Logs:    /usr/local/var/log/elasticsearch/elasticsearch_leikind.log
+Plugins: /usr/local/var/lib/elasticsearch/plugins/
+
+ElasticSearch requires Java 7; you will need to install an appropriate JDK.
+
+To have launchd start elasticsearch at login:
+    ln -sfv /usr/local/opt/elasticsearch/*.plist ~/Library/LaunchAgents
+Then to load elasticsearch now:
+    launchctl load ~/Library/LaunchAgents/homebrew.mxcl.elasticsearch.plist
+Or, if you don't want/need launchctl, you can just run:
+    elasticsearch --config=/usr/local/opt/elasticsearch/config/elasticsearch.yml
+
+====
+
+elasticsearch --config=/usr/local/opt/elasticsearch/config/elasticsearch.yml
+
+====
+
+Where my elasticsearch is:
+/usr/local/opt/elasticsearch
+
+====
+
+Java 7
+https://www.java.com/en/download/faq/java_mac.xml
+
+
+====
+
+https://github.com/elasticsearch/elasticsearch-mapper-attachments/tree/es-1.3
+https://github.com/elasticsearch/elasticsearch-mapper-attachments
+
+====
+
+https://github.com/elasticsearch/elasticsearch-ruby
+
+
+====
+
+possible:
+
+  https://github.com/elasticsearch/elasticsearch-rails/
+  https://github.com/elasticsearch/elasticsearch-rails/tree/master/elasticsearch-model
+
+====
+
+http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/docs-index_.html
+
+

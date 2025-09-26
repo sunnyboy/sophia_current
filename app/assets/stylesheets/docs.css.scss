@@ -1,0 +1,147 @@
+.wice-grid-container .action-cell{
+  width: 50px;
+}
+
+
+// <DOC BREADCRUMB>
+ul.breadcrumb.non-greedy{
+  display: inline-block;
+  margin: 0;
+}
+
+table td .badges{
+  margin-left: auto;
+  margin-right: auto;
+  width: 88px;
+  display: block;
+}
+
+
+
+#gallery.doc-index .pagination{
+  margin-top: 5px;
+}
+
+.top-doc-row .action-cell.sel{
+  display: inline-block;
+  input{
+    margin-top: 0px;
+  }
+}
+
+.top-doc-row .badges{
+  display: inline-block;
+  float: right;
+  margin-right: 20px;
+  margin-top: 5px;
+}
+
+.edit-doc-button{
+  display: inline-block;
+  float: right;
+  a.btn.edit-doc-link, a.btn.download-doc-link, a.btn.view-doc-link {
+     margin-top: 3px;
+  }
+}
+
+.pager.sophia-pager{
+   display: inline-block;
+   margin-top: 0px;
+   margin-bottom: 0px;
+   margin-left: 30px;
+   float: right;
+}
+
+.fixed-top-doc-row{
+  position: fixed;
+  z-index: 800;
+  right: 20px;
+  left: 20px;
+  top: 35px;
+  overflow: visible;
+  background-color: white;
+  padding-top:20px;
+}
+
+.fixed-top-doc-row + div{
+  margin-top: 60px;
+}
+
+
+.top-doc-row{
+  background-color: #f5f5f5;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-bottom: 2px;
+  padding-top: 5px;
+  margin: 0px;
+  min-width: 1015px;
+}
+
+.row-fluid.after-doc-header{
+  margin-top: 65px;
+}
+// </DOC BREADCRUMB>
+
+
+.shared-sq{
+  font-style: italic;
+}
+
+
+.doc-edit-right-pane,
+.doc-edit-left-pane {
+  .input-append input[type=text] {
+    margin-bottom: 0px;
+    width: 280px;
+  };
+}
+
+.header .edit-doc-link{
+  margin-left: 10px;
+}
+
+
+
+// this is temporary hack untill I resolve the problem with Firefox
+@-moz-document url-prefix() {
+  #doc-editing{
+    min-width: 658px;
+  }
+}
+
+.file-icon{
+  // width: 256px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.sq-stats{
+  .stats-line{margin-bottom:5px;}
+
+  .stat-name, .value{
+    float: left;
+    width: 330px;
+    text-align: right;
+
+  }
+
+  .value{width: 190px; text-align: left; margin-left: 10px}
+
+  margin-bottom: 20px;
+
+  display: inline-block;
+
+  padding: 10px;
+  border: 1px solid #ddd;
+  -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+          border-radius: 4px;
+}
+
+.popover.doc-popover{
+  max-width: 500px;
+}

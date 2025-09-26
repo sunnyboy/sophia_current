@@ -1,0 +1,118 @@
+<%= grid(@invitations_grid, :show_filters => :no) do |g|
+
+  if can? :manage_all_users, Library
+    g.column :name => 'invitation.field.invited_by'._, :attribute  => 'name', :model => 'User' do |rec|
+      if rec.invited_by
+        rec.invited_by.name +
+        ((Rails.env.development? || current_user.super_admin?) ? " <#{rec.invited_by.email}>" : '')
+      end
+    end
+  end
+
+  g.column :name => 'invitation.field.name'._, :attribute  => 'name'
+
+  g.column :name => 'invitation.field.email'._, :attribute  => 'email'
+
+  g.column :name => 'invitation.field.arrived_to_site_at'._, :attribute  => 'arrived_to_site_at' do |invitation|
+    if invitation.arrived_to_site_at
+      render_date(invitation.arrived_to_site_at)
+    end
+  end
+
+  g.column :name => 'invitation.field.completed_at'._, :attribute  => 'completed_at'  do |invitation|
+    if invitation.completed_at
+      render_date(invitation.completed_at)
+    elsif invitation.invitee.blank? || !invitation.invitee.ad_hoc?
+
+      content_tag(:div,
+
+        if can?(:resend_invitations, Library)
+          link_to(
+            content_tag(:i, '', :class=>"icon-refresh icon-white") + ' ' + 'invitations.resend'._,
+            library_invitation_path(@library, invitation),
+            :class => 'btn btn-mini btn-success ',
+            :method => :put
+          ) +  ' '
+        else
+          ''.html_safe
+        end +
+        (if can? :revoke_invitations, Library
+          link_to(
+            content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'invitations.revoke'._,
+            library_invitation_path(@library, invitation),
+            :class => 'btn btn-mini btn-danger',
+            :method => :delete
+          )
+        else
+          ''
+        end) , :class => 'invitation-buttons')
+
+    end
+  end
+
+  if Rails.env.development? || current_user.super_admin?
+    g.column name: 'Invited user ID', attribute: 'invitee_id' do |invitation|
+      invitation.invitee_id
+    end
+  end
+
+
+  if can?(:change_roles, Employment)
+    g.column :name => 'user.field.role'._ do |invitation|
+      if invitation.belongs_to_ad_hoc_user?
+        content_tag :span, 'ad_hoc_shares.ad_hoc'._, :class => 'label label-inverse'
+      elsif invitation.completed_at && invitation.invitee
+        user_role_picker(invitation.invitee, @library, :editable => can?(:change_roles_of, invitation.invitee.role_for(@library)) )
+      end
+    end
+  end
+
+  if can?(:sign_in_as, @current_library)
+    g.column  do |invitation|
+      if invitation.completed_at &&  ! invitation.belongs_to_ad_hoc_user? && user = invitation.invitee
+        link_to(
+          content_tag(:i, '', :class=>"icon-user icon-white") + ' ' + 'users.relogin'._(name: user.name),
+          relogin_path(user.id),
+          :class => 'btn btn-mini btn-warning',
+          :method => :put,
+          :confirm => 'users.are_you_sure_relogin'._(name: user.name)
+        ) +  ' '
+
+      end
+    end
+  end
+
+  if can?(:pause_or_restart_memberships, Library)
+    g.column  do |invitation|
+      if ! invitation.belongs_to_ad_hoc_user? && can?(:pause_or_restart_memberships, invitation.invitee)
+        if invitation.completed_at && invitation.invitee && employment = invitation.invitee.employment_for(@library)
+          label, button_style = employment.active? ? ['employments.pause', 'btn-danger pause-button'] : ['employments.reactivate', 'btn-success reactivate-button']
+
+          link_to(
+            content_tag(:i, '', :class=>"icon-play icon-white") + ' ' + label._,
+            employment_path(employment),
+            :class => 'btn btn-mini ' + button_style,
+            :method => :put
+          )
+
+        end
+      end
+    end
+  end
+
+  if can?(:delete_memberships, Library)
+    g.column do |invitation|
+      invitee = invitation.invitee
+      if invitee && can?(:delete_memberships, invitee) && (employment = invitee.employment_for(@library)) && (invitation.belongs_to_ad_hoc_user? || invitation.completed_at)
+        link_to(
+          content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'employments.delete'._,
+          employment_path(employment),
+          :class => 'btn btn-mini btn-danger delete-button',
+          :method => :delete,
+          :confirm => 'employments.delete_confirm'._(:library => @library.name)
+        )
+      end
+    end
+  end
+end -%>
+

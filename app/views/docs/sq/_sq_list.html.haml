@@ -1,0 +1,9 @@
+%ul.unstyled.sq-list
+  - sq_shares.each do |share|
+    - sq = share.saved_query
+    - klass = share.share_owner?(@current_user_or_adhoc) ? nil : 'shared-sq'
+    - li_klass = sq == @sq ?  nil : 'searchable-sq'
+    %li{'data-name' => sq.name, :class => li_klass}
+      %div.sq.popover-trigger-sq{'data-toggle'=>"popover", 'title'=>sq.name, 'data-content' => sq.decorate.info(share), 'class' => klass}
+        = sq_name_with_counts share, @sq
+

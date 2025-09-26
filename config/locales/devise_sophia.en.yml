@@ -1,0 +1,19 @@
+en:
+  sophia:
+    devise:
+
+      sign_in: Sign-in
+      sign_out: Sign out
+      email: Email
+      password: Password
+      remember_me: Remember me
+      signup: Sign up
+      confirm_password: Confirm password
+      send_password: Send me reset password instructions
+      forgot_password: Forgot your password?
+      change_password: Change your password
+      confirm_new_password: Confirm New Password
+      didnt_receive_confirmation: "Resend confirmation email"
+      resend: Resend
+      resend_instructions: 'resend'
+

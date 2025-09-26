@@ -1,0 +1,1143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>
+  Class: Elasticsearch::API::Nodes::NodesClient
+  
+    &mdash; Documentation by YARD 0.8.7.4
+  
+</title>
+
+  <link rel="stylesheet" href="../../../css/style.css" type="text/css" charset="utf-8" />
+
+  <link rel="stylesheet" href="../../../css/common.css" type="text/css" charset="utf-8" />
+
+<script type="text/javascript" charset="utf-8">
+  hasFrames = window.top.frames.main ? true : false;
+  relpath = '../../../';
+  framesUrl = "../../../frames.html#!Elasticsearch/API/Nodes/NodesClient.html";
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="header">
+      <div id="menu">
+  
+    <a href="../../../_index.html">Index (N)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../../../Elasticsearch.html" title="Elasticsearch (module)">Elasticsearch</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../../API.html" title="Elasticsearch::API (module)">API</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Nodes.html" title="Elasticsearch::API::Nodes (module)">Nodes</a></span></span>
+     &raquo; 
+    <span class="title">NodesClient</span>
+  
+
+  <div class="noframes"><span class="title">(</span><a href="." target="_top">no frames</a><span class="title">)</span></div>
+</div>
+
+      <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../../../class_list.html">
+      Class List
+    </a>
+  
+    <a class="full_list_link" id="method_list_link"
+        href="../../../method_list.html">
+      Method List
+    </a>
+  
+    <a class="full_list_link" id="file_list_link"
+        href="../../../file_list.html">
+      File List
+    </a>
+  
+</div>
+      <div class="clear"></div>
+    </div>
+
+    <iframe id="search_frame"></iframe>
+
+    <div id="content"><h1>Class: Elasticsearch::API::Nodes::NodesClient
+  
+  
+  
+</h1>
+
+<dl class="box">
+  
+    <dt class="r1">Inherits:</dt>
+    <dd class="r1">
+      <span class="inheritName">Object</span>
+      
+        <ul class="fullTree">
+          <li>Object</li>
+          
+            <li class="next">Elasticsearch::API::Nodes::NodesClient</li>
+          
+        </ul>
+        <a href="#" class="inheritanceTree">show all</a>
+      
+      </dd>
+    
+  
+  
+    
+  
+    
+      <dt class="r2">Includes:</dt>
+      <dd class="r2"><span class='object_link'><a href="../Common/Client.html" title="Elasticsearch::API::Common::Client (module)">Common::Client</a></span>, <span class='object_link'><a href="../Common/Client/Base.html" title="Elasticsearch::API::Common::Client::Base (module)">Common::Client::Base</a></span>, <span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Nodes::Actions (module)">Actions</a></span></dd>
+      
+    
+  
+  
+  
+    <dt class="r1 last">Defined in:</dt>
+    <dd class="r1 last">lib/elasticsearch/api/namespace/nodes.rb</dd>
+  
+</dl>
+<div class="clear"></div>
+
+<h2>Overview</h2><div class="docstring">
+  <div class="discussion">
+    <p>Client for the "nodes" namespace (includes the <span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Nodes::Actions (module)">Actions</a></span> methods)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+
+
+
+  <h2>Instance Attribute Summary <small>(<a href="#" class="summary_toggle">collapse</a>)</small></h2>
+  <ul class="summary">
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#client-instance_method" title="#client (instance method)">- (Object) <strong>client</strong> </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute client.</p>
+</div></span>
+  
+</li>
+
+    
+  </ul>
+
+
+
+
+  
+    <h2>
+      Instance Method Summary
+      <small>(<a href="#" class="summary_toggle">collapse</a>)</small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#hot_threads-instance_method" title="#hot_threads (instance method)">- (String) <strong>hot_threads</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#hot_threads-instance_method" title="Elasticsearch::API::Nodes::Actions#hot_threads (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns information about the hottest threads in the cluster or on a specific node as a String.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#info-instance_method" title="#info (instance method)">- (Object) <strong>info</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#info-instance_method" title="Elasticsearch::API::Nodes::Actions#info (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns information about nodes in the cluster (cluster settings, JVM version, etc).</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#initialize-instance_method" title="#initialize (instance method)">- (Object) <strong>initialize</strong>(client) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#perform_request-instance_method" title="#perform_request (instance method)">- (Object) <strong>perform_request</strong>(method, path, params = {}, body = nil) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Common::Client</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Delegates the <code>perform_request</code> method to the wrapped client.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#shutdown-instance_method" title="#shutdown (instance method)">- (Object) <strong>shutdown</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#shutdown-instance_method" title="Elasticsearch::API::Nodes::Actions#shutdown (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Shutdown one or all nodes.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#stats-instance_method" title="#stats (instance method)">- (Object) <strong>stats</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#stats-instance_method" title="Elasticsearch::API::Nodes::Actions#stats (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns statistical information about nodes in the cluster.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+  
+  
+  
+  
+  
+  
+  <div id="instance_attr_details" class="attr_details">
+    <h2>Instance Attribute Details</h2>
+    
+      
+      <span id=""></span>
+      <div class="method_details first">
+  <h3 class="signature first" id="client-instance_method">
+  
+    - (<tt>Object</tt>) <strong>client</strong>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Common::Client::Base</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+  </div>
+
+
+  <div id="instance_method_details" class="method_details_list">
+    <h2>Instance Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="hot_threads-instance_method">
+  
+    - (<tt>String</tt>) <strong>hot_threads</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#hot_threads-instance_method" title="Elasticsearch::API::Nodes::Actions#hot_threads (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns information about the hottest threads in the cluster or on a specific node as a String.</p>
+
+<p>The information is returned as text, and allows you to understand what are currently
+the most taxing operations happening in the cluster, for debugging or monitoring purposes.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return 10 hottest threads</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span><span class='period'>.</span><span class='id identifier rubyid_hot_threads'>hot_threads</span> <span class='label'>threads:</span> <span class='int'>10</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to limit the returned information;
+use <code>_local</code> to return information from the node you're connecting to,
+leave empty to get information from all nodes</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:interval</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The interval for the second sampling of threads</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:snapshots</span>
+          <span class="type">(<tt>Number</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Number of samples of thread stacktrace (default: 10)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:threads</span>
+          <span class="type">(<tt>Number</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Specify the number of threads to provide information for (default: 3)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:type</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The type to sample (default: cpu) (options: cpu, wait, block)</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/reference/api/admin-cluster-nodes-hot-threads/" target="_parent" title="http://www.elasticsearch.org/guide/reference/api/admin-cluster-nodes-hot-threads/">http://www.elasticsearch.org/guide/reference/api/admin-cluster-nodes-hot-threads/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="info-instance_method">
+  
+    - (<tt>Object</tt>) <strong>info</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#info-instance_method" title="Elasticsearch::API::Nodes::Actions#info (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns information about nodes in the cluster (cluster settings, JVM version, etc).</p>
+
+<p>Use the <code>all</code> option to return all available settings, or limit the information returned
+to a specific type (eg. <code>http</code>).</p>
+
+<p>Use the <code>node_id</code> option to limit information to specific node(s).</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return information about JVM</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span><span class='period'>.</span><span class='id identifier rubyid_info'>info</span> <span class='label'>jvm:</span> <span class='kw'>true</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to limit the returned information;
+use <code>_local</code> to return information from the node you're connecting to, leave
+empty to get information from all nodes</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:_all</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return all available information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:http</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about HTTP</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:jvm</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about the JVM</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:network</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about network</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:os</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about the operating system</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:plugins</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about plugins</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:process</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about the Elasticsearch process</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:settings</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about node settings</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:thread_pool</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about the thread pool</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:transport</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about transport</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-info/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-info/">http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-info/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="initialize-instance_method">
+  
+    - (<tt>Object</tt>) <strong>initialize</strong>(client) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Common::Client::Base</a></span>
+    </span>
+  
+</h3>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="perform_request-instance_method">
+  
+    - (<tt>Object</tt>) <strong>perform_request</strong>(method, path, params = {}, body = nil) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Common::Client</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Delegates the <code>perform_request</code> method to the wrapped client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="shutdown-instance_method">
+  
+    - (<tt>Object</tt>) <strong>shutdown</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#shutdown-instance_method" title="Elasticsearch::API::Nodes::Actions#shutdown (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Shutdown one or all nodes</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Shut down node named <em>Bloke</em></p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span><span class='period'>.</span><span class='id identifier rubyid_shutdown'>shutdown</span> <span class='label'>node_id:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Bloke</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to perform the operation on; use
+<code>_local</code> to shutdown the node you're connected to, leave empty to
+shutdown all nodes</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:delay</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Set the delay for the operation (default: 1s)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:exit</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Exit the JVM as well (default: true)</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-shutdown/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-shutdown/">http://elasticsearch.org/guide/reference/api/admin-cluster-nodes-shutdown/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="stats-instance_method">
+  
+    - (<tt>Object</tt>) <strong>stats</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#stats-instance_method" title="Elasticsearch::API::Nodes::Actions#stats (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns statistical information about nodes in the cluster.</p>
+
+<pre class="code ruby"><code class="ruby">                             (options: _all, completion, docs, fielddata, filter_cache, flush, get,
+                             id_cache, indexing, merge, percolate, refresh, search, segments, store,
+                             warmer)
+</code></pre>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return statistics about JVM</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span><span class='period'>.</span><span class='id identifier rubyid_stats'>stats</span> <span class='label'>metric:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>jvm</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return statistics about field data structures for all fields</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span><span class='period'>.</span><span class='id identifier rubyid_stats'>stats</span> <span class='label'>metric:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>indices</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>index_metric:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>fielddata</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>fields:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>*</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>human:</span> <span class='kw'>true</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:metric</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the information returned to the specified metrics
+(options: _all, breaker, fs, http, indices, jvm, network,
+os, process, thread_pool, transport)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:index_metric</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the information returned for the <code>indices</code> metric
+to the specified index metrics. Used only when
+<code>indices</code> or <code>all</code> metric is specified.</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to limit
+the returned information; use <code>_local</code> to return information
+from the node you're connecting to, leave empty to get information
+from all nodes</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:completion_fields</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of fields for <code>fielddata</code> and <code>suggest</code>
+index metrics (supports wildcards)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:fielddata_fields</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of fields for <code>fielddata</code> index metric
+(supports wildcards)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:fields</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of fields for <code>fielddata</code> and <code>completion</code> index
+metrics (supports wildcards)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:groups</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of search groups for <code>search</code> index metric</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:human</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Whether to return time and byte values in human-readable format</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:level</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Specify the level for aggregating indices stats
+(options: node, indices, shards)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:types</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of document types for the <code>indexing</code> index metric</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-nodes-stats.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-nodes-stats.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-nodes-stats.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+  </div>
+
+</div>
+
+    <div id="footer">
+  Generated on Tue Aug 12 16:32:19 2014 by
+  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.8.7.4 (ruby-2.1.2).
+</div>
+
+  </body>
+</html>

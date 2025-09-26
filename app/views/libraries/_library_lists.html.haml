@@ -1,0 +1,30 @@
+.accordion
+
+  .accordion-group
+    .accordion-heading
+      %a.accordion-toggle{'data-toggle'=>"collapse",  'href'=>"#collapse-administered"}
+        = "libraries.administered_libraries"._
+
+    #collapse-administered.accordion-body.collapse
+      .accordion-inner
+
+        %ul.nav.nav-pills.nav-stacked
+          - if can? :create_library, Library
+            - klass = (controller_name == 'libraries' &&  action_name == 'index') ? 'active' : nil
+            %li{class: klass}
+              = link_to 'libraries.create_your_library'._, libraries_path
+          - @_administered_libraries_with_current_library.each do |library|
+            = library_menu_item(library)
+
+
+  .accordion-group
+    .accordion-heading
+      %a.accordion-toggle{'data-toggle' => "collapse",  'href' => "#collapse-shared"}
+        = "libraries.shared_libraries"._
+
+    #collapse-shared.accordion-body.collapse
+      .accordion-inner
+
+        %ul.nav.nav-pills.nav-stacked
+          - @_non_administered_libraries_with_current_library.each do |library|
+            = library_menu_item(library)

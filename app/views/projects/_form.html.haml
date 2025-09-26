@@ -1,0 +1,35 @@
+= global_scope_checkbox(@project, @current_library)
+
+.control-group{:class => error_class_for_field(f, :name)}
+  = f.label :name, 'project.field.name'._, :class => 'control-label'
+  .controls
+    = f.text_field :name, :tabindex => 1
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :code)}
+  = f.label :code, 'project.field.code'._, :class => 'control-label'
+  .controls
+    = f.text_field :code, :tabindex => 2
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :description)}
+  = f.label :description, 'project.field.description'._, :class => 'control-label'
+  .controls
+    = f.text_field :description, :tabindex => 3
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :contact)}
+  = f.label :contact, 'project.field.contact'._, :class => 'control-label'
+  .controls
+    = f.select :contact_id, options_for_select(@current_library.contacts.map{|c| [c.name, c.id]}, @project.contact_id), {:include_blank => true, 'tabindex' => 4}
+    = error_message_for_field
+
+.control-group{:class => error_class_for_field(f, :note)}
+  = f.label :note, 'project.field.note'._, :class => 'control-label'
+  .controls
+    = f.text_area :note, :tabindex => 5, :rows => 3
+    = error_message_for_field
+
+
+.form-actions
+  %button.btn.btn-primary{:type=>'submit', :tabindex => 10}='submit'._

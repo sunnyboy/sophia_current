@@ -1,0 +1,8 @@
+#!/bin/bash
+
+name=dump2_`date +%m-%d`.sql
+bzipped=/home/deploy/backups/$name.bz2
+
+nice -n 19 mysqldump  --single-transaction -u deploy --password=XXX sophia_production |
+   nice -n 19 bzip2 -c  > $bzipped &&
+   curl -s -T $bzipped -u u79370:XXX ftp://u79370.your-backup.de/daily_backups/  &&

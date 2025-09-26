@@ -1,0 +1,20 @@
+- if can? :upload_new_files, DocumentBase
+  .btn-group.new-files-block
+    %a.btn.btn-small.new-file-link{href: "#", tabindex: 20}
+      %i.icon-upload.icon-black
+      = 'docs.new'._
+    %a.btn.btn-small.dropdown-toggle{'data-toggle'=>"dropdown", :href=>"#"}
+      %span.caret
+    %ul.dropdown-menu
+      %li
+        %a.new-file-link{:href=>"#"}
+          = 'docs.upload_new'._
+      %li
+        %a#db-chooser{:href=>"#"}
+          = 'dropbox.add'._
+      %li
+        %a{:href=>dropbox_auto_import_configurations_path}
+          = 'dropbox_auto_import_configurations.settings'._
+
+  = form_for :dropbox_files, method: :post, url: library_dropbox_uploads_path(@current_library), :html => {id: 'dropbox-picker-form', style: 'display: hidden'} do
+    %input#submitted_files{type: 'hidden', name: 'submitted_files'}

@@ -1,0 +1,26 @@
+<%= grid(@shared_to_users_grid, :show_filters => :when_filtered, :hide_reset_button => true, :hide_submit_button => true, :class => 'share-list', :extra_request_parameters => {:activate_tab => DocsController::TAB_SHARING }) do |g|
+
+  g.column :name => 'user.field.name'._, :attribute  => 'name', :auto_reload => true, :model => 'User' do |rec|
+    shared_to_user_name rec, current_user
+  end
+
+  g.column :name => 'share.field.share_owner_id'._ do |rec|
+    shared_by_user_name rec, current_user
+  end
+
+  g.column :class => 'revoke-column'  do |rec|
+    if can? :revoke, rec
+      link_to(
+        content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'docs.revoke'._,
+        doc_share_path(@doc, rec.user, grid_state_id: @grid_state_id),
+        :class => 'btn btn-danger btn-mini',
+        :method => :delete,
+        'tabindex' => 130,
+        :confirm => 'shares.delete_confirm'._(:doc => @doc.name, :user => rec.user.name)
+      )
+    end
+  end
+
+
+end -%>
+

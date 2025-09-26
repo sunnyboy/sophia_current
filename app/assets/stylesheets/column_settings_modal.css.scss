@@ -1,0 +1,21 @@
+// specifics for column settings
+#grid-settings.modal-container>div {
+  width: 530px;
+}
+
+#grid-settings.modal-container .modal-window {
+  min-height: 505px;
+  height: 505px;
+}
+
+
+// TODO: move to another file
+// specifics for column settings
+#modal-new-project.modal-container>div,
+#modal-new-category.modal-container>div,
+#modal-new-contact.modal-container>div  {
+  width: 700px;
+  .hint{
+    margin-bottom: 10px;
+  }
+}

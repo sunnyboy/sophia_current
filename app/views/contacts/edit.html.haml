@@ -1,0 +1,12 @@
+= breadcrumb [['contacts.contacts'._, contacts_path], 'contacts.edit'._(:name => @contact.name)]
+
+%fieldset
+  %legend
+    = 'contacts.edit'._(name: name_or_id_and_name(@contact))
+
+
+  = render 'upload_contact_photo', :thumbnailable => @contact
+
+  = form_for(@contact, :url => contact_path(@contact), :html => {:class => 'form-horizontal session-related', :method => 'put'}) do |f|
+    = render 'form', :f => f
+

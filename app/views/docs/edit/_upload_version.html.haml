@@ -1,0 +1,2 @@
+%p.instruction= 'fileupload.drop_version'._
+%form.dropzone#version-dropzone{:action=>doc_version_uploads_path(@doc, grid_state_id: @grid_state_id, gl: params[:gl]), 'data-comeback-url' => doc_version_uploads_path(@doc, grid_state_id: @grid_state_id, gl: params[:gl])}

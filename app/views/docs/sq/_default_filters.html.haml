@@ -1,0 +1,88 @@
+- if @tooltip_table
+  #tooltip-table{'data-tooltip-table' => @tooltip_table}
+
+.form-horizontal.left-filter-pane
+  %fieldset
+
+    .control-group{:class => filter_state_class(@sq, :from)}
+      %label.control-label= 'document.field.sender'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'sender-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_sender)
+        = modification_message(@sq, :from)
+
+    .control-group{:class => filter_state_class(@sq, :to)}
+      %label.control-label= 'document.field.recipient'._
+      .controls{:style => 'vertical-align: top'}
+        .doc-text-filter-container= grid_filter @docs_grid, 'recipient-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_recipient)
+        = modification_message(@sq, :to)
+
+    .control-group{:class => filter_state_class(@sq, :public_name)}
+      %label.control-label= 'document.field.public_name'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'public-name-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_public_name)
+        = modification_message(@sq, :public_name)
+
+    .control-group{:class => filter_state_class(@sq, [:date_from, :date_to])}
+      %label.control-label= 'document.field.document_date'._
+      .controls
+        .doc-date-filter-container= grid_filter @docs_grid, 'document-date-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_document_date)
+        = modification_message(@sq, [:date_from, :date_to])
+
+    .control-group{:class => filter_state_class(@sq, :project)}
+      %label.control-label= 'document.field.project_id'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'project-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_project)
+        = modification_message(@sq, :project)
+
+    .control-group{:class => filter_state_class(@sq, :category)}
+      %label.control-label= 'document.field.category_id'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'document-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_category)
+        = modification_message(@sq, :category)
+
+
+.form-horizontal.right-filter-pane
+  %fieldset
+
+    .control-group{:class => filter_state_class(@sq, [:imported_at_from, :imported_at_to])}
+      %label.control-label= 'document.field.imported_at'._
+      .controls
+        .doc-date-filter-container= grid_filter @docs_grid, 'document-imported-at-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_imported_at)
+        = modification_message(@sq, [:imported_at_from, :imported_at_to])
+
+    .control-group{class: filter_state_class(@sq, :filled)}
+      %label.control-label= 'document.field.filled'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'filled-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_filled)
+        = modification_message(@sq, :filled)
+
+    .control-group{class: filter_state_class(@sq, :paid)}
+      %label.control-label= 'document.field.paid'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'paid-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_paid)
+        = modification_message(@sq, :paid)
+
+    .control-group{class: filter_state_class(@sq, :booked)}
+      %label.control-label= 'document.field.booked'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'booked-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_booked)
+        = modification_message(@sq, :booked)
+
+
+    .control-group{:class => filter_state_class(@sq, :tag)}
+      %label.control-label= 'document.field.tags'._
+      .controls
+        .doc-text-filter-container= grid_filter @docs_grid, 'tags-filter'
+        .show-column= @hcc_decorator.link_to_show_hidden_icon(:hide_tag)
+        = modification_message(@sq, :tag)
+

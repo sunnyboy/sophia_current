@@ -1,0 +1,47 @@
+<%= grid(@categories_grid) do |g|
+
+  if can?(:view_attribute_ids, Library)
+    g.column name:  'id'._, attribute:   'id'
+  end
+
+  if @current_library.global_attribute_scope
+    g.column         name: 'attribute.field.global_scope'._,
+                attribute: 'library_id',
+            custom_filter: [['__yes'._, 'NULL'], ['__no'._, 'NOT NULL']] do |res|
+      if res.library_id.blank?
+        'attribute.field.global'._
+      end
+    end
+  end
+
+
+  g.column name: 'category.field.document_count'._, attribute: 'document_count' do |res|
+    link_to res.document_count, docs_path(
+      'docs[f][categories.code]' => "[[#{res.id},\"#{res.code}\"]]",
+      'docs[foc]'                => "docs_f_categories_code_tag"
+    )
+  end
+
+
+  g.column name:  'category.field.name'._, attribute:   'name'
+
+  g.column name:  'category.field.code'._, attribute:   'code'
+  g.column name:  'category.field.description'._, attribute:   'description'
+
+  g.column  do |category|
+    link_to(
+      content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'delete'._,
+      category_path(category),
+      :class => 'btn btn-mini btn-danger delete-button',
+      :method => :delete,
+      :confirm => 'categories.delete_confirm'._
+    )
+  end
+
+  g.column  do |category|
+    edit_button edit_category_path(category)
+  end
+
+
+
+end %>

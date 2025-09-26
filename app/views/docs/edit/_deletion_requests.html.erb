@@ -1,0 +1,76 @@
+<%= grid(@del_grid, :show_filters => :when_filtered, :hide_reset_button => true, :hide_submit_button => true, :extra_request_parameters => {:activate_tab => DocsController::TAB_ADMIN }) do |g|
+
+  g.column :name => 'deletion_request.field.created_at'._ , :attribute  => 'created_at', :auto_reload => true do |rec|
+    render_date rec.created_at
+  end
+
+  g.column :name => 'deletion_request.field.user_id'._, :attribute  => 'name', :model => 'User', :auto_reload => true do |rec|
+    rec.user.try(:name)
+  end
+
+  g.column  do |rec|
+    if rec.caused_by_move
+      'document.field.caused_by_move'._
+    else
+      'document.field.explicit_deletion'._
+    end
+  end
+
+
+  g.column  do |rec|
+    doc_path_with_come_back, confirmation = if @next_doc
+      [
+        doc_path(rec.document, cb: navigation_next_doc_link(tab: DocsController::TAB_ADMIN)),
+        'docs.delete_confirm_and_next'
+      ]
+    elsif @previous_doc
+      [
+        doc_path(rec.document, cb: navigation_previous_doc_link(tab: DocsController::TAB_ADMIN)),
+        'docs.delete_confirm_and_previous'
+      ]
+    else
+      [
+        doc_path(rec.document),
+        'docs.delete_confirm'
+      ]
+    end
+
+    link_to(
+      content_tag(
+        :i, '', :class=>"icon-trash icon-white"
+      ) + ' ' + 'delete'._,
+      doc_path_with_come_back,
+      class:    'btn btn-danger btn-mini delete-button',
+      method:   :delete,
+      tabindex: 140,
+      confirm:  confirmation._
+    )
+  end
+
+  g.column  do |rec|
+
+    doc_path_with_come_back = if @next_doc
+      navigation_next_doc_link(tab: DocsController::TAB_ADMIN)
+    elsif @previous_doc
+      navigation_previous_doc_link(tab: DocsController::TAB_ADMIN)
+    end
+
+    link_to(
+      content_tag(
+        :i, '', :class=>"icon-ok-sign icon-white"
+      ) + ' ' + 'deletion_requests.ignore'._,
+
+      doc_deletion_request_path(rec.document, rec,
+        grid_state_id: @grid_state_id,
+        gl:            params[:gl],
+        cb:            doc_path_with_come_back
+      ),
+
+      class:    'btn btn-info btn-mini delete-button delete-and-next',
+      tabindex: 145,
+      method:   :delete
+    )
+  end
+
+end -%>
+

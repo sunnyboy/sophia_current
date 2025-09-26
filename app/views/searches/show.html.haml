@@ -1,0 +1,102 @@
+= breadcrumb ['search.results'._]
+
+.doc-index.search-results-page
+
+  %form.form-search{action: search_path}
+    = text_field_tag(:q, params[:q], class: "search-query", placeholder: "search.placeholder"._, autofocus: true)
+
+    %button.btn{type:"submit"}
+      %i.icon-search
+      = 'search.search'._
+
+  -# = debug @results
+  -# New offset will be:
+  -# = @new_offset
+  -# %br
+  -# Results rendered:
+  -# = @results.size
+  -# %br
+  -# - if params[:q] && @results
+  -#   - if @new_offset.nil?
+  -#     That would be all
+  -#   - else
+
+  - if @elastic_down
+    .alert.alert-error.elastic-down
+      = 'search.elastic_down'._
+
+  - else
+
+    - if @results
+      - if @results.size > 0
+
+        #docs.wice-grid-container
+
+          %table.table-hover.table-condensed.table-striped.table.search-results
+
+
+            %thead
+              %tr
+                %th
+                - if @can_view_versions
+                  %th= 'document.field.version'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_sender)
+                  %th= 'document.field.sender'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_recipient)
+                  %th= 'document.field.recipient'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_public_name)
+                  %th= 'document.field.public_name'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_document_date)
+                  %th= 'document.field.document_date'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_project)
+                  %th= 'document.field.project_id'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_category)
+                  %th= 'document.field.category_id'._
+
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_imported_at)
+                  %th= 'document.field.imported_at'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_uploader)
+                  %th= 'document.field.user'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_filled)
+                  %th= 'document.field.filled'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_paid)
+                  %th= 'document.field.paid'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_booked)
+                  %th= 'document.field.booked'._
+
+                - if @hcc_decorator.column_shown_according_to_configuration?(:hide_tag)
+                  %th= 'document.field.tags'._
+
+
+
+            = render 'results'
+
+          - unless @new_offset.nil?
+
+            %p.load-more
+
+              = link_to content_tag(:i, '', class: ' icon-arrow-down') + "search.load_more"._  ,
+                search_path(q: params[:q], o: @new_offset, format: 'json'),
+                class: 'btn',
+                id: 'show-more',
+                'data-url-template' => search_path(q: params[:q], o: 'XYZ', format: 'json')
+
+
+        .visible-spinner-container
+          #more-spinner{style: 'display: none'}= spinner_icon256
+
+      - else
+
+        .alert.alert-info.nothing-found
+          = 'search.nothing_found'._

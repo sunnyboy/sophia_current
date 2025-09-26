@@ -1,0 +1,31 @@
+SOPHIA_VERSION = '5.12.12'
+
+SUPPORTED_LANGUAGES = [:en, :sk, :de]
+
+SEND_NOTIFICATIONS_ABOUT_SHARES_CAUSED_BY_AUTOMATIC_SHARING = false
+
+SEND_NOTIFICATIONS_ABOUT_SHARES_CAUSED_BY_SAVED_QUERIES = false
+
+DROPBOX_APP_KEY    = 'd2ycmxtbukyizav'
+DROPBOX_APP_SECRET = 'hun6jmwih9b0iq2'
+
+WEBSOCKET_PORT = 8080
+
+WEBSOCKET_SERVER_HTTP_PORT_FOR_NOTIFICATIONS = 8081
+WEBSOCKET_SERVER_HTTP_HOST_FOR_NOTIFICATIONS = 'localhost'
+
+REMOVE_INVITATIONS_AND_USERS_FOR_AD_HOC_ON_ZERO_SHARES = false
+
+FILE_CACHE_RELATIVE_APPLICATION_LOCAL_ROOT = {
+  # local: 'tmp/incoming_files',
+  # zip:   'tmp/files_to_zip',
+  local: 'tmp/common_local_file_cache',
+  zip:   'tmp/common_local_file_cache'
+}
+
+SIZE_LIMITS = {
+  local: 1024 * 1024 * 1024 * 100, # 100 GB
+  zip:   1024 * 1024 * 1024 * 100  # 100 GB
+}
+
+DOCS_PER_PAGE = 40

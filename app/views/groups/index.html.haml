@@ -1,0 +1,7 @@
+= breadcrumb ['groups.groups'._]
+
+%p= link_to content_tag(:i, '', :class=>"icon-plus-sign icon-black") + ' ' + 'groups.new'._, new_group_path, :class => 'btn'
+
+- if @groups_grid
+  = render 'grid'
+

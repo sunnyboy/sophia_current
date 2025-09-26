@@ -1,0 +1,32 @@
+!!! 5
+%html
+  %head
+    %title
+      Sophia
+      = '[' + SOPHIA_VERSION + ']'
+    = stylesheet_link_tag    "application", :media => "all"
+    = javascript_include_tag "application"
+    %script{type: "text/javascript", src:"https://www.dropbox.com/static/api/1/dropins.js", id: "dropboxjs", 'data-app-key' => DROPBOX_APP_KEY}
+    = csrf_meta_tags
+  %body
+
+
+    .container-fluid
+      = yield :breadcrumb
+      = yield :fixed_top_doc_row
+
+      - if flash[:notice] || flash[:alert] || flash[:info]
+        .row-fluid.flash-line
+          .span12
+            - [[:notice, 'alert-success'], [:alert, 'alert-error'], [:info, 'alert-info']].each do |alert_type, klass|
+              - if flash[alert_type]
+                .alert{class: klass}
+                  .close ×
+                  = flash[alert_type]
+
+      = yield
+      .row
+        .span12
+          .footer
+
+

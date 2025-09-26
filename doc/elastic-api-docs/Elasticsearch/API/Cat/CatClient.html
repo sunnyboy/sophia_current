@@ -1,0 +1,3044 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>
+  Class: Elasticsearch::API::Cat::CatClient
+  
+    &mdash; Documentation by YARD 0.8.7.4
+  
+</title>
+
+  <link rel="stylesheet" href="../../../css/style.css" type="text/css" charset="utf-8" />
+
+  <link rel="stylesheet" href="../../../css/common.css" type="text/css" charset="utf-8" />
+
+<script type="text/javascript" charset="utf-8">
+  hasFrames = window.top.frames.main ? true : false;
+  relpath = '../../../';
+  framesUrl = "../../../frames.html#!Elasticsearch/API/Cat/CatClient.html";
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="header">
+      <div id="menu">
+  
+    <a href="../../../_index.html">Index (C)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../../../Elasticsearch.html" title="Elasticsearch (module)">Elasticsearch</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../../API.html" title="Elasticsearch::API (module)">API</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Cat.html" title="Elasticsearch::API::Cat (module)">Cat</a></span></span>
+     &raquo; 
+    <span class="title">CatClient</span>
+  
+
+  <div class="noframes"><span class="title">(</span><a href="." target="_top">no frames</a><span class="title">)</span></div>
+</div>
+
+      <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../../../class_list.html">
+      Class List
+    </a>
+  
+    <a class="full_list_link" id="method_list_link"
+        href="../../../method_list.html">
+      Method List
+    </a>
+  
+    <a class="full_list_link" id="file_list_link"
+        href="../../../file_list.html">
+      File List
+    </a>
+  
+</div>
+      <div class="clear"></div>
+    </div>
+
+    <iframe id="search_frame"></iframe>
+
+    <div id="content"><h1>Class: Elasticsearch::API::Cat::CatClient
+  
+  
+  
+</h1>
+
+<dl class="box">
+  
+    <dt class="r1">Inherits:</dt>
+    <dd class="r1">
+      <span class="inheritName">Object</span>
+      
+        <ul class="fullTree">
+          <li>Object</li>
+          
+            <li class="next">Elasticsearch::API::Cat::CatClient</li>
+          
+        </ul>
+        <a href="#" class="inheritanceTree">show all</a>
+      
+      </dd>
+    
+  
+  
+    
+  
+    
+      <dt class="r2">Includes:</dt>
+      <dd class="r2"><span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Cat::Actions (module)">Actions</a></span>, <span class='object_link'><a href="../Common/Client.html" title="Elasticsearch::API::Common::Client (module)">Elasticsearch::API::Common::Client</a></span>, <span class='object_link'><a href="../Common/Client/Base.html" title="Elasticsearch::API::Common::Client::Base (module)">Elasticsearch::API::Common::Client::Base</a></span></dd>
+      
+    
+  
+  
+  
+    <dt class="r1 last">Defined in:</dt>
+    <dd class="r1 last">lib/elasticsearch/api/namespace/cat.rb</dd>
+  
+</dl>
+<div class="clear"></div>
+
+<h2>Overview</h2><div class="docstring">
+  <div class="discussion">
+    <p>Client for the "cat" namespace (includes the <span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Cat::Actions (module)">Actions</a></span> methods)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+
+
+
+  <h2>Instance Attribute Summary <small>(<a href="#" class="summary_toggle">collapse</a>)</small></h2>
+  <ul class="summary">
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#client-instance_method" title="#client (instance method)">- (Object) <strong>client</strong> </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute client.</p>
+</div></span>
+  
+</li>
+
+    
+  </ul>
+
+
+
+
+  
+    <h2>
+      Instance Method Summary
+      <small>(<a href="#" class="summary_toggle">collapse</a>)</small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#aliases-instance_method" title="#aliases (instance method)">- (Object) <strong>aliases</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#aliases-instance_method" title="Elasticsearch::API::Cat::Actions#aliases (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns information about aliases, including associated routing values and filters.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#allocation-instance_method" title="#allocation (instance method)">- (Object) <strong>allocation</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#allocation-instance_method" title="Elasticsearch::API::Cat::Actions#allocation (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return shard allocation information.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#count-instance_method" title="#count (instance method)">- (Object) <strong>count</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#count-instance_method" title="Elasticsearch::API::Cat::Actions#count (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return document counts for the entire cluster or specific indices.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#fielddata-instance_method" title="#fielddata (instance method)">- (Object) <strong>fielddata</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#fielddata-instance_method" title="Elasticsearch::API::Cat::Actions#fielddata (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return information about field data usage across the cluster.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#health-instance_method" title="#health (instance method)">- (Object) <strong>health</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#health-instance_method" title="Elasticsearch::API::Cat::Actions#health (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display a terse version of the <span class='object_link'><a href="../Cluster/Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Elasticsearch::API::Cluster::Actions#health</a></span> API output.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#help-instance_method" title="#help (instance method)">- (Object) <strong>help</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#help-instance_method" title="Elasticsearch::API::Cat::Actions#help (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Help information for the Cat API.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#indices-instance_method" title="#indices (instance method)">- (Object) <strong>indices</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#indices-instance_method" title="Elasticsearch::API::Cat::Actions#indices (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return the most important statistics about indices, across the cluster nodes.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#initialize-instance_method" title="#initialize (instance method)">- (Object) <strong>initialize</strong>(client) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#master-instance_method" title="#master (instance method)">- (Object) <strong>master</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#master-instance_method" title="Elasticsearch::API::Cat::Actions#master (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display basic information about the master node.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#nodes-instance_method" title="#nodes (instance method)">- (Object) <strong>nodes</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#nodes-instance_method" title="Elasticsearch::API::Cat::Actions#nodes (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display information about cluster topology and nodes statistics.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#pending_tasks-instance_method" title="#pending_tasks (instance method)">- (Object) <strong>pending_tasks</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cat::Actions#pending_tasks (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display the information from the <span class='object_link'><a href="../Cluster/Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Elasticsearch::API::Cluster::Actions#pending_tasks</a></span> API in a tabular format.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#perform_request-instance_method" title="#perform_request (instance method)">- (Object) <strong>perform_request</strong>(method, path, params = {}, body = nil) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Elasticsearch::API::Common::Client</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Delegates the <code>perform_request</code> method to the wrapped client.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#recovery-instance_method" title="#recovery (instance method)">- (Object) <strong>recovery</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#recovery-instance_method" title="Elasticsearch::API::Cat::Actions#recovery (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display information about the recovery process (allocating shards).</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#shards-instance_method" title="#shards (instance method)">- (Object) <strong>shards</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#shards-instance_method" title="Elasticsearch::API::Cat::Actions#shards (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display shard allocation across nodes.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#thread_pool-instance_method" title="#thread_pool (instance method)">- (Object) <strong>thread_pool</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#thread_pool-instance_method" title="Elasticsearch::API::Cat::Actions#thread_pool (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Display thread pool statistics across nodes (use the <code>help</code> parameter to display a list of avaialable thread pools).</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+  
+  
+  
+  
+  
+  
+  <div id="instance_attr_details" class="attr_details">
+    <h2>Instance Attribute Details</h2>
+    
+      
+      <span id=""></span>
+      <div class="method_details first">
+  <h3 class="signature first" id="client-instance_method">
+  
+    - (<tt>Object</tt>) <strong>client</strong>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+  </div>
+
+
+  <div id="instance_method_details" class="method_details_list">
+    <h2>Instance Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="aliases-instance_method">
+  
+    - (<tt>Object</tt>) <strong>aliases</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#aliases-instance_method" title="Elasticsearch::API::Cat::Actions#aliases (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns information about aliases, including associated routing values and filters.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display all aliases in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display indices for the 'year-2013' alias</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>year-2013</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return only the 'alias' and 'index' columns</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>alias</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return only the 'alias' and 'index' columns, using short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>a,i</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_aliases'>aliases</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:name</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of alias names to return</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-aliases.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="allocation-instance_method">
+  
+    - (<tt>Object</tt>) <strong>allocation</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#allocation-instance_method" title="Elasticsearch::API::Cat::Actions#allocation (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return shard allocation information</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display allocation for all nodes in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display allocation for node with name 'node-1'</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>node_id:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node-1</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shards</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>disk.percent</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,s,dp</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_allocation'>allocation</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:node_id</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of node IDs or names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-allocation.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="count-instance_method">
+  
+    - (<tt>Object</tt>) <strong>count</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#count-instance_method" title="Elasticsearch::API::Cat::Actions#count (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return document counts for the entire cluster or specific indices</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in an index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display number of documents in a list of indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>index:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-b</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-count.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="fielddata-instance_method">
+  
+    - (<tt>Object</tt>) <strong>fielddata</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#fielddata-instance_method" title="Elasticsearch::API::Cat::Actions#fielddata (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return information about field data usage across the cluster</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the total size of field data</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_fielddata'>fielddata</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return both the total size and size for specific fields</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_fielddata'>fielddata</span> <span class='label'>fields:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>title,body</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:fields</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of fields to include in the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return help information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Verbose mode. Display column headers</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-fielddata.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="health-instance_method">
+  
+    - (<tt>Object</tt>) <strong>health</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#health-instance_method" title="Elasticsearch::API::Cat::Actions#health (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display a terse version of the <span class='object_link'><a href="../Cluster/Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Elasticsearch::API::Cluster::Actions#health</a></span> API output</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display cluster health</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:ts</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Whether to display timestamp information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-health.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="help-instance_method">
+  
+    - (<tt>Object</tt>) <strong>help</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#help-instance_method" title="Elasticsearch::API::Cat::Actions#help (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Help information for the Cat API</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return help information</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="indices-instance_method">
+  
+    - (<tt>Object</tt>) <strong>indices</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#indices-instance_method" title="Elasticsearch::API::Cat::Actions#indices (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return the most important statistics about indices, across the cluster nodes</p>
+
+<p>Use the <code>help</code> parameter to display available statistics.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for indices matching a pattern</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-*</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>docs.count</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>fielddata.memory_size</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>filter_cache.memory_size</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i,dc,ss,mt</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_indices'>indices</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:pri</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the returned information on primary shards only (default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-indices.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="initialize-instance_method">
+  
+    - (<tt>Object</tt>) <strong>initialize</strong>(client) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+</h3>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="master-instance_method">
+  
+    - (<tt>Object</tt>) <strong>master</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#master-instance_method" title="Elasticsearch::API::Cat::Actions#master (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display basic information about the master node</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_master'>master</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-master.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="nodes-instance_method">
+  
+    - (<tt>Object</tt>) <strong>nodes</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#nodes-instance_method" title="Elasticsearch::API::Cat::Actions#nodes (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display information about cluster topology and nodes statistics</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display basic information about nodes in the cluster (host, node name, memory usage, master, etc.)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>h:</span> <span class='qwords_beg'>%w(</span><span class='tstring_content'>name</span><span class='words_sep'> </span><span class='tstring_content'>version</span><span class='words_sep'> </span><span class='tstring_content'>jdk</span><span class='words_sep'> </span><span class='tstring_content'>disk.avail</span><span class='words_sep'> </span><span class='tstring_content'>heap.percent</span><span class='words_sep'> </span><span class='tstring_content'>load</span><span class='words_sep'> </span><span class='tstring_content'>merges.total_time</span><span class='words_sep'>)</span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,v,j,d,hp,l,mtt</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_nodes'>nodes</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-nodes.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="pending_tasks-instance_method">
+  
+    - (<tt>Object</tt>) <strong>pending_tasks</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cat::Actions#pending_tasks (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display the information from the <span class='object_link'><a href="../Cluster/Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Elasticsearch::API::Cluster::Actions#pending_tasks</a></span> API in a tabular format</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-pending-tasks.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="perform_request-instance_method">
+  
+    - (<tt>Object</tt>) <strong>perform_request</strong>(method, path, params = {}, body = nil) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Elasticsearch::API::Common::Client</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Delegates the <code>perform_request</code> method to the wrapped client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="recovery-instance_method">
+  
+    - (<tt>Object</tt>) <strong>recovery</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#recovery-instance_method" title="Elasticsearch::API::Cat::Actions#recovery (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display information about the recovery process (allocating shards)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for indices matching a pattern</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-*</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shard</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>percent</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,i,s,per</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_recovery'>recovery</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-recovery.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="shards-instance_method">
+  
+    - (<tt>Object</tt>) <strong>shards</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#shards-instance_method" title="Elasticsearch::API::Cat::Actions#shards (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display shard allocation across nodes</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for all indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a specific index</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information for a list of indices</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>index:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-a</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index-b</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output (see the <code>help</code> parameter)</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>h:</span> <span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>node</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>index</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>shard</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>prirep</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>docs</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>store</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>merges.total</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display only specific columns in the output, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>n,i,s,p,d,sto,mt</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Return the information as Ruby objects</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_shards'>shards</span> <span class='label'>format:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>json</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names to limit the returned information</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:bytes</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The unit in which to display byte values (options: b, k, m, g)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-shards.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="thread_pool-instance_method">
+  
+    - (<tt>Object</tt>) <strong>thread_pool</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#thread_pool-instance_method" title="Elasticsearch::API::Cat::Actions#thread_pool (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Display thread pool statistics across nodes (use the <code>help</code> parameter to display a list
+of avaialable thread pools)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about all thread pools across nodes</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display header names in the output</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about the indexing thread pool</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>h:</span> <span class='qwords_beg'>%w(</span><span class='tstring_content'>h</span><span class='words_sep'> </span><span class='tstring_content'>ip</span><span class='words_sep'> </span><span class='tstring_content'>index.active</span><span class='words_sep'> </span><span class='tstring_content'>index.size</span><span class='words_sep'> </span><span class='tstring_content'>index.queue</span><span class='words_sep'> </span><span class='tstring_content'>index.rejected</span><span class='words_sep'>)</span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Display information about the indexing and search threads, using the short names</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cat'>cat</span><span class='period'>.</span><span class='id identifier rubyid_thread_pool'>thread_pool</span> <span class='label'>h:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>host,ia,is,iq,ir,sa,ss,sq,sr</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>v:</span> <span class='kw'>true</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:full_id</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display the complete node ID</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:h</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Comma-separated list of column names to display -- see the <code>help</code> argument</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:v</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Display column headers as part of the output</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:format</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The output format. Options: 'text', 'json'; default: 'text'</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:help</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return information about headers</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cat-thread-pool.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+  </div>
+
+</div>
+
+    <div id="footer">
+  Generated on Tue Aug 12 16:32:19 2014 by
+  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.8.7.4 (ruby-2.1.2).
+</div>
+
+  </body>
+</html>

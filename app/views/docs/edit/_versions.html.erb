@@ -1,0 +1,24 @@
+<%= grid(@versions_grid, :show_filters => :no, :hide_reset_button => true, :hide_submit_button => true, :extra_request_parameters => {:activate_tab => DocsController::TAB_ADMIN }) do |g|
+
+  g.column name: 'document.field.version'._, attribute: 'version'
+
+  g.column name: 'document.field.uploaded'._, attribute: 'imported_at' do |rec|
+    render_date(rec.imported_at) if rec.imported_at
+  end
+
+  g.column name: 'document.field.replaced'._, attribute: 'replaced_at' do |rec|
+    render_date(rec.replaced_at) if rec.replaced_at
+  end
+
+
+  g.column name: 'document.field.name'._, attribute: 'name' do |rec|
+    link_to_version_of_file_on_s3 version_object: rec
+  end
+
+  g.column name: 'document.field.size'._, attribute: 'size' do |rec|
+    number_to_human_size rec.size
+  end
+
+
+end -%>
+

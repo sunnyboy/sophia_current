@@ -1,0 +1,14 @@
+
+
+Remembering last visited library ( user.last_library ) :
+
+  LogoutsController#destroy
+
+Remembering last visited page ( user.last_page_before_sign_out ) :
+
+  LogoutsController#destroy
+
+
+Choosing first page:
+
+  ApplicationController#after_sign_in_path_for

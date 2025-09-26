@@ -1,0 +1,102 @@
+
+#bulk-editing.modal-container > div {
+  width: 900px;
+}
+
+
+
+#bulk-editing{
+
+  .left-panel{
+    width: 410px;
+
+  }
+
+  .right-panel{
+    width: 410px;
+  }
+
+
+  // 236
+
+  .batch-edit-enabler-checkbox{
+    margin-top: 10px;
+    float:left;
+  }
+
+  .form-horizontal .control-label{
+    width: 100px;
+  }
+
+  .form-horizontal .controls{
+    margin-left: 120px;
+  }
+
+}
+
+// SHARING
+
+#bulk-sharing.modal-container > div {
+  width: 500px;
+}
+
+
+#bulk-sharing.modal-container .modal-window{
+  min-height: 300px;
+}
+
+
+#bulk-sharing.modal-container{
+  .combobox-container{
+
+    margin-top: 8px;
+
+    input[type=text]{
+      width: 408px;
+    }
+  }
+
+  form{
+    margin: 0px;
+  }
+
+
+  .share-picker-panel{
+    height: 170px;
+  }
+
+  textarea{
+    margin-top: 10px;
+    width: 435px;
+  }
+}
+
+// SHARING /  MOVING
+
+#bulk-moving.modal-container > div {
+  width: 400px;
+}
+
+
+#bulk-moving.modal-container .modal-window{
+  min-height: 190px;
+}
+
+
+#bulk-moving.modal-container{
+
+  form{
+    margin: 0px;
+  }
+
+  .library-picker-panel{
+    padding-top: 15px;
+    select{
+      width: 100%
+    }
+
+    height: 60px;
+  }
+}
+
+

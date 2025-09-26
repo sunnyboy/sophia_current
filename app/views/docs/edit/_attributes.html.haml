@@ -1,0 +1,110 @@
+.form-horizontal.properties
+
+  -# Public/private
+  - unless ad_hoc_session?
+    .control-group
+      %label.control-label
+        = 'document.field.public'._
+      .controls
+        - if  can? :change_privacy, @doc
+          = form_for(@doc, :as => :document, :url => doc_privacy_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'privacy-form', :class => 'remote-form-which-can-return-access-denied'}) do |f|
+            .light
+              #public-toggle.public-toggle
+            = f.check_box :public, :id => 'public-toggle-checkbox', 'data-initial-status' => @doc.public?, 'data-on-label' => 'document.public'._, 'data-off-label' => 'document.private'._, :style => 'display: none'
+            - if (non_implicit_shares = @doc.shares.non_implicit.count)  > 0
+              - style = @doc.public? ? 'display: none' : nil
+              %a.warning-inline#shares-present{:href=> "#", :rel=>"tooltip", :title=>"documents.previously_created_shares_explanation"._, 'data-placement' => 'top', :style => style}='documents.previously_created_shares'._(:count => non_implicit_shares)
+
+        - else
+          .replacement-for-uneditable-dropdown
+            - if @doc.public
+              %span.label.label-info= 'document.public'._
+            - else
+              %span.label.label-warning= 'document.private'._
+
+
+  -# Category
+  .control-group
+    %label.control-label= 'document.field.category_id'._
+    .controls
+      - if can? :assign_categories, @doc
+        - if there_are_categories?
+          = form_for(@doc, :as => :document, :url => doc_type_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'category-form', 'data-tag-field-name' => '#categories-as-tags', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+            = text_field_tag :categories_as_tags, '', :id => 'categories-as-tags', 'data-value' => @doc.document_category_as_json_tag_list, 'data-autocomplete-url' => doc_autocomplete_categories_path(@doc), :tabindex => 30
+        - else
+          %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_category'._, new_category_path, :tabindex=>30
+      - elsif @doc.category
+        = content_tag :span, h(@doc.category.name), class: "tag-with-id"
+
+  -# FROM
+  .control-group
+    %label.control-label= 'document.field.sender'._
+    .controls
+      - if can? :assign_contacts, @doc
+        - if there_are_contacts?
+          = form_for(@doc, :as => :document, :url => doc_sender_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'sender-form', 'data-tag-field-name' => '#senders-as-tags', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+            = text_field_tag :senders_as_tags, '', :id => 'senders-as-tags', 'data-value' => @doc.document_senders_as_json_tag_list, 'data-autocomplete-url' => doc_autocomplete_senders_path(@doc), :tabindex => 50
+        - else
+          %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_contact'._, new_contact_path, :tabindex => 35
+
+      - else
+        - @doc.senders.each do |sender|
+          = content_tag :span, h(sender.name), class: "tag-with-id"
+
+  -# TO
+  .control-group
+    %label.control-label= 'document.field.recipient'._
+    .controls
+      - if can? :assign_contacts, @doc
+        - if there_are_contacts?
+          = form_for(@doc, :as => :document, :url => doc_recipient_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'recipient-form', 'data-tag-field-name' => '#recipients-as-tags', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+            = text_field_tag :recipients_as_tags, '', :id => 'recipients-as-tags', 'data-value' => @doc.document_recipients_as_json_tag_list, 'data-autocomplete-url' => doc_autocomplete_recipients_path(@doc), :tabindex => 50
+        - else
+          %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_contact'._, new_contact_path, :tabindex => 40
+      - else
+        - @doc.recipients.each do |recipient|
+          = content_tag :span, h(recipient.name), class: "tag-with-id"
+
+  -# Date
+  .control-group
+    %label.control-label= 'document.field.document_date'._
+    .controls
+      - if can? :assign_document_dates, @doc
+        = form_for(@doc, :as => :document,  :url => doc_document_date_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'document-date-form', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          - v = @doc.document_date ? I18n.l(@doc.document_date) : ''
+          %input.input-small.date-control.date-control-submitting-its-form{:name=>"document[document_date]", :size=>30, :type=>"text", :value=>v, :tabindex=>50}
+      - elsif @doc.document_date
+        .replacement-for-uneditable-dropdown= render_date(@doc.document_date)
+
+  -# Projects
+  .control-group
+    %label.control-label= 'document.field.projects'._
+    .controls
+      - if can? :assign_projects, @doc
+        - if there_are_projects?
+          = form_for(@doc, :as => :document, :url => doc_project_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'project-form', 'data-tag-field-name' => '#projects-as-tags', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+            #projects-container
+              = render 'docs/edit/projects', f: f
+
+        - else
+          %p.missing-attribute-objects= link_to 'documents.missing_attribute.add_project'._, new_project_path, :tabindex => 55
+
+      - else
+        - @doc.projects.each do |project|
+          = content_tag :span, h(project.name), class: "tag-with-id"
+
+  -# Tags
+  .control-group
+    %label.control-label= 'document.field.tags'._
+    .controls
+      - if can? :assign_tags, @doc
+        = form_for(@doc, :as => :document, :url => doc_tag_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'document-tag-form', :class =>  'remote-form-which-can-return-access-denied'}) do |f|
+          = text_field_tag 'document[tag_list]', @doc.tag_for_input_field, :id => 'simple-tags', 'data-autocomplete-url' => doc_tags_path(@doc), :tabindex => 60
+      - elsif ! @doc.tag_list.empty?
+        .readonly-tagsinput= render_readonly_tags @doc.source.tags
+
+
+  .control-group
+    %label.control-label= 'document_links.list'._
+    .controls
+      #document-links-container= render :partial => 'docs/edit/document_links'

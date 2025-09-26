@@ -1,0 +1,132 @@
+== jQuery ==
+
+These are from gem jquery-rails:
+
+application.js:
+  //= require jquery
+  //= require jquery_ujs
+
+
+
+PLUGIN jquery-rails
+
+app/assets/images/ui-*.png
+
+== jQuery UI ==
+
+manually added custom file!
+
+needed for 2 plugins:
+
+  * jquery.tagsinput.js (AutocompleteLists)
+  * Datepicker
+
+//= require jquery-ui-1.10.4.custom
+
+application.css:
+
+ *= require jquery-ui-1.9.2.custom
+
+This is a Bootstrap compatible jquery-ui theme taken from http://addyosmani.github.com/jquery-ui-bootstrap
+
+vendor/assets/stylesheets/jquery-ui-1.9.2.custom.css
+
+
+
+== Twitter Bootstrap ==
+
+application.js:
+  //= require bootstrap
+
+PLUGIN bootstrap-sass
+
+app/assets/javascripts/bootstrap_plugins_activation.js.coffee
+app/assets/stylesheets/bootstrap_bootstrap.css.scss
+
+== Combobox ==
+
+application.js:
+  //= require bootstrap_combobox
+
+vendor/assets/javascripts/bootstrap_combobox.js
+vendor/assets/javascripts/bootstrap-typeahead.min.js
+app/assets/stylesheets/bootstrap_combobox.css
+
+app/assets/stylesheets/bootstrap_combobox.css.scss
+
+== jquery.tagsinput ==
+
+application.js:
+  //= require jquery.tagsinput.min
+
+application.css:
+  *= require jquery.tagsinput
+
+
+vendor/assets/javascripts/jquery.tagsinput.min.js
+vendor/assets/stylesheets/jquery.tagsinput.css
+
+== nested_form ==
+
+application.js:
+  //= require jquery_nested_form
+
+  in the gem assets
+
+
+== jquery.ui.datepicker ==
+
+application.js:
+  //= require jquery.ui.datepicker
+
+this is just a locale file:
+vendor/assets/javascripts/jquery.ui.datepicker.js
+
+== File Upload ==
+
+application.js:
+
+  //= require fileupload/tmpl.min.js
+  //= require fileupload/load-image.min.js
+  //= require fileupload/canvas-to-blob.min
+  //= require fileupload/jquery.iframe-transport
+  //= require fileupload/jquery.fileupload
+  //= require fileupload/jquery.fileupload-ui
+  //= require fileupload/fileupload.locale.en
+
+application.css:
+  *= require jquery.fileupload-ui
+
+app/assets/fileupload.js.coffee
+
+vendor/assets/javascripts/fileupload/canvas-to-blob.min.js
+vendor/assets/javascripts/fileupload/jquery.fileupload-ui.js
+vendor/assets/javascripts/fileupload/load-image.min.js
+vendor/assets/javascripts/fileupload/fileupload.locale.en.js
+vendor/assets/javascripts/fileupload/jquery.fileupload.js
+vendor/assets/javascripts/fileupload/tmpl.min.js
+vendor/assets/javascripts/fileupload/jquery.iframe-transport.js
+
+ATTENTION: Including vendor/assets/javascripts/fileupload/jquery.fileupload-ip.js leads to file resize!!!
+
+vendor/assets/stylesheets/fileupload/jquery.fileupload-ui.css
+
+app/assets/images/fileupload/loading.gif
+app/assets/images/fileupload/progressbar.gif
+
+== jQuery Toggles ==
+
+application.js:
+
+  //= require toggles
+
+application.css:
+   *= require toggles
+
+vendor/assets/javascripts/toggles.js
+
+vendor/assets/stylesheets/toggles.css
+
+== Time Picker ==
+
+vendor/assets/javascripts/jquery-ui-timepicker-addon.js

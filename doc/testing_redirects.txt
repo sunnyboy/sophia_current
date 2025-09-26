@@ -1,0 +1,20 @@
+AD-HOC USER:
+
+OK 1)  Link to an SQ while not in session                                [SavedQueryEmailRedirectionsController]
+OK 2)  Link to an SQ while in session in the same library                [SavedQueryEmailRedirectionsController]
+OK 3)  Link to an SQ while in session but not in the same library        [SavedQueryEmailRedirectionsController]
+
+OK 4)  Link to a document while not in session                           [AhSessionsController]
+OK 5)  Link to a document while in session in the same library           [AhSessionsController]
+OK 6)  Link to a document while in session but not in the same library   [AhSessionsController]
+
+
+USER:
+
+OK 7)  Link to an SQ while not logged in                                 [SavedQueryEmailRedirectionsController]
+OK 8)  Link to an SQ while logged in in the same library                 [SavedQueryEmailRedirectionsController]
+OK 9)  Link to an SQ while logged in but not in the same library         [SavedQueryEmailRedirectionsController]
+
+OK 10) Link to a document while not logged in                            [DocumentEmailRedirectionsController]
+OK 11) Link to a document while in session in the same library           [DocumentEmailRedirectionsController]
+OK 12) Link to a document while in session but not in the same library   [DocumentEmailRedirectionsController]

@@ -1,0 +1,50 @@
+
+.row-fluid
+  .span12
+
+    = form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:class => 'form-horizontal session-related'}) do |f|
+      - prefill_user_if_invited resource
+      - prefill_user_if_ad_hoc resource
+      = f.hidden_field :invitation
+      %fieldset
+        %legend='sophia.devise.signup'._
+
+        = welcome_message_to_invited_users session[:invitation]
+
+        .control-group{:class => error_class_for_field(f, :email)}
+          = f.label :email, 'sophia.devise.email'._, :class => 'control-label'
+          .controls
+            = f.email_field :email
+            = error_message_for_field
+
+        .control-group{:class => error_class_for_field(f, :name)}
+          = f.label :name, 'user.field.name'._, :class => 'control-label'
+          .controls
+            = f.text_field :name
+            = error_message_for_field
+
+
+        .control-group{:class => error_class_for_field(f, :password)}
+
+          = f.label :password, 'sophia.devise.password'._, :class => 'control-label'
+          .controls
+            = f.password_field :password
+            = error_message_for_field
+
+        .control-group{:class => error_class_for_field(f, :password_confirmation)}
+
+          = f.label :password_confirmation, 'sophia.devise.confirm_password'._, :class => 'control-label'
+          .controls
+            = f.password_field :password_confirmation
+            = error_message_for_field
+
+        -# Do not remove!
+        -# - unless session[:invitation]
+        -#   .control-group{:class => error_class_for_field(f, :password_confirmation)}
+        -#     .controls= recaptcha_tags :display => {:theme => 'clean'}
+
+        .form-actions
+
+
+          %button.btn.btn-primary{:type=>'submit'}='sophia.devise.signup'._
+          = render "links"

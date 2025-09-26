@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  code: MyString
+  name: MyString
+  library_id: 1
+
+two:
+  code: MyString
+  name: MyString
+  library_id: 1
+
+# == Schema Information
+#
+# Table name: groups
+#
+#  id         :integer          not null, primary key
+#  name       :string(255)
+#  library_id :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+

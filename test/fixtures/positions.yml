@@ -1,0 +1,27 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  code: MyString
+  name: MyString
+  text: MyText
+  note: MyText
+
+two:
+  code: MyString
+  name: MyString
+  text: MyText
+  note: MyText
+
+# == Schema Information
+#
+# Table name: positions
+#
+#  id         :integer          not null, primary key
+#  code       :string(255)
+#  name       :string(255)
+#  text       :text
+#  note       :text
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+

@@ -1,0 +1,156 @@
+
+.form-horizontal.properties
+
+  - unless ad_hoc_session?
+    .control-group.real-filename
+      %label.control-label
+        = 'document.field.name'._
+      .controls
+        .alert= @doc.name
+
+
+  - if (can? :rename_document, @doc) || can?(:delete_doc_for_real, @doc) || can?(:soft_delete_doc, @doc)
+    .control-group
+      %label.control-label.deletion
+        = document_delete_button 60
+      .controls
+        - if can? :rename_document, @doc
+          .renaming-block.input-append
+            = form_for(@doc, :as => :document, :url => doc_renaming_path(@doc), :html => {:method => 'put'}) do |f|
+              = hidden_field_tag 'grid_state_id', @grid_state_id
+              = f.text_field(:public_name, :size => 16,  :class => 'field-aware-of-its-original-value', 'data-no-empty-value' => 1, 'data-original-value' => @doc.public_name, :tabindex=>65) + button_tag('rename'._, :class => 'btn disabled', :tabindex=>65)
+        - else
+          .doc-name{style: 'padding-top: 9px;'}= h @doc.public_name
+
+  .control-group
+    %label.control-label= 'document.field.size'._
+    .controls
+      .replacement-for-uneditable-dropdown
+        = number_to_human_size @doc.size
+
+  .control-group
+    %label.control-label= 'document.field.imported_at'._
+    .controls
+      .replacement-for-uneditable-dropdown
+        = render_date(@doc.imported_at || @doc.created_at)
+
+
+  .control-group
+    %label.control-label= 'document.field.time'._
+    .controls
+      - if can? :change_time, @doc
+        = form_for(@doc, :as => :document, :url => doc_time_change_path(@doc), :remote => true, :html => {:method => 'put', :class => 'remote-form-which-can-return-access-denied'}) do |f|
+
+          %input.element-triggering-form-submit-on-change.time-field.input-small{:name=>"document[time]", :size=>30, :type=>"text", :value=>DocumentTimeFormatter.to_s(@doc), :tabindex=>70}
+
+      - elsif @doc.time_present?
+        .replacement-for-uneditable-dropdown
+          = DocumentTimeFormatter.to_s @doc
+
+
+  .control-group
+    %label.control-label= 'document.field.delivery_date'._
+    .controls
+      - if can? :assign_delivery_dates, @doc
+        = form_for(@doc, :as => :document,  :url => doc_delivery_date_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'document-date-form', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          - v = @doc.delivery_date ? render_date(@doc.delivery_date) : ''
+          %input.input-small.date-control.date-control-submitting-its-form{:name=>"document[delivery_date]", :size=>30, :type=>"text", :value=>v, :tabindex=>75}
+      - elsif @doc.delivery_date
+        .replacement-for-uneditable-dropdown= render_date(@doc.delivery_date)
+
+  .control-group
+    %label.control-label= 'document.field.currency'._
+    .controls
+      - if can? :change_currency, @doc
+        = form_for(@doc, :as => :document, :url => doc_currency_change_path(@doc), :remote => true, :html => {:method => 'put', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          = f.select :currency, options_for_select(DocumentFile::CURRENCIES, @doc.currency), {}, :class => 'element-triggering-form-submit-on-change currency-select', :tabindex=>80
+      - else
+        = h @doc.currency
+
+
+  .control-group
+    %label.control-label= 'document_amounts.list'._
+    .controls
+      #document-amounts-container= render :partial => 'docs/edit/document_amounts'
+
+
+  .control-group
+    %label.control-label= 'payments.list'._
+    .controls
+      #payments-container= render :partial => 'docs/edit/payments'
+
+
+
+  .control-group
+    %label.control-label= 'document.field.dropbox_link'._
+    .controls
+      - if can? :change_dropbox_link, @doc
+        = form_for(@doc, :as => :document, :url => doc_dropbox_link_change_path(@doc), :remote => true, :html => {:method => 'put', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          = f.text_field :dropbox_link, :class => 'input element-triggering-form-submit-on-change', :tabindex=>95
+      - elsif @doc.dropbox_link
+        .replacement-for-uneditable-dropdown
+          = h @doc.dropbox_link
+
+
+  .control-group
+    %label.control-label= 'document.field.reference'._
+    .controls
+      - if can? :change_reference, @doc
+        = form_for(@doc, :as => :document, :url => doc_reference_change_path(@doc), :remote => true, :html => {:method => 'put', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          = f.text_field :reference, :class => 'input element-triggering-form-submit-on-change', :tabindex=>100
+      - elsif @doc.reference
+        .replacement-for-uneditable-dropdown
+          = h @doc.reference
+
+  .control-group
+    %label.control-label
+      = 'document.field.bookable'._
+    .controls
+      - if can? :change_bookable, @doc
+        = form_for(@doc, :as => :document, :url => doc_bookable_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'bookable-form', :class => 'remote-form-which-can-return-access-denied'}) do |f|
+          .light
+            #bookable-toggle.bookable-toggle
+          = f.check_box :bookable, :id => 'bookable-toggle-checkbox', 'data-initial-status' => @doc.bookable?, 'data-on-label' => '__yes'._, 'data-off-label' => '__no'._, :style => 'display: none'
+
+      - else
+        .replacement-for-uneditable-dropdown
+          - if @doc.bookable
+            %span.label.label-info= '__yes'._
+          - else
+            %span.label.label-warning= '__no'._
+
+
+  .control-group.visible-if-bookable-is-on
+    %label.control-label
+      = 'document.field.booked'._
+    .controls
+      - if can? :change_booked, @doc
+        = form_for(@doc, :as => :document, :url => doc_booked_change_path(@doc), :remote => true, :html => {:method => 'put', :id => 'booked-form', :class => 'remote-form-which-can-return-access-denied'}) do |f|
+          .light
+            #booked-toggle.booked-toggle
+          = f.check_box :booked, :id => 'booked-toggle-checkbox', 'data-initial-status' => @doc.booked?, 'data-on-label' => '__yes'._, 'data-off-label' => '__no'._, :style => 'display: none'
+
+      - else
+        .replacement-for-uneditable-dropdown
+          - if @doc.booked
+            %span.label.label-info= '__yes'._
+          - else
+            %span.label.label-warning= '__no'._
+
+
+
+  .control-group.visible-if-booked-is-on
+    %label.control-label= 'document.field.booking_reference'._
+    .controls
+      - if can? :change_booking_reference, @doc
+        = form_for(@doc, :as => :document, :url => doc_booking_reference_change_path(@doc), :remote => true, :html => {:method => 'put', :class => 'remote-form-which-can-reload-page-depending-on-server-response remote-form-which-can-return-access-denied'}) do |f|
+          = f.text_field :booking_reference, :class => 'input element-triggering-form-submit-on-change', :tabindex=>110
+      - elsif @doc.booking_reference
+        .replacement-for-uneditable-dropdown
+          = h @doc.booking_reference
+
+
+  - if can?(:downgrade, @doc)
+    .specific-to-documents-not-files.remove-properties-button{style: @doc.document? ? nil : 'display: none' }
+      = link_to('docs.remove_properties'._, doc_property_downgrade_path(@doc, :grid_state_id => @grid_state_id, :gl => params[:gl]), :class => 'btn btn-danger', :method => :put, :confirm => 'docs.confirm_remove_properties'._, :tabindex=>115)
+

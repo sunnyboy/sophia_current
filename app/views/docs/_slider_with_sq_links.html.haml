@@ -1,0 +1,36 @@
+- if @last_used_sqs.size > 0 || @quick_access_sqs.size > 0
+
+  .slide-sophia{:style => styles_for_qa_block, 'data-open' => open_flag_for_qa_block}
+    .slide-content
+
+      %form.form-search
+        %input#search-folder.input-medium.search-query{:type=>"text", 'placeholder' => 'saved_queries.tabset_quick_access.search'._}
+
+
+      %ul.nav.nav-tabs
+        %li.active
+          %a{'data-toggle' => "tab", :href => "#tab-fav-sq"}
+            = 'saved_queries.tabset_quick_access.quick'._
+
+        %li
+          %a{'data-toggle' => "tab", :href => "#tab-all"}
+            = 'folders.all'._
+
+      .tab-content
+
+        .tab-pane.active.sql-list#tab-fav-sq
+
+          - if @quick_access_sqs.size > 0
+            = render partial: 'docs/sq/sq_list', locals: {sq_shares: @quick_access_sqs}
+
+
+        .tab-pane.sql-list#tab-all
+
+          - if @all_sqs.size > 0
+            = render partial: 'docs/sq/sq_list', locals: {sq_shares: @all_sqs}
+
+
+    .slide-controls
+      %i.icon-arrow-right{ style: style_for_qa_block_right_arrow}
+      %i.icon-arrow-left{  style: style_for_qa_block_left_arrow }
+

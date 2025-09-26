@@ -1,0 +1,13 @@
+#!/bin/bash
+
+PIDFILE="/tmp/elasticsearch.pid"
+
+
+if [ -e $PIDFILE ]
+then
+  pid=`cat $PIDFILE`
+  echo "PID is $pid. Stopping elasticsearch."
+  kill $pid
+else
+  echo "Yo man, it is not running!"
+fi

@@ -1,0 +1,46 @@
+<%= grid(@sq_shared_to_users_grid, :show_filters => :when_filtered, :hide_reset_button => true, :hide_submit_button => true, :class => 'share-list') do |g|
+
+  g.blank_slate  do
+    ''
+  end
+
+  g.column name: 'user.field.name'._, attribute: 'name', auto_reload: true, model: 'User' do |rec|
+    h(rec.user.name) +
+    if rec.ad_hoc?
+      share_label('ad_hoc_shares.ad_hoc'._, 'inverse').html_safe
+    else
+      ''
+    end
+  end
+
+  g.column name: 'saved_query_share.field.dynamic'._ do |rec|
+    yes_no(rec.dynamic) do
+      if (document_shares_count = rec.document_shares.count) > 0 && flash[:dont_show_number_of_shares_for_user] != rec.user.id
+        ' (' + "saved_query_shares.documents"._(count: document_shares_count) + ')'
+      end
+    end
+  end
+
+  # g.column name: 'id', attribute: 'id'
+
+  g.column name: 'saved_query_share.field.count'._, attribute: 'count' do |rec|
+    rec.count || '...'
+  end
+
+
+  g.column class: 'revoke-column'  do |rec|
+    if can? :revoke_saved_query_share, rec
+      link_to(
+        content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'docs.revoke'._,
+        saved_query_saved_query_share_path(@sq, rec.id),
+        :class => 'btn btn-danger',
+        :method => :delete,
+        'tabindex' => 12,
+        :confirm => 'shares.delete_confirm'._(:doc => @sq.name, :user => rec.user.name)
+      )
+    end
+  end
+
+
+end -%>
+

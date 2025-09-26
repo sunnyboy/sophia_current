@@ -1,0 +1,15 @@
+!!! 5
+%html
+  %head
+    %meta{:content=>"text/html; charset=UTF-8", 'http-equiv'=>"Content-Type"}
+
+  %body
+    %p= 'mail.invitation.hello'._(:name => @share_to_user.name)
+    %p= 'mail.shares.document_share_revoked'._(:user => @sharer.name, :document => @doc.name)
+
+
+    %p
+      = 'mail.invitation.bye'._
+      %br
+      = 'mail.invitation.sophia_team'._
+

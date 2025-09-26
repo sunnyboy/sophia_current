@@ -1,0 +1,53 @@
+<%= grid(@projects_grid) do |g|
+
+  if can?(:view_attribute_ids, Library)
+    g.column name:  'id'._, attribute:   'id'
+  end
+
+  if @current_library.global_attribute_scope
+    g.column         name: 'attribute.field.global_scope'._,
+                attribute: 'library_id',
+            custom_filter: [['__yes'._, 'NULL'], ['__no'._, 'NOT NULL']] do |res|
+      if res.library_id.blank?
+        'attribute.field.global'._
+      end
+    end
+  end
+
+
+  g.column name: 'project.field.document_count'._, attribute: 'document_count' do |res|
+    link_to res.document_count, docs_path(
+      'docs[f][projects.code]'   => "[[#{res.id},\"#{res.code}\"]]",
+      'docs[foc]'                => "docs_f_projects_code_tag"
+    )
+  end
+
+
+  g.column :name => 'project.field.name'._, :attribute  => 'name'
+  g.column :name => 'project.field.code'._, :attribute  => 'code'
+  g.column :name => 'project.field.description'._, :attribute  => 'description'
+  g.column :name => 'project.field.contact'._, :attribute  => 'name', :model => 'Contact' do |rec|
+    if rec.contact
+      h rec.contact.name
+    end
+  end
+
+
+
+  g.column  do |project|
+    link_to(
+      content_tag(:i, '', :class=>"icon-trash icon-white") + ' ' + 'delete'._,
+      project_path(project),
+      :class => 'btn btn-mini btn-danger delete-button',
+      :method => :delete,
+      :confirm => 'projects.delete_confirm'._
+    )
+  end
+
+  g.column  do |project|
+    edit_button edit_project_path(project)
+  end
+
+
+
+end %>

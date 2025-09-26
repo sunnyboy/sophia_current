@@ -1,0 +1,12 @@
+#!/bin/bash
+
+PIDFILE="/tmp/elasticsearch.pid"
+
+
+if [ -e $PIDFILE ]
+then
+  cat $PIDFILE
+  echo
+else
+  echo 'Nope'
+fi

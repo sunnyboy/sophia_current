@@ -1,0 +1,88 @@
+require 'spec_helper'
+
+describe ImageResize do
+
+  describe '#format_count' do
+    it "should have 3 formats" do
+      ImageResize.format_count.should == 3
+    end
+  end
+
+  describe '#name_for' do
+    it "should return the correct name for a non-pdf file" do
+      ImageResize.name_for(:f1, 'filename.jpeg', false).should == 'f1_filename.jpeg'
+    end
+
+    it "should return the correct name for a pdf file" do
+      ImageResize.name_for(:f1, 'filename.pdf', true).should == 'f1_filename.pdf.png'
+    end
+
+  end
+
+  describe '#all_thumbnail_names' do
+    it 'returns all names for all filenames' do
+      names = []
+      ImageResize.all_thumbnail_names(['filename.jpeg', 'filename.version1.jpeg']) do |n|
+        names << n
+      end
+
+      names.flatten.sort.should == ["f1_filename.jpeg", "f1_filename.version1.jpeg",
+        "f2_filename.jpeg", "f2_filename.version1.jpeg", "f3_filename.jpeg", "f3_filename.version1.jpeg"].sort
+    end
+
+    it 'returns all names for all pdf filenames' do
+      names = []
+      ImageResize.all_thumbnail_names(['filename.pdf', 'filename.version1.pdf'], true) do |n|
+        names << n
+      end
+
+      names.flatten.sort.should == ["f1_filename.pdf.png", "f1_filename.version1.pdf.png",
+        "f2_filename.pdf.png", "f2_filename.version1.pdf.png", "f3_filename.pdf.png", "f3_filename.version1.pdf.png"].sort
+    end
+  end
+
+
+  describe '#resize' do
+
+    let!(:filepath){File.join(Rails.root, 'spec/files', 'cat.png')}
+    let!(:pdf_file){File.join(Rails.root, 'spec/files', 'getting-good-with-git.pdf')}
+
+    let!(:fake_pdf){File.join(Rails.root, 'spec/files', 'fake.pdf')}
+
+    it 'resizes an image' do
+      resized = ImageResize.resize(filepath, :f2, false)
+      resized.should be_a(Tempfile)
+      `file #{resized.path}`.should include('PNG image')
+    end
+
+    it 'resizes the first page of a pdf doc' do
+      resized = ImageResize.resize(pdf_file, :f2, true)
+      resized.should be_a(Tempfile)
+      `file #{resized.path}`.should include('PNG image')
+    end
+
+  end
+end
+
+
+# == Schema Information
+#
+# Table name: documents
+#
+#  id               :integer(4)      not null, primary key
+#  name             :string(255)
+#  size             :integer(4)
+#  content_type     :string(255)
+#  author_id        :integer(4)
+#  company_id       :integer(4)
+#  created_at       :datetime        not null
+#  updated_at       :datetime        not null
+#  project_id       :integer(4)
+#  document_type_id :integer(4)
+#  sender_id        :integer(4)
+#  recipient_id     :integer(4)
+#  document_date    :date
+#  version          :integer(4)
+#  type             :string(255)
+#
+

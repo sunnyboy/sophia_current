@@ -1,0 +1,16 @@
+= form_tag employment_role_path(employment), :method => 'put', :class => 'role-picker', :remote => true, 'data-current-role-id' => employment.role do
+
+  - available_roles = Employment.changeable_roles_for(@current_employment.role, @current_user_or_adhoc.super_admin)
+
+  = select_tag :user_role, options_for_select(available_roles.map{|role_id| [readable_role_name_for_role_id(role_id), role_id]}, employment.role), :class => 'role-select'
+  %br
+  .actions{:style => 'display: none'}
+    %button.btn.btn-mini.btn-primary.confirm{:type => 'submit'}='confirm'._
+    %button.btn.btn-mini.cancel='cancel'._
+  .alert.alert-success{:style => 'display: none'}
+    .close ×
+    = 'ok'._
+  .alert.alert-error{:style => 'display: none'}
+    .close ×
+    = 'error'._
+

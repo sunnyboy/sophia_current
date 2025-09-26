@@ -1,0 +1,9 @@
+# Options here can still be overridden by cmd line args.
+#   sidekiq -C config.yml
+---
+:concurrency:  25
+:queues:
+  - [sophia_default, 5]
+  - [incoming_share_events, 5]
+  - [zipping, 5]
+  - [emailing, 5]

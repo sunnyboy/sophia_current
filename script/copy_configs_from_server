@@ -1,0 +1,9 @@
+#!/bin/sh
+
+H="5.9.110.113"
+
+rm -rf config/server/*
+
+scp -r deploy@$H:/home/deploy/server_configs/* config/server/
+
+ssh deploy@$H rm -rf /home/deploy/server_configs

@@ -1,0 +1,32 @@
+DB #0
+
+=== SIDEKIQ ===
+
+processes
+
+queues
+
+stat
+
+
+=== SIDEKIQ ADD-ONS ===
+
+SEMAPHORE
+# used by redis-semaphore
+
+
+=== SOPHIA ===
+
+sophia
+  url_cache
+  # hash - used by FileHandling::FileUrlCache
+
+  selected_docs
+    u123
+    u456
+    # sets
+    # used by SelectedDocs
+
+  share_queues
+  share_queues_timestamps
+  # used by RedisRepresentation::ShareEventUserQueueManager

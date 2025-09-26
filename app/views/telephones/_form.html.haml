@@ -1,0 +1,12 @@
+= f.fields_for :telephones do |telephones_form|
+
+  .control-group{:class => error_class_for_field(telephones_form, :number)}
+    = f.label :number, 'user.field.telephone'._, :class => 'control-label'
+    .controls
+      = telephones_form.select :tag, Telephone.tag_select, {}, :class => 'span2', :tabindex => 9
+      = telephones_form.text_field :number, :class => "input-medium", :tabindex => 9
+      = telephones_form.link_to_remove '<i class="icon-remove-sign"></i>'.html_safe
+      = error_message_for_field
+
+= f.link_to_add('<i class="icon-plus-sign icon-white"></i>'.html_safe + ' ' + 'telephones.add'._, :telephones, :class => 'btn btn-info btn-small', :tabindex => 9)
+.clear

@@ -1,0 +1,6 @@
+
+= form_for(@project, :url => projects_path, :html => {remote: true, id: 'new-project-remote-form', :class => 'form-horizontal session-related', :method => 'post'}) do |f|
+
+  .hint= 'projects.modal_window_project_creation'._
+
+  = render 'form', :f => f

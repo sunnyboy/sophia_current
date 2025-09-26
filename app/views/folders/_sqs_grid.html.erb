@@ -1,0 +1,96 @@
+<%= grid(@sqs_grid, show_filters: :always, hide_submit_button: true, hide_reset_button: true) do |g|
+
+  g.row_attributes do |rec|
+    unless rec.share_owner?(@current_user_or_adhoc)
+      {class: 'warning'}
+    end
+  end
+
+  if Rails.env.development? || current_user.super_admin?
+    g.column :name => 'id' do |rec|
+      rec.id
+    end
+  end
+
+
+  g.column name: 'saved_query.field.name'._, attribute: 'name', model: 'SavedQuery' do |rec|
+    sq = rec.saved_query
+    # link_to sq.name, strict_query_docs_path(sq, sq.to_params)
+
+    inline_helper(sq.name, sq.id, saved_query_rename_path(sq),  'rename'._)
+  end
+
+  g.column  do |rec|
+    sq = rec.saved_query
+
+    link_to(
+      content_tag(:i, '', :class=>"icon-play icon-black"),
+      strict_query_docs_path(sq, sq.to_params),
+      :title => 'saved_queries.open'._,
+      'data-toggle'=> 'tooltip',
+      :class => 'btn btn-small stooltip',
+      )
+  end
+
+
+  g.column name: 'saved_query_categories.quick_access'._, attribute: 'quick_access'  do |rec|
+    sq_share_quick_access_checkbox(rec)
+  end
+
+  g.column name: 'tags.tags'._, attribute: 'name', model: 'ActsAsTaggableOn::Tag' do |rec|
+
+    sq = rec.saved_query
+
+    if rec.share_owner?(@current_user_or_adhoc)
+
+      form_for(sq, as: :saved_query, url: saved_query_tag_change_path(sq), remote: true, html: {method: 'put', id: 'document-tag-form', class: 'remote-form-which-can-return-access-denied sq-tag-form'}) do |f|
+        text_field_tag(
+          'saved_query[tag_list]',
+          sq.category_tags_for_input_field,
+          :id                     => "simple-tags-#{sq.id}",
+          :class                  => 'sq-tags',
+          'data-autocomplete-url' => saved_query_autocomplete_category_tags_path(sq) )
+      end
+
+    else
+      render_readonly_tags(sq.category_tags)
+    end
+
+  end
+
+  g.column name: 'saved_query.field.count'._, attribute: 'count', model: 'SavedQuery' do |rec|
+    rec.saved_query.count
+  end
+
+
+  g.column name: 'saved_queries.visible_to_you2'._, attribute: 'count' do |rec|
+    rec.count
+  end
+
+  g.column name: 'saved_query.field.count_of_excluded_documents'._  do |rec|
+    rec.saved_query.count_of_excluded_documents
+  end
+
+  g.column  name: 'saved_query_shares.shared_to_you_short2'._ do |rec|
+    unless rec.share_owner?(@current_user_or_adhoc)
+      rec.share_owner.name
+    end
+  end
+
+  g.column name: 'saved_queries.search_terms'._ do |rec|
+    SavedQueryDecorator.new(rec.saved_query).fields_description.html_safe
+  end
+
+
+  g.column  do |rec|
+    link_to(
+      content_tag(:i, '', :class=>"icon-trash icon-white"),
+      saved_query_path(rec.saved_query, cat: 1),
+      :class => 'btn btn-small btn-danger',
+      :method => :delete,
+      :confirm => 'saved_queries.delete_confirm'._(name: rec.saved_query.name)
+    )
+
+  end
+
+end -%>

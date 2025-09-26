@@ -1,0 +1,12 @@
+/usr/local/rbenv/versions/2.2.4/bin/ruby -r ./siteconf20161002-5794-183v69x.rb extconf.rb
+creating Makefile
+
+make "DESTDIR=" clean
+
+make "DESTDIR="
+compiling mapper.cpp
+compiling rubymain.cpp
+linking shared-object fastfilereaderext.so
+
+make "DESTDIR=" install
+/usr/bin/install -c -m 0755 fastfilereaderext.so ./.gem.20161002-5794-7qxcdi

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+PIDFILE="/tmp/unicorn.sophia.pid"
+
+if [ -e $PIDFILE ]
+then
+  echo "Stopping unicorn... "
+  kill `cat $PIDFILE`
+else
+  echo "It was not running anyway"
+fi

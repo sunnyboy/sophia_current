@@ -1,0 +1,17 @@
+
+tests for cd90218be4a249978f09f737c2670a52865acea3
+
+some test calls redis for real
+
+
+==== BIG
+
+Files shared to User
+
+==== HARD
+
+
+ take confirmation email under the control of Sophia, make it async
+
+
+

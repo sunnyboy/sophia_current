@@ -1,0 +1,28 @@
+// Place all the styles related to the Libraries controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+.wice-grid .invitation-buttons { width: 260px;}
+
+.wice-grid .reactivate-button { width: 70px;}
+.wice-grid .pause-button { width: 50px;}
+
+
+.doc-index .delete-button,
+.doc-index .edit-doc-link { width: 60px;}
+
+.clear {clear: both}
+
+.role-picker select {width: 190px}
+
+fieldset.groups{margin-bottom: 50px}
+
+.library {
+  .telephones{
+    select {display: inline-block}
+  }
+  .addresses{
+    select {display: inline-block}
+  }
+
+}

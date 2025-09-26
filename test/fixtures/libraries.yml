@@ -1,0 +1,24 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  code: MyString
+  name: MyString
+
+two:
+  code: MyString
+  name: MyString
+
+# == Schema Information
+#
+# Table name: libraries
+#
+#  id                     :integer          not null, primary key
+#  code                   :string(255)
+#  name                   :string(255)
+#  created_at             :datetime         not null
+#  updated_at             :datetime         not null
+#  vat                    :string(255)
+#  id_number              :string(255)
+#  indexing_setup         :datetime
+#  global_attribute_scope :boolean
+#

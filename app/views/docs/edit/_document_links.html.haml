@@ -1,0 +1,10 @@
+- @doc.document_target_links.each do |link|
+  = render 'docs/edit/document_link', linked_document: link.source_document, link: link, target: true
+
+- @doc.document_source_links.each do |link|
+  = render 'docs/edit/document_link', linked_document: link.target_document, link: link, target: false
+
+- if can?(:link_documents, @doc)
+  = link_to 'document_links.add'._, '#', id: 'new-document-link-link'
+  = render 'docs/edit/new_document_link',  link: DocumentLink.new
+

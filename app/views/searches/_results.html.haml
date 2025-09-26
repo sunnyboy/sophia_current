@@ -1,0 +1,78 @@
+- @results.each do |result|
+  - doc = result.doc
+  %tr
+    %td.thumbnail
+      = thumbnail_or_dummy_icon(doc, :f2, link_to: :view)  + DocumentDecorator.decorate(doc).all_badges
+
+
+    - if @can_view_versions
+      %td
+        .hint
+          - if result.latest_version_of_the_document
+            = 'search.current_version'._
+          - else
+            = result.version
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_sender)
+      %td
+        = senders doc, 23, false
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_recipient)
+      %td
+        = recipients doc, 23, false
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_public_name)
+      %td
+        = link_to(truncate_name(doc.public_name), doc_path(doc), class: 'view-doc-link')
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_document_date)
+      %td
+        = render_date doc.document_date if doc.document_date
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_project)
+      %td
+        = doc.projects.map{|pr|  "#{pr.code}" }.join(' ').html_safe
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_category)
+      %td
+        - if doc.category
+          = doc.category.code
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_imported_at)
+      %td
+        - if doc.imported_at
+          = render_date doc.imported_at
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_uploader)
+      %td
+        = doc.author.name if doc.author
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_filled)
+      %td
+        = DocumentDecorator.decorate(doc).filled_not_filled_badge_big
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_paid)
+      %td
+        = DocumentDecorator.decorate(doc).paid_not_paid_badge_big
+
+    - if @hcc_decorator.column_shown_according_to_configuration?(:hide_booked)
+      %td
+        = DocumentDecorator.decorate(doc).paid_not_paid_badge_big
+
+
+    - if @hcc_decorator.visible?(:tag_like_filter) && @hcc_decorator.column_shown_according_to_configuration?(:hide_tag)
+      %td
+        = DocumentDecorator.decorate(doc).tags
+
+
+    %td
+      = edit_button edit_doc_path(doc)
+
+
+
+    -# %td
+    -#   = link_to result.doc_id, doc_path(result.doc_id)
+    -#   = "version #{result.version}, latest_version_of_the_document: #{result.latest_version_of_the_document}"
+    -#   ,
+    -#   = result.doc.public_name
+

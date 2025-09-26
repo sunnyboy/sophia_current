@@ -1,0 +1,26 @@
+= form_for(document_amount, :as => :document_amount, :url => doc_document_amount_path(@doc, document_amount), :remote => true, :html => {class: 'one-document-amount-form remote-form-which-can-return-access-denied', id: "#{document_amount.to_dom_id}-form", 'data-update-target' => document_amount.to_dom_id}) do |f|
+  .one-document-amount{id: document_amount.to_dom_id}
+
+    .line
+
+      = f.text_field :amount, class: 'input-small amount element-triggering-form-submit-on-change document-amount-amount', placeholder: 'document_amounts.enter_amount'._, tabindex: 90
+
+      .input-append
+        = f.text_field :vat,    class: 'input-small amount element-triggering-form-submit-on-change document-amount-vat', placeholder: 'document_amounts.enter_vat'._, tabindex: 90
+        %span.add-on %
+
+      = f.text_field :netto,  class: 'input-small amount element-triggering-form-submit-on-change document-amount-netto', placeholder: 'document_amounts.enter_netto'._, tabindex: 90
+
+      %i.icon-remove-sign.remove-document-amount{'data-remove' => document_amount.to_dom_id, 'data-remove-url' => doc_document_amount_path(@doc, document_amount), tabindex: 90}
+
+    .line
+
+      = f.select :project_id, options_for_select(library_projects(@current_library), document_amount.project_id), {:include_blank => true}, {class: 'element-triggering-form-submit-on-change projects', tabindex: 90}
+
+    .line
+
+      - description_class = can?(:edit_document_amount_note, @doc) ? ' ' : ' long-description'
+
+      = f.text_field :description, class: "element-triggering-form-submit-on-change description #{description_class}", placeholder: 'document_amounts.enter_description'._, tabindex: 90
+      - if can? :edit_document_amount_note, @doc
+        = f.text_field :note, class: 'element-triggering-form-submit-on-change amount-note', placeholder: 'document_amounts.enter_note'._, tabindex: 90

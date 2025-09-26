@@ -1,0 +1,79 @@
+
+Using arrow keys, ENTER, SPACE, ESCAPE for web page shortcuts is a bad idea because
+(1) they are reserved by the browser for interactions with the browsers window,
+its elements, and forms,
+(2) some of these keys behave differently in different browsers
+This is why Gmail shortcuts do not use them at all, neither  most other websites do.
+
+
+=== General ===
+
+n      - next document in the grid, gallery, or open the next document according to the navigation widget
+p      - previous document in the grid, gallery, or open the previous document according to the navigation widget
+e      - go to edit page
+v      - go to edit page
+b      - go back
+ESCAPE - go back, enabled ONLY IN CHROME!
+
+Please mind that if a text field is focused, no shortcut action will be executed.
+Remove focus from the field and repeat.
+
+=== Document Grid ===
+
+Shortcuts working on the page:
+
+n
+p
+e
+v
+
+if no highlighted document exists, the first document will be highlighted
+
+if a  highlighted document becomes not visible on the screen the page will scroll
+automatically to center the doc in the center
+
+
+=== Document Grid ===
+
+Shortcuts working on the page:
+
+n
+p
+e
+v
+
+
+additionally:
+
+right arrow = n
+left arrow  = p
+
+
+=== Document View Page ===
+
+Shortcuts working on the page:
+
+n
+p
+b
+e
+
+additionally:
+
+right arrow = n
+left arrow  = p
+
+
+
+=== Document Edit Page ===
+
+Shortcuts working on the page:
+
+n
+p
+b
+
+additionally:
+
+right arrow = n
+left arrow  = p

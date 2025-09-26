@@ -1,0 +1,59 @@
+<%= grid(@contacts_grid) do |g|
+
+  if can?(:view_attribute_ids, Library)
+    g.column name:  'id'._, attribute:   'id'
+  end
+
+
+  g.column do |rec|
+    if rec.thumbnail_present?
+      image_tag(rec.web_path(:f1))
+    end
+  end
+
+  if @current_library.global_attribute_scope
+    g.column         name: 'attribute.field.global_scope'._,
+                attribute: 'library_id',
+            custom_filter: [['__yes'._, 'NULL'], ['__no'._, 'NOT NULL']] do |res|
+      if res.library_id.blank?
+        'attribute.field.global'._
+      end
+    end
+  end
+
+  g.column name: 'contact.field.document_senders_count'._, attribute: 'document_senders_count' do |res|
+
+    link_to res.document_senders_count, docs_path(
+      'docs[f][senders_documents.name]' => "[[#{res.id},\"#{res.name}\"]]",
+      'docs[foc]'                       => "docs_f_senders_documents_name_tag"
+    )
+  end
+
+  g.column name: 'contact.field.document_recipients_count'._, attribute: 'document_recipients_count' do |res|
+    link_to res.document_recipients_count, docs_path(
+      'docs[f][contacts.name]' => "[[#{res.id},\"#{res.name}\"]]",
+      'docs[foc]'              => "docs_f_contacts_name_tag"
+    )
+  end
+
+  g.column name: 'contact.field.title'._, attribute: 'title'
+  g.column name: 'contact.field.first_name'._, attribute: 'first_name'
+  g.column name: 'contact.field.middle_name'._, attribute: 'middle_name'
+  g.column name: 'contact.field.last_name'._, attribute: 'last_name'
+  g.column name: 'contact.field.company_name'._, attribute: 'company_name'
+
+  g.column  do |contact|
+    link_to(
+      content_tag(:i, '', class: "icon-trash icon-white") + ' ' + 'delete'._,
+      contact_path(contact),
+      class:  'btn btn-mini btn-danger delete-button',
+      method:  :delete,
+      confirm:  'contacts.delete_confirm'._
+    )
+  end
+
+  g.column  do |contact|
+    edit_button edit_contact_path(contact)
+  end
+
+end %>

@@ -1,0 +1,80 @@
+%h1.setup-header= 'navigation.setup'._
+
+.row-fluid
+  - current_user.library = Library.new if current_user.library.nil?
+  - if current_user.library.new_record?
+    .span7
+      .well.library
+
+        = form_for(current_user.library, :html => {:class => 'form-horizontal session-related'}) do |f|
+
+          %fieldset
+            %legend= 'libraries.create_your_library'._
+
+            .control-group{:class => error_class_for_field(f, :name)}
+              = f.label :name, 'library.field.name'._, :class => 'control-label'
+              .controls
+                = f.text_field :name
+                = error_message_for_field
+
+            .control-group{:class => error_class_for_field(f, :code)}
+
+              = f.label :code, 'library.field.code'._, :class => 'control-label'
+              .controls
+                = f.text_field :code
+                = error_message_for_field
+
+
+            .form-actions
+
+              %button.btn.btn-primary{:type=>'submit'}='submit'._
+
+  - else
+    .span2
+      .well.library
+
+        %h3='library.library'._
+
+        .library-labels
+          %span.label
+            = h current_user.library.name
+
+            = '(' + h(current_user.library.code) + ')'
+    .span10.invitations
+      .well
+
+
+        = form_for(@invitation, :html => {:class => 'form-horizontal session-related'}) do |f|
+
+          %fieldset
+            %legend= 'invitations.invite'._(:library => current_user.library.name)
+
+            .control-group{:class => error_class_for_field(f, :name)}
+              = f.label :name, 'invitation.field.name'._, :class => 'control-label'
+              .controls
+                = f.text_field :name
+                = error_message_for_field
+
+            .control-group{:class => error_class_for_field(f, :email)}
+
+              = f.label :email, 'invitation.field.email'._, :class => 'control-label'
+              .controls
+                = f.email_field :email
+                = error_message_for_field
+
+
+            .form-actions
+
+              %button.btn.btn-primary{:type=>'submit'}='invitations.submit'._
+
+        -  if @invitations_grid
+          %h3= 'invitations.invited_employees'._
+          = render :partial => 'setups/invitations_grid'
+
+
+
+.row-fluid
+  .span6
+    .well
+  .span6
+    .well

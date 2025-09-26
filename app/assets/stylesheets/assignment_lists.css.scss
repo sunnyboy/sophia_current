@@ -1,0 +1,34 @@
+// Place all the styles related to the Groups controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+div.btn-group.assignment-buttons {
+  display: inline-block;
+}
+
+.left-list-and-search-box {
+  display: inline-block;
+}
+
+.left-list-and-search-box  input.search {
+  display: block;
+}
+
+::-webkit-input-placeholder {
+   font-style: italic;
+}
+
+:-moz-placeholder {
+   font-style: italic;
+}
+
+.left-list-and-search-box input.search {
+  // padding-right: 16px;
+  background-image: url(/assets/images/wal_edit.png);
+  background-repeat: no-repeat;
+  background-position:  center right;
+}
+
+.left-list-and-search-box input.working {
+  background-image: url(/assets/images/wal_spinner.gif);
+}

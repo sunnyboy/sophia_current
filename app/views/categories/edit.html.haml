@@ -1,0 +1,9 @@
+= breadcrumb [['categories.categories'._, categories_path], 'categories.edit'._(:name => @category.name)]
+
+= form_for(@category, :url => category_path(@category), :html => {:class => 'form-horizontal session-related', :method => 'put'}) do |f|
+
+  %fieldset
+    %legend
+      = 'categories.edit'._(:name => name_or_id_and_name(@category))
+
+    = render 'form', :f => f

@@ -1,0 +1,7 @@
+= breadcrumb ['categories.categories'._]
+
+%p= link_to content_tag(:i, '', class: "icon-plus-sign icon-black") + ' ' + 'categories.new'._, new_category_path, class: 'btn btn-mini'
+
+- if @categories_grid
+  = render 'grid'
+

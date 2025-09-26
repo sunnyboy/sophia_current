@@ -1,0 +1,6 @@
+.control-group{:class => error_class_for_field(f, :name)}
+  = f.label :name, 'group.field.name'._, :class => 'control-label'
+  .controls
+    = f.text_field :name, :tabindex => 1
+    = error_message_for_field
+

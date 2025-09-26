@@ -1,0 +1,5 @@
+= text_field_tag :projects_as_tags, nil, :id => 'projects-as-tags', 'data-value' => @doc.document_projects_as_json_tag_list, 'data-autocomplete-url' => doc_autocomplete_projects_path(@doc), :tabindex => 50
+
+#projects-added-by-document-amount{'data-doc-id' => @doc.id}
+  = render 'docs/edit/readonly_projects'
+

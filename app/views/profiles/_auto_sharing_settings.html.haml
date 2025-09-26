@@ -1,0 +1,42 @@
+- if @current_library && @current_employment &&  can?(:upload_new_files, DocumentBase)
+  #assignments
+    = form_for(@current_user, :url => auto_sharing_configuration_path, :method => :put, :html => {:id => 'assignment-form'}) do |f|
+
+
+      %fieldset.groups
+        %legend= 'profiles.share_to_these_users_of'._(:library => @current_library.name)
+
+        #assignment-values
+          - @share_to_employments.each do |user|
+            = hidden_field_tag 'to_share_employments[]', user.id
+        .left-list-and-search-box
+          %input.search{:type => 'text', :placeholder => 'assignment.search_placeholder_users'._, 'data-search-url' => search_available_users_profile_path, 'data-list' => 'left-list', 'data-target-list' => 'right-list'}
+          %select#left-list{:multiple=>"multiple", :size => @select_size}
+            = options_from_collection_for_select(@all_employments_of_current_library, :id, :name)
+        .btn-group.assignment-buttons
+          %button.btn.btn-small.move-button{'data-list-from' => 'right-list', 'data-list-to' => 'left-list', 'data-values' => 'assignment-values', 'data-param-name' => 'to_share_employments', 'data-submit-async-form' => 'assignment-form', 'data-take-values-from' => 'source'}
+            %i.icon-arrow-left
+          %button.btn.btn-small.move-button{'data-list-from' => 'left-list', 'data-list-to' => 'right-list', 'data-values' => 'assignment-values', 'data-param-name' => 'to_share_employments', 'data-submit-async-form' => 'assignment-form', 'data-take-values-from' => 'destination'}
+            %i.icon-arrow-right
+        %select#right-list{:multiple=>"multiple", :size => @select_size}
+          = options_from_collection_for_select(@share_to_employments, :id, :name)
+
+
+      %fieldset
+        %legend= 'profiles.share_to_these_groups_of'._(:library => @current_library.name)
+
+        #assignment-values-groups
+          - @share_to_groups.each do |user|
+            = hidden_field_tag 'to_share_groups[]', user.id
+        .left-list-and-search-box
+          %input.search{:type => 'text', :placeholder => 'assignment.search_placeholder_groups'._, 'data-search-url' => search_available_groups_profile_path, 'data-list' => 'left-list2', 'data-target-list' => 'right-list2'}
+          %select#left-list2{:multiple=>"multiple", :size => @select_size_groups}
+            = options_from_collection_for_select(@all_groups_of_current_library, :id, :name)
+        .btn-group.assignment-buttons
+          %button.btn.btn-small.move-button{'data-list-from' => 'right-list2', 'data-list-to' => 'left-list2', 'data-values' => 'assignment-values-groups', 'data-param-name' => 'to_share_groups', 'data-submit-async-form' => 'assignment-form', 'data-take-values-from' => 'source'}
+            %i.icon-arrow-left
+          %button.btn.btn-small.move-button{'data-list-from' => 'left-list2', 'data-list-to' => 'right-list2', 'data-values' => 'assignment-values-groups', 'data-param-name' => 'to_share_groups', 'data-submit-async-form' => 'assignment-form', 'data-take-values-from' => 'destination'}
+            %i.icon-arrow-right
+        %select#right-list2{:multiple=>"multiple", :size => @select_size_groups}
+          = options_from_collection_for_select(@share_to_groups, :id, :name)
+

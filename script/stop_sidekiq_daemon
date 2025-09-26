@@ -1,0 +1,7 @@
+#!/bin/bash
+
+PIDFILE="/home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid"
+
+printf "Shutting down Sidekiq... "
+
+bundle exec sidekiqctl stop $PIDFILE

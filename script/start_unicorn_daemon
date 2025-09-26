@@ -1,0 +1,11 @@
+#!/bin/bash
+
+PIDFILE="/tmp/unicorn.sophia.pid"
+
+printf "Starting unicorn... "
+
+bundle exec unicorn_rails -c config/unicorn.rb -D
+
+sleep 2
+
+echo "The PID is `cat $PIDFILE`."

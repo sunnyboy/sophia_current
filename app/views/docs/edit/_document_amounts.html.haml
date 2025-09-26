@@ -1,0 +1,16 @@
+
+- if can? :assign_document_amounts, @doc
+
+  - @doc.document_amounts.each do |document_amount|
+    = render 'docs/edit/document_amount', document_amount: document_amount
+  = link_to 'document_amounts.add'._, doc_document_amounts_path(@doc), method: :post, remote: true, id: 'new-document-amount-link', class: 'remote-form-which-can-return-access-denied', 'tabindex' => 85
+
+- else
+
+  - @doc.document_amounts.each do |document_amount|
+    = render 'docs/edit/document_amount_readonly', document_amount: document_amount
+
+.total-amounts
+
+  = text_field_tag :total_amount_brutto, @doc.total_amount_brutto, class: 'input-small amount', id: 'amount-total',       readonly: "readonly"
+  = text_field_tag :total_amount_netto,  @doc.total_amount_netto,  class: 'input-small amount', id: 'amount-netto-total', readonly: "readonly"

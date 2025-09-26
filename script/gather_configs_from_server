@@ -1,0 +1,11 @@
+#!/bin/sh
+
+H=/home/deploy
+
+rm -rf $H/server_configs/
+mkdir $H/server_configs/
+
+cp -r /etc/nginx $H/server_configs/
+
+cp -r /etc/monit $H/server_configs/
+chown -R deploy $H/server_configs/

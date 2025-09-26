@@ -1,0 +1,23 @@
+
+- if max = @current_user_or_adhoc.maximum_number_of_authored_query_shares_for_library_reached?(@current_library)
+  %p.text-error= 'saved_queries.maximum_number_of_authored_query_shares_for_library_reached'._(:n => max)
+- else
+
+  = form_for(SavedQueryShare.new, :as => :share, :url => saved_query_saved_query_shares_path(@sq), :html => {:method => 'post', :class => 'sharing', :id => 'sharing-form'}) do |f|
+    .share-picker
+      = f.select :user_id, options_for_select(@potential_users_to_share_sq_to.map{|user| [user_name_and_role_and_email(user, @current_library), user.id]}), {:include_blank => true}, {:class => 'combobox share-combobox', :placeholder => 'saved_queries.choose_person_to_share_sq'._, 'data-can-share-ad-hoc' => true}
+
+      %label.dynamic-sharing{:for => 'share_dynamic'}
+        = 'saved_query_shares.dynamic_label1'._
+        %br
+        = 'saved_query_shares.dynamic_label2'._
+
+
+      .dynamic-sharing-checkbox= f.check_box(:dynamic)
+
+      %button.btn.share-button.disabled{:type=>"submit"}= 'docs.share'._
+    .clear
+
+    = f.text_area(:message, :rows=>3, :class => 'share-message', :style => 'display: none', :placeholder => 'saved_queries.add_share_message'._)
+
+= render :partial => 'docs/sq/authored_shares'

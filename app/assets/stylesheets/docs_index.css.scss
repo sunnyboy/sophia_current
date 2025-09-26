@@ -1,0 +1,227 @@
+
+.doc-index table.wice-grid .wice-grid-title-row th{
+  border: none;
+}
+
+.doc-index .top-doc-row{
+  margin-bottom: 15px;
+
+  .top-doc-controls{
+    display: inline-block;
+    float: right;
+  }
+
+  .gallery-grid-switcher, .new-files-block, .toggle-filters{
+    margin-left: 10px;
+  }
+
+  .btn{
+    margin-top: 3px;
+  }
+}
+
+.sq-list .sq:hover{
+  background-color: #fcf8e3;
+}
+
+#dropbox-picker-form{
+  margin:0;
+  display: none;
+}
+
+.pressed-btn{
+  background-image: none;
+  outline: 0;
+  -webkit-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+  -moz-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.filter-popup{
+  width: 250px;
+  min-height: 200px;
+  left: -80px;
+  .filter-popup-content{
+    margin: 10px;
+  }
+
+  .clear-all{
+    width: 207px;
+    margin-bottom: 10px;
+  }
+}
+
+.sq-filter-popup-for-doc-picker .filter-popup{
+  left: -145px;
+}
+
+.custom-dropdown-container select{
+  width: 248px;
+}
+
+.doc-index {
+
+  .add-doc-from-picker{
+    min-width: 40px;
+  }
+
+  .show-column{
+    margin-top: 5px;
+    width: 14px;
+    vertical-align: top;
+    display: inline-block;
+  }
+
+
+  .wrench{
+    margin-right: 15px;
+    margin-top: 10px;
+  }
+
+  .date-filter input.date-control{
+    width: 110px;
+
+  }
+
+  #sq-tabset-content, .default-filters{
+    min-width: 1105px;
+  }
+
+
+  .left-filter-pane{
+    display: inline-block;
+    vertical-align: top;
+    width: 550px;
+  }
+
+
+  .right-filter-pane{
+    display: inline-block;
+    vertical-align: top;
+    width: 550px;
+  }
+
+
+  input#docs_f_public_name,
+  input#docs_f_reference{
+    width: 238px;
+  }
+
+  input#docs_f_size_fr, input#docs_f_size_to,
+  input#docs_f_total_amount_brutto_fr, input#docs_f_total_amount_brutto_to,
+  input#docs_f_total_amount_netto_fr, input#docs_f_total_amount_netto_to,
+  input#docs_f_total_payment_date_amount_fr, input#docs_f_total_payment_date_amount_to{
+    width: 110px;
+    text-align: center;
+  }
+
+
+  td.secret-access-code{
+    width: 140px;
+  }
+  .input-append  input.secret-access-code{
+    width: 90px;
+  }
+
+
+  #docs.wice-grid-container tr.selected-line td{
+    color: #3a87ad !important;
+    background-color: #d9edf7  !important;
+  }
+
+
+  #docs.wice-grid-container tr.last-viewed-document td,
+  .box.last-viewed-document
+  {
+    background-color: #fcf8e3;
+    color: #c09853;
+  }
+
+  .share-picker{
+
+    // min-width: 475px;
+
+    .combobox-container{
+      float: left;
+      // width: 85%;
+      min-width: 420px;
+      input[type=text]{width: 90%}
+    }
+
+    .dynamic-sharing{
+      margin-left: 40px;
+      margin-right: 10px;
+      float: left;
+    }
+
+    .dynamic-sharing-checkbox{
+      float: left;
+      margin-right: 20px;
+    }
+
+  }
+
+  .share-message{
+    width: 790px;
+  }
+
+
+  // .mode-switch, .delete-sq-button{float: right; margin-bottom: 10px;}
+
+  .show-all-categories{margin-top: 10px;}
+
+
+  .revert-button{
+    margin-left: 10px;
+  }
+
+  .doc-date-filter-container{
+    display: inline-block;
+    width: 248px;
+  }
+
+  .modification-block{
+    margin-top: 3px;
+    vertical-align: top;
+    display: inline-block;
+
+  }
+
+  .modified-filter {
+    label{
+      color: #c09853;
+    }
+
+    .modification-block .help-inline{
+      color: #c09853;
+    }
+  }
+
+  .doc-text-filter-container{
+    display: inline-block;
+    width: 248px;
+  }
+
+  .doc-dropdown-filter-container{
+    display: inline-block;
+  }
+
+  .custom-dropdown-container{
+    width: 230px;
+  }
+
+
+  .tab-pane.last-viewed{
+    height: 190px;
+  }
+
+  .tab-pane.quick-access{
+    height: 190px;
+    overflow: scroll;
+  }
+
+  .modified-message{color: #c09853;}
+
+  .input-prepend {margin-bottom: 0px;}
+
+}

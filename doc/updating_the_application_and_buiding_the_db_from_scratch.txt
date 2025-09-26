@@ -1,0 +1,66 @@
+updating the application and building the DB from scratch
+
+Before you pull the sources you need to make sure that your working dir is clean, that is,
+there are not changed and uncommited files. You have to either commit them or rollback to the unchanged state.
+
+There will alway be one changed file - the one with the mail setup.
+
+To see the state of the working copy:
+
+$ git status
+
+To rollback one file:
+
+$ git checkout  path-to-file
+
+To rollback all the working directory:
+
+$ git reset --hard HEAD
+
+
+When your copy is clean pull the sources:
+
+$ git pull origin master
+
+
+Then update the submodules:
+
+$ git submodule update
+
+
+Update dependancies:
+
+$ bundle
+
+Remove You database
+
+Create the database:
+
+$ bundle exec 'rake db:create'
+
+Migrate the database:
+
+$ bundle exec 'rake db:migrate'
+
+Edit config/initializers/setup_mail.rb
+
+This is it. If something more is done, I will give further instructions.
+
+====
+
+If everything is OK (the directory is clean) these steps can be done by just one command
+
+
+git reset --hard HEAD && git pull origin master && git submodule update  && bundle && bundle exec 'rake db:migrate'
+
+====
+
+To avoid merge conflicts always apply your own changes JUST AFTER a successfull git pull.
+
+To commit file(s):
+
+git add path-to-file
+git commit -m "explanation of the change"
+git push origin master
+
+I will later send you a GUI program that makes work with git easier.

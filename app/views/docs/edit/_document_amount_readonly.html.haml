@@ -1,0 +1,27 @@
+.one-document-amount.readonly
+
+  .line
+
+    %input.input-small.amount.document-amount-amount{type: "text", value: document_amount.amount, readonly: "readonly"}
+
+    .input-append
+      %input.input-small.amount{type: "text", value: "#{document_amount.vat}", readonly: "readonly"}
+      %span.add-on %
+
+    %input.input-small.amount.document-amount-netto{type: "text", value: document_amount.netto, readonly: "readonly"}
+
+
+  .line
+
+    - project =  document_amount.project.name if document_amount.project
+    %input.input-small.project{type: "text", value: project, readonly: "readonly"}
+
+
+  .line
+
+    - description_class = can?(:edit_document_amount_note, @doc) ? ' ' : ' long-description'
+
+    %input.input-small.description{type: "text", value: document_amount.description, readonly: "readonly"}
+
+    - if can? :edit_document_amount_note, @doc
+      %input.input-small.amount-note{type: "text", value: document_amount.note, readonly: "readonly"}

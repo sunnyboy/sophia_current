@@ -1,0 +1,39 @@
+
+.table.wice-grid thead tr.wg-filter-row th{
+  border-top: 0;
+}
+
+.table-striped tbody {
+
+  tr:nth-child(odd) td.active-filter{
+    // without filter: background-color: #F9F9F9;
+    background-color: #F3F3F3;
+  }
+
+
+  tr:nth-child(even) td.active-filter{
+    // without filter: background-color: #000;
+    background-color: #F9F9F9;
+  }
+
+  // // hover styles
+  // tr:hover:nth-child(odd) td.active-filter{
+  //   // without filter
+  //   background-color: #f3f3f3;
+  // }
+
+
+  // tr:hover:nth-child(even) td.active-filter{
+  //   // without filter
+  //   background-color: #f3f3f3;
+  // }
+
+}
+
+
+
+
+// .table.wice-grid tbody tr.wg-filter-row td.active-filter{
+//   background-color: red;
+// }
+

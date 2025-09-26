@@ -1,0 +1,11 @@
+= f.fields_for :emails do |emails_form|
+
+  .control-group{:class => error_class_for_field(emails_form, :email)}
+    = f.label :email, 'user.field.email'._, :class => 'control-label'
+    .controls
+      = emails_form.text_field :email, :tabindex => 11
+      = emails_form.link_to_remove '<i class="icon-remove-sign"></i>'.html_safe
+      = error_message_for_field
+
+= f.link_to_add('<i class="icon-plus-sign icon-white"></i>'.html_safe + ' ' + 'emails.add'._, :emails, :class => 'btn btn-info btn-small', :tabindex => 11)
+.clear

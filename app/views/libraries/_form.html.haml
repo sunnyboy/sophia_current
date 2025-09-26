@@ -1,0 +1,33 @@
+- if can? :create_library, Library
+  .well.library
+
+    = form_for(@library, html: {class: 'form-horizontal session-related'}) do |f|
+
+      %fieldset
+        %legend= 'libraries.create_your_library'._
+
+        .control-group{class: error_class_for_field(f, :name)}
+          = f.label :name, 'library.field.name'._, class: 'control-label'
+          .controls
+            = f.text_field :name, class: 'checking-presence-on-fly', tabindex: 1
+            %span.help-inline#object-present{style: 'display: none;'}='libraries.name_taken'._
+            %span.help-inline#object-absent{style: 'display: none;'}='libraries.name_free'._
+            = error_message_for_field
+
+        .control-group{class: error_class_for_field(f, :code)}
+
+          = f.label :code, 'library.field.code'._, class: 'control-label'
+          .controls
+            = f.text_field :code, class: 'checking-presence-on-fly', tabindex: 2
+            %span.help-inline#object-present{style: 'display: none;'}='libraries.name_taken'._
+            %span.help-inline#object-absent{style: 'display: none;'}='libraries.name_free'._
+            = error_message_for_field
+
+        - if can? :control_global_attribute_scope, Library
+          .control-group
+            = f.label :global_attribute_scope, 'library.field.global_attribute_scope'._, class: 'control-label'
+            .controls
+              = f.check_box :global_attribute_scope, tabindex: 3
+
+        .form-actions
+          %button.btn.btn-primary{type: 'submit', tabindex: 4}='submit'._

@@ -1,0 +1,3 @@
+#!/bin/sh
+
+cd /home/deploy/apps/sophia/current && /usr/local/rbenv/shims/bundle exec sidekiqctl stop /home/deploy/apps/sophia/current/tmp/pids/sidekiq.pid 10

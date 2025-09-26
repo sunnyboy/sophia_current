@@ -1,0 +1,16 @@
+= render 'docs/doc_header'
+
+#doc-viewing.row-fluid.after-doc-header
+  .span12
+    - if @doc.main_file_already_uploaded?
+      - if @doc.file_paths_for_master_file.image?
+        = original_image_file @doc, params[:code]
+      - elsif @doc.file_paths_for_master_file.ms_office? || @doc.file_paths_for_master_file.pages?
+        %iframe.resize-to-max-height{width: '100%', frameborder: 0, seamless: 'seamless', height: '600px', src: 'https://docs.google.com/viewer?embedded=true&url=' + ERB::Util.url_encode(@doc.url)}
+      - elsif @doc.file_paths_for_master_file.pdf? || @doc.file_paths_for_master_file.txt?
+        %iframe.resize-to-max-height{width: '100%', frameborder: 0, seamless: 'seamless', height: '600px', src: @doc.url}
+      - else
+        = thumbnail_or_dummy_icon @doc , :f4 , code: params[:code]
+    - else
+      = spinner_icon256
+      = reload_page

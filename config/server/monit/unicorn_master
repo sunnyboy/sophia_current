@@ -1,0 +1,5 @@
+check process unicorn_rails with pidfile /tmp/unicorn.sophia.pid
+  start program =  "/etc/monit/scripts/start_unicorn"
+    as uid deploy and gid staff
+  stop program = "/etc/monit/scripts/stop_unicorn"
+    as uid deploy and gid staff

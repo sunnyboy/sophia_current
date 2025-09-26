@@ -1,0 +1,27 @@
+- content_for :fixed_top_doc_row do
+  .fixed-top-doc-row
+    .top-doc-row
+      - truncated_name = truncate_with_tooltip @doc.public_name, 40, 'bottom'
+      - breadcrumb_data = @page_public_mode ? [truncated_name] : [['docs.docs'._, back_to_docs_link], truncated_name]
+
+      = breadcrumb_internal breadcrumb_data, additional_css_class: 'non-greedy'
+
+      .action-cell.sel
+        - if @current_user_or_adhoc
+          %input{type: 'checkbox', value: @doc.id, checked: SelectedDocs.remembered?(@doc.id, @current_user_or_adhoc.id)}
+
+      = render 'docs/doc_navigation'
+
+      - if @edit_link
+
+        .edit-doc-button
+          = edit_button(edit_doc_path(@doc, grid_state_id: @grid_state_id, gl: params[:gl]), '')
+          %a.btn.btn-small.download-doc-link{href: doc_download_path(@doc)}
+            %i.icon-download.icon-black
+            = 'documents.download'._
+          - if @doc.main_file_already_uploaded?
+            %a.btn.btn-small.view-doc-link{href: @doc.url, :target => "_blank"}
+              %i.icon-eye-open.icon-black
+              = 'documents.view'._
+
+      = DocumentDecorator.decorate(@doc).all_badges_with_hidden

@@ -1,0 +1,1248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>
+  Class: Elasticsearch::API::Cluster::ClusterClient
+  
+    &mdash; Documentation by YARD 0.8.7.4
+  
+</title>
+
+  <link rel="stylesheet" href="../../../css/style.css" type="text/css" charset="utf-8" />
+
+  <link rel="stylesheet" href="../../../css/common.css" type="text/css" charset="utf-8" />
+
+<script type="text/javascript" charset="utf-8">
+  hasFrames = window.top.frames.main ? true : false;
+  relpath = '../../../';
+  framesUrl = "../../../frames.html#!Elasticsearch/API/Cluster/ClusterClient.html";
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../../../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="header">
+      <div id="menu">
+  
+    <a href="../../../_index.html">Index (C)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../../../Elasticsearch.html" title="Elasticsearch (module)">Elasticsearch</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../../API.html" title="Elasticsearch::API (module)">API</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Cluster.html" title="Elasticsearch::API::Cluster (module)">Cluster</a></span></span>
+     &raquo; 
+    <span class="title">ClusterClient</span>
+  
+
+  <div class="noframes"><span class="title">(</span><a href="." target="_top">no frames</a><span class="title">)</span></div>
+</div>
+
+      <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../../../class_list.html">
+      Class List
+    </a>
+  
+    <a class="full_list_link" id="method_list_link"
+        href="../../../method_list.html">
+      Method List
+    </a>
+  
+    <a class="full_list_link" id="file_list_link"
+        href="../../../file_list.html">
+      File List
+    </a>
+  
+</div>
+      <div class="clear"></div>
+    </div>
+
+    <iframe id="search_frame"></iframe>
+
+    <div id="content"><h1>Class: Elasticsearch::API::Cluster::ClusterClient
+  
+  
+  
+</h1>
+
+<dl class="box">
+  
+    <dt class="r1">Inherits:</dt>
+    <dd class="r1">
+      <span class="inheritName">Object</span>
+      
+        <ul class="fullTree">
+          <li>Object</li>
+          
+            <li class="next">Elasticsearch::API::Cluster::ClusterClient</li>
+          
+        </ul>
+        <a href="#" class="inheritanceTree">show all</a>
+      
+      </dd>
+    
+  
+  
+    
+  
+    
+      <dt class="r2">Includes:</dt>
+      <dd class="r2"><span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Cluster::Actions (module)">Actions</a></span>, <span class='object_link'><a href="../Common/Client.html" title="Elasticsearch::API::Common::Client (module)">Elasticsearch::API::Common::Client</a></span>, <span class='object_link'><a href="../Common/Client/Base.html" title="Elasticsearch::API::Common::Client::Base (module)">Elasticsearch::API::Common::Client::Base</a></span></dd>
+      
+    
+  
+  
+  
+    <dt class="r1 last">Defined in:</dt>
+    <dd class="r1 last">lib/elasticsearch/api/namespace/cluster.rb</dd>
+  
+</dl>
+<div class="clear"></div>
+
+<h2>Overview</h2><div class="docstring">
+  <div class="discussion">
+    <p>Client for the "cluster" namespace (includes the <span class='object_link'><a href="Actions.html" title="Elasticsearch::API::Cluster::Actions (module)">Actions</a></span> methods)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+
+
+
+  <h2>Instance Attribute Summary <small>(<a href="#" class="summary_toggle">collapse</a>)</small></h2>
+  <ul class="summary">
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#client-instance_method" title="#client (instance method)">- (Object) <strong>client</strong> </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute client.</p>
+</div></span>
+  
+</li>
+
+    
+  </ul>
+
+
+
+
+  
+    <h2>
+      Instance Method Summary
+      <small>(<a href="#" class="summary_toggle">collapse</a>)</small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#get_settings-instance_method" title="#get_settings (instance method)">- (Object) <strong>get_settings</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#get_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#get_settings (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Get the cluster settings (previously set with <span class='object_link'><a href="Actions.html#put_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#put_settings (method)">Actions#put_settings</a></span>).</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#health-instance_method" title="#health (instance method)">- (Object) <strong>health</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns information about cluster "health".</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#initialize-instance_method" title="#initialize (instance method)">- (Object) <strong>initialize</strong>(client) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#pending_tasks-instance_method" title="#pending_tasks (instance method)">- (Object) <strong>pending_tasks</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns a list of any cluster-level changes (e.g. create index, update mapping, allocate or fail shard) which have not yet been executed and are queued up.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#perform_request-instance_method" title="#perform_request (instance method)">- (Object) <strong>perform_request</strong>(method, path, params = {}, body = nil) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Elasticsearch::API::Common::Client</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Delegates the <code>perform_request</code> method to the wrapped client.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#put_settings-instance_method" title="#put_settings (instance method)">- (Object) <strong>put_settings</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#put_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#put_settings (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Update cluster settings.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#reroute-instance_method" title="#reroute (instance method)">- (Object) <strong>reroute</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#reroute-instance_method" title="Elasticsearch::API::Cluster::Actions#reroute (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Perform manual shard allocation in the cluster.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#state-instance_method" title="#state (instance method)">- (Object) <strong>state</strong>(arguments = {}) </a>
+    
+
+    
+  </span>
+  
+    <span class="note title not_defined_here">
+      included
+      from <span class='object_link'><a href="Actions.html#state-instance_method" title="Elasticsearch::API::Cluster::Actions#state (method)">Actions</a></span>
+    </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Get information about the cluster state (indices settings, allocations, etc).</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+  
+  
+  
+  
+  
+  
+  <div id="instance_attr_details" class="attr_details">
+    <h2>Instance Attribute Details</h2>
+    
+      
+      <span id=""></span>
+      <div class="method_details first">
+  <h3 class="signature first" id="client-instance_method">
+  
+    - (<tt>Object</tt>) <strong>client</strong>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#client-instance_method" title="Elasticsearch::API::Common::Client::Base#client (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+  </div>
+
+
+  <div id="instance_method_details" class="method_details_list">
+    <h2>Instance Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="get_settings-instance_method">
+  
+    - (<tt>Object</tt>) <strong>get_settings</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#get_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#get_settings (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Get the cluster settings (previously set with <span class='object_link'><a href="Actions.html#put_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#put_settings (method)">#put_settings</a></span>)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Get cluster settings</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_get_settings'>get_settings</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:flat_settings</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return settings in flat format (default: false)</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/">http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="health-instance_method">
+  
+    - (<tt>Object</tt>) <strong>health</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#health-instance_method" title="Elasticsearch::API::Cluster::Actions#health (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns information about cluster "health".</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Get the cluster health information</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span></code></pre>
+    
+      
+        <p class="example_title"><div class='inline'><p>Block the request until the cluster is in the "yellow" state</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_health'>health</span> <span class='label'>wait_for_status:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>yellow</span><span class='tstring_end'>&#39;</span></span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the information returned to a specific index</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:level</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Specify the level of detail for returned information
+(options: cluster, indices, shards)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout for connection to master node</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Explicit operation timeout</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:wait_for_active_shards</span>
+          <span class="type">(<tt>Number</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Wait until the specified number of shards is active</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:wait_for_nodes</span>
+          <span class="type">(<tt>Number</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Wait until the specified number of nodes is available</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:wait_for_relocating_shards</span>
+          <span class="type">(<tt>Number</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Wait until the specified number of relocating
+shards is finished</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:wait_for_status</span>
+          <span class="type">(<tt>String</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Wait until cluster is in a specific state
+(options: green, yellow, red)</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-health/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-health/">http://elasticsearch.org/guide/reference/api/admin-cluster-health/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="initialize-instance_method">
+  
+    - (<tt>Object</tt>) <strong>initialize</strong>(client) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client/Base.html#initialize-instance_method" title="Elasticsearch::API::Common::Client::Base#initialize (method)">Elasticsearch::API::Common::Client::Base</a></span>
+    </span>
+  
+</h3>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="pending_tasks-instance_method">
+  
+    - (<tt>Object</tt>) <strong>pending_tasks</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#pending_tasks-instance_method" title="Elasticsearch::API::Cluster::Actions#pending_tasks (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns a list of any cluster-level changes (e.g. create index, update mapping, allocate or fail shard)
+which have not yet been executed and are queued up.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Get a list of currently queued up tasks in the cluster</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_pending_tasks'>pending_tasks</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Specify timeout for connection to master</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-pending.html" target="_parent" title="http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-pending.html">http://www.elasticsearch.org/guide/en/elasticsearch/reference/master/cluster-pending.html</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="perform_request-instance_method">
+  
+    - (<tt>Object</tt>) <strong>perform_request</strong>(method, path, params = {}, body = nil) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="../Common/Client.html#perform_request-instance_method" title="Elasticsearch::API::Common::Client#perform_request (method)">Elasticsearch::API::Common::Client</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Delegates the <code>perform_request</code> method to the wrapped client</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="put_settings-instance_method">
+  
+    - (<tt>Object</tt>) <strong>put_settings</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#put_settings-instance_method" title="Elasticsearch::API::Cluster::Actions#put_settings (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Update cluster settings.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Disable shard allocation in the cluster until restart</p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_put_settings'>put_settings</span> <span class='label'>body:</span> <span class='lbrace'>{</span> <span class='label'>transient:</span> <span class='lbrace'>{</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>cluster.routing.allocation.disable_allocation</span><span class='tstring_end'>&#39;</span></span> <span class='op'>=&gt;</span> <span class='kw'>true</span> <span class='rbrace'>}</span> <span class='rbrace'>}</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:body</span>
+          <span class="type">(<tt>Hash</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The settings to be updated. Can be either <code>transient</code> or <code>persistent</code>
+(survives cluster restart).</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/">http://elasticsearch.org/guide/reference/api/admin-cluster-update-settings/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="reroute-instance_method">
+  
+    - (<tt>Object</tt>) <strong>reroute</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#reroute-instance_method" title="Elasticsearch::API::Cluster::Actions#reroute (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+  <div class="note notetag">
+    <strong>Note:</strong>
+    <div class='inline'><p>If you want to explicitely set the shard allocation to a certain node, you might
+want to look at the <code>allocation.*</code> cluster settings.</p>
+</div>
+  </div>
+
+<p>Perform manual shard allocation in the cluster.</p>
+
+<p>Pass the operations you want to perform in the <code>:body</code> option. Use the <code>dry_run</code> option to
+evaluate the result of operations without actually performing them.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+        <p class="example_title"><div class='inline'><p>Move shard <code>0</code> of index <code>myindex</code> from node named <em>Node1</em> to node named <em>Node2</em></p>
+</div></p>
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_reroute'>reroute</span> <span class='label'>body:</span> <span class='lbrace'>{</span>
+  <span class='label'>commands:</span> <span class='lbracket'>[</span>
+    <span class='lbrace'>{</span> <span class='label'>move:</span> <span class='lbrace'>{</span> <span class='label'>index:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>myindex</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>shard:</span> <span class='int'>0</span><span class='comma'>,</span> <span class='label'>from_node:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Node1</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>to_node:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Node2</span><span class='tstring_end'>&#39;</span></span> <span class='rbrace'>}</span> <span class='rbrace'>}</span>
+  <span class='rbracket'>]</span>
+<span class='rbrace'>}</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:body</span>
+          <span class="type">(<tt>Hash</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>The definition of <code>commands</code> to perform (<code>move</code>, <code>cancel</code>, <code>allocate</code>)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:dry_run</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Simulate the operation only and return the resulting state</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:explain</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return an explanation for why the commands can or cannot be executed</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:filter_metadata</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Don't return cluster state metadata (default: false)</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-reroute/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-reroute/">http://elasticsearch.org/guide/reference/api/admin-cluster-reroute/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="state-instance_method">
+  
+    - (<tt>Object</tt>) <strong>state</strong>(arguments = {}) 
+  
+
+  
+
+  
+    <span class="not_defined_here">
+      Originally defined in module
+        <span class='object_link'><a href="Actions.html#state-instance_method" title="Elasticsearch::API::Cluster::Actions#state (method)">Actions</a></span>
+    </span>
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Get information about the cluster state (indices settings, allocations, etc)</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <p class="tag_title">Examples:</p>
+    
+      
+      <pre class="example code"><code>
+<span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_cluster'>cluster</span><span class='period'>.</span><span class='id identifier rubyid_state'>state</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>arguments</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>{}</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>a customizable set of options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  
+    
+    
+    <p class="tag_title">Options Hash (<tt>arguments</tt>):</p>
+    <ul class="option">
+      
+        <li>
+          <span class="name">:index</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma-separated list of index names; use <code>_all</code> or omit to
+perform the operation on all indices</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:metric</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Limit the information returned to the specified metrics
+(options: _all, blocks, index_templates, metadata, nodes, routing_table,
+ master_node, version)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:index_templates</span>
+          <span class="type">(<tt>List</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>A comma separated list to return specific index templates when
+returning metadata</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:local</span>
+          <span class="type">(<tt>Boolean</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Return local information, do not retrieve the state from master node
+(default: false)</p>
+</div>
+          
+        </li>
+      
+        <li>
+          <span class="name">:master_timeout</span>
+          <span class="type">(<tt>Time</tt>)</span>
+          <span class="default">
+            
+          </span>
+          
+            &mdash; <div class='inline'><p>Specify timeout for connection to master</p>
+</div>
+          
+        </li>
+      
+    </ul>
+  
+
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li><a href="http://elasticsearch.org/guide/reference/api/admin-cluster-state/" target="_parent" title="http://elasticsearch.org/guide/reference/api/admin-cluster-state/">http://elasticsearch.org/guide/reference/api/admin-cluster-state/</a></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+  </div>
+
+</div>
+
+    <div id="footer">
+  Generated on Tue Aug 12 16:32:19 2014 by
+  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.8.7.4 (ruby-2.1.2).
+</div>
+
+  </body>
+</html>

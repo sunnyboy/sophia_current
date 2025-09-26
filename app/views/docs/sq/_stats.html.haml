@@ -1,0 +1,33 @@
+.sq-stats
+  .stats-line
+
+    .stat-name= 'saved_queries.number_of_own_saved_queries_for_library'._
+
+    .value
+      = @current_user_or_adhoc.number_of_own_saved_queries_for_library(@current_library)
+      = 'saved_queries.out_of'._
+      = @current_user_or_adhoc.maximum_number_of_own_saved_queries_for_library(@current_library)
+
+    .clear
+
+  .stats-line
+
+    .stat-name= 'saved_queries.number_of_authored_query_shares_for_library'._
+
+    .value
+      = @current_user_or_adhoc.number_of_authored_query_shares_for_library(@current_library)
+      = 'saved_queries.out_of'._
+      = @current_user_or_adhoc.maximum_number_of_authored_query_shares_for_library(@current_library)
+
+    .clear
+
+  .stats-line
+
+    .stat-name= 'saved_queries.number_of_received_query_shares_for_library'._
+
+    .value
+      = @current_user_or_adhoc.number_of_received_query_shares_for_library(@current_library)
+      = 'saved_queries.out_of'._
+      = @current_user_or_adhoc.maximum_number_of_received_query_shares_for_library(@current_library)
+
+    .clear

@@ -1,0 +1,54 @@
+= breadcrumb ['navigation.setup'._ + ': ' + @library.name]
+
+.row-fluid
+  .span2
+
+    = render 'libraries/library_lists'
+
+  .span10
+
+    - if can? :access_admin_setup, Library
+
+      %ul.nav.nav-tabs
+        - if can? :access_invitations_screen, Library
+          %li{class: active_class_for_setup_tab(LibrariesController::TAB_INVITATIONS)}
+            %a{:href=>LibrariesController::TAB_INVITATIONS, 'data-toggle'=>"tab"}= 'invitations.invitations'._
+
+        - if can?(:manage_all_users, Library)
+          %li{class: active_class_for_setup_tab(LibrariesController::TAB_USERS)}
+            %a{:href=>LibrariesController::TAB_USERS, 'data-toggle'=>"tab"}= 'users.users'._
+
+        - if can? :edit_library_profile, Library
+          %li{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_EDIT)}
+            %a{:href=>LibrariesController::TAB_COMPANY_EDIT, 'data-toggle'=>"tab"}= 'libraries.edit'._
+        - else
+          %li{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_SOFT_DELETE)}
+            %a{:href=>LibrariesController::TAB_COMPANY_SOFT_DELETE, 'data-toggle'=>"tab"}= 'libraries.soft_delete'._
+        - if can?(:upload_new_files, DocumentBase)
+          %li{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_AUTOSHARING)}
+            %a{:href=>LibrariesController::TAB_COMPANY_AUTOSHARING, 'data-toggle'=>"tab"}= 'profiles.auto_sharing'._
+
+
+      .tab-content
+        - if can? :access_invitations_screen, Library
+          .tab-pane{class: active_class_for_setup_tab(LibrariesController::TAB_INVITATIONS), id: dom_id_without_hash(LibrariesController::TAB_INVITATIONS)}= render :partial => 'invitations/index'
+
+        - if can?(:manage_all_users, Library)
+          .tab-pane{class: active_class_for_setup_tab(LibrariesController::TAB_USERS), id: dom_id_without_hash(LibrariesController::TAB_USERS)}= render :partial => 'invitations/user_list'
+
+        - if can? :edit_library_profile, Library
+          .tab-pane{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_EDIT), id: dom_id_without_hash(LibrariesController::TAB_COMPANY_EDIT)}= render :partial => 'libraries/edit'
+
+        - else
+          .tab-pane{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_SOFT_DELETE), id: dom_id_without_hash(LibrariesController::TAB_COMPANY_SOFT_DELETE)}= render :partial => 'libraries/soft_delete'
+
+        - if can? :upload_new_files, DocumentBase
+          .tab-pane{class: active_class_for_setup_tab(LibrariesController::TAB_COMPANY_AUTOSHARING), id: dom_id_without_hash(LibrariesController::TAB_COMPANY_AUTOSHARING)}= render :partial => 'profiles/auto_sharing_settings'
+    - else
+
+      - if can? :upload_new_files, DocumentBase
+        #library-autosharing= render :partial => 'profiles/auto_sharing_settings'
+
+      .library-delete-button
+        = delete_library(@library)
+      .clear

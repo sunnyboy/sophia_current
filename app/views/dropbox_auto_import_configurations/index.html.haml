@@ -1,0 +1,24 @@
+= breadcrumb ['dropbox_auto_import_configurations.settings'._ ]
+
+
+- if @configured
+
+  .row-fluid
+
+    .pull-left
+
+      %h3='dropbox_auto_import_configurations.files_imported'._
+
+    .pull-right
+
+      = link_to content_tag(:i, '', :class=>"icon-refresh icon-black") + ' ' + 'dropbox_auto_import_configurations.force_refresh'._, force_imports_path, :class => 'btn', :method => 'post'
+
+  = render 'grid'
+  / = debug(@dropbox_account_info)
+
+- else
+  %p.text-center= link_to 'dropbox_auto_import_configurations.authorize'._, @url_for_authorization
+  %p.muted.text-center
+    = 'dropbox_auto_import_configurations.explanation1'._
+    %code App/Sophia
+    = 'dropbox_auto_import_configurations.explanation2'._
