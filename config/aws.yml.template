@@ -2,12 +2,15 @@ emulation:
   aws_access_key_id: abc
   aws_secret_access_key: abc
   endpoint: "http://localhost:3030"
+
 development:
-  aws_access_key_id: YOUR_AWS_ACCESS_KEY_ID
-  aws_secret_access_key: YOUR_AWS_SECRET_ACCESS_KEY
+  aws_access_key_id: <%= ENV['AWS_ACCESS_KEY_ID'] || 'YOUR_AWS_ACCESS_KEY_ID' %>
+  aws_secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] || 'YOUR_AWS_SECRET_ACCESS_KEY' %>
+
 production:
-  aws_access_key_id: YOUR_AWS_ACCESS_KEY_ID
-  aws_secret_access_key: YOUR_AWS_SECRET_ACCESS_KEY
+  aws_access_key_id: <%= ENV['AWS_ACCESS_KEY_ID'] %>
+  aws_secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] %>
+
 test:
   aws_access_key_id: abc
   aws_secret_access_key: abc
